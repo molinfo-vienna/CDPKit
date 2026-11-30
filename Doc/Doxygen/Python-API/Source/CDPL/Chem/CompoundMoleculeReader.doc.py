@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Composite Base.DataReader that aggregates several underlying readers and presents their records as one contiguous record stream.
+# \brief Chem.MoleculeReaderBase implementation that aggregates several underlying readers and presents their records as one contiguous record stream.
 # 
 class CompoundMoleculeReader(MoleculeReaderBase):
 
@@ -62,7 +62,7 @@ class CompoundMoleculeReader(MoleculeReaderBase):
     # 
     # \param idx The zero-based reader index.
     # 
-    # \return The reader shared reference. 
+    # \return The requested reader instance. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumReaders()).
     # 

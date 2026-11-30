@@ -298,9 +298,11 @@ class ControlParameterDefault(Boost.Python.instance):
     MOL2_OUTPUT_FORMAL_CHARGES = False
 
     ##
-    # \brief 
-    #
-    COMMENT_IS_NAME = True
+    # \brief Default value (= <tt>True</tt>) of the control-parameter Chem.ControlParameter.XYZ_COMMENT_IS_NAME.
+    # 
+    # \since 1.1
+    # 
+    XYZ_COMMENT_IS_NAME = True
 
     ##
     # \brief Default value (= <tt>True</tt>) of the control-parameter Chem.ControlParameter.XYZ_PERCEIVE_CONNECTIVITY.

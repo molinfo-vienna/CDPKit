@@ -53,7 +53,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the scaling factor to apply to distances read from data in <em>Gaussian CUBE</em> format.
     # 
-    # \valuetype  <tt>double</tt> 
+    # \valuetype  <tt>float</tt> 
     # \see [\ref CUBE] 
     # 
     # \since 1.4
@@ -63,7 +63,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the scaling factor to apply to distances when generating <em>Gaussian CUBE</em> output.
     # 
-    # \valuetype  <tt>double</tt> 
+    # \valuetype  <tt>float</tt> 
     # \see [\ref CUBE] 
     # 
     # \since 1.4

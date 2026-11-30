@@ -29,7 +29,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # A parameter value of <em>2</em> specifies 2D coordinates and a value of <em>3</em> 3D coordinates. Other values usually trigger the selection of an implementation defined default dimension.
     # 
-    # \valuetype  <tt>std::size_t</tt>
+    # \valuetype  <tt>int</tt>
     # 
     COORDINATES_DIMENSION = CDPL.Base.LookupKey('COORDINATES_DIMENSION')
 
@@ -76,7 +76,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # Typical separators are, for example, space (" "), tab ("\t") or newline ("\n").
     # 
-    # \valuetype  <tt>std::string</tt> 
+    # \valuetype  <tt>str</tt> 
     # \see [\ref SMILES, \ref SMARTS, \ref JME, \ref INCHI]
     # 
     RECORD_SEPARATOR = CDPL.Base.LookupKey('RECORD_SEPARATOR')
@@ -100,7 +100,7 @@ class ControlParameter(Boost.Python.instance):
     #  - if both the atom and bond count of the molecular graph is less than <em>1000</em>, data will be written in the <em>V2000</em> format
     #  - and in the format <em>V3000</em> otherwise
     # 
-    # \valuetype  <tt>unsigned int</tt> 
+    # \valuetype  <tt>int</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_CTAB_VERSION = CDPL.Base.LookupKey('MDL_CTAB_VERSION')
@@ -124,7 +124,7 @@ class ControlParameter(Boost.Python.instance):
     #  - if both the reactant and product count of the output reaction is less than <em>1000</em>, data will be written in the <em>V2000</em> format
     #  - and in the format <em>V3000</em> otherwise
     # 
-    # \valuetype  <tt>unsigned int</tt> 
+    # \valuetype  <tt>int</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_RXN_FILE_VERSION = CDPL.Base.LookupKey('MDL_RXN_FILE_VERSION')
@@ -199,7 +199,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the <em>MDL SD-File</em> structure data entry header used for the conformer energy.
     # 
-    # \valuetype  <tt>std::string</tt> 
+    # \valuetype  <tt>str</tt> 
     # \see Chem.ControlParameter.MDL_OUTPUT_CONF_ENERGY_AS_SD_ENTRY, [\ref CTFILE]
     # 
     MDL_CONF_ENERGY_SD_TAG = CDPL.Base.LookupKey('MDL_CONF_ENERGY_SD_TAG')
@@ -223,7 +223,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # The character 'S' denotes the <em>SMILES</em> representation of the molecular graph or reaction, and 'N' the name of the molecular graph/reaction (see Chem.MolecularGraphProperty.NAME and Chem.ReactionProperty.NAME).
     # 
-    # \valuetype  <tt>std::string</tt> 
+    # \valuetype  <tt>str</tt> 
     # \see [\ref SMILES]
     # 
     SMILES_RECORD_FORMAT = CDPL.Base.LookupKey('SMILES_RECORD_FORMAT')
@@ -231,7 +231,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the minimum ring size that is required for the specification of ring double bond configurations in generated <em>SMILES</em> strings.
     # 
-    # \valuetype  <tt>std::size_t</tt> 
+    # \valuetype  <tt>int</tt> 
     # \see [\ref SMILES], Chem.ControlParameter.SMILES_OUTPUT_RING_BOND_STEREO
     # 
     SMILES_MIN_STEREO_BOND_RING_SIZE = CDPL.Base.LookupKey('SMILES_MIN_STEREO_BOND_RING_SIZE')
@@ -385,7 +385,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # Please refer to the <em>InChI C-API</em> documentation [\ref INCHI] for further information about the syntax and meaning of the available options.
     # 
-    # \valuetype  <tt>std::string</tt>
+    # \valuetype  <tt>str</tt>
     # 
     INCHI_INPUT_OPTIONS = CDPL.Base.LookupKey('INCHI_INPUT_OPTIONS')
 
@@ -394,7 +394,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # Please refer to the <em>InChI C-API</em> documentation [\ref INCHI] for further information about the syntax and meaning of the available options.
     # 
-    # \valuetype  <tt>std::string</tt>
+    # \valuetype  <tt>str</tt>
     # 
     INCHI_OUTPUT_OPTIONS = CDPL.Base.LookupKey('INCHI_OUTPUT_OPTIONS')
 
@@ -431,7 +431,7 @@ class ControlParameter(Boost.Python.instance):
     # 
     # The placeholder "%I%" in the pattern will be raplaced by the one-based conformer index and the resulting string is then appended to the molecule name. An empty pattern string disables the suffix.
     # 
-    # \valuetype  <tt>std::string</tt>
+    # \valuetype  <tt>str</tt>
     # 
     CONF_INDEX_NAME_SUFFIX_PATTERN = CDPL.Base.LookupKey('CONF_INDEX_NAME_SUFFIX_PATTERN')
 
@@ -465,7 +465,7 @@ class ControlParameter(Boost.Python.instance):
 
     ##
     # \brief Specifies the charge type to write to the <tt>@<TRIPOS>MOLECULE</tt> block when generating <em>Sybyl MOL2</em> output (see class Chem.MOL2ChargeType). 
-    # \valuetype  <tt>unsigned int</tt>
+    # \valuetype  <tt>int</tt>
     # 
     MOL2_CHARGE_TYPE = CDPL.Base.LookupKey('MOL2_CHARGE_TYPE')
 
@@ -479,7 +479,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the molecule type to write to the <tt>@<TRIPOS>MOLECULE</tt> block when generating <em>Sybyl MOL2</em> output (see class Chem.MOL2MoleculeType).
     # 
-    # \valuetype  <tt>unsigned int</tt>
+    # \valuetype  <tt>int</tt>
     # 
     MOL2_MOLECULE_TYPE = CDPL.Base.LookupKey('MOL2_MOLECULE_TYPE')
 
@@ -499,9 +499,11 @@ class ControlParameter(Boost.Python.instance):
     MOL2_OUTPUT_FORMAL_CHARGES = CDPL.Base.LookupKey('MOL2_OUTPUT_FORMAL_CHARGES')
 
     ##
-    # \brief 
-    #
-    COMMENT_IS_NAME = CDPL.Base.LookupKey('XYZ_COMMENT_IS_NAME')
+    # \brief Specifies whether to treat the comment line of an <em>XYZ</em> record as the molecule name on data I/O.
+    # 
+    # \valuetype  <tt>bool</tt> \since 1.1
+    # 
+    XYZ_COMMENT_IS_NAME = CDPL.Base.LookupKey('XYZ_COMMENT_IS_NAME')
 
     ##
     # \brief Specifies whether to perceive bond connectivity from atom 3D coordinates when reading <em>XYZ</em> data.
@@ -537,7 +539,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the XML class URI emitted with the root element when generating <em>CML</em> output.
     # 
-    # \valuetype  <tt>std::string</tt> 
+    # \valuetype  <tt>str</tt> 
     # \see [\ref CML] 
     # 
     # \since 1.2

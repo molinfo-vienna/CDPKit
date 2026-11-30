@@ -1167,8 +1167,12 @@ Chem.ReactionReader. § Util.MultiFormatDataReader.
 Chem.ReactionWriter. § Util.MultiFormatDataWriter.
 
 Chem.CompoundMoleculeReader § Util.CompoundDataReader
+Composite Base.DataReader § Chem.MoleculeReaderBase implementation
+The reader shared reference § The requested reader instance
 
 Chem.CompoundReactionReader § Util.CompoundDataReader
+Composite Base.DataReader § Chem.ReactionReaderBase implementation
+The reader shared reference § The requested reader instance
 
 # ---
 
@@ -2052,6 +2056,8 @@ Pharm.PharmacophoreReader. § Util.MultiFormatDataReader.
 Pharm.FeatureContainerWriter. § Util.MultiFormatDataWriter.
 
 Pharm.CompoundPharmacophoreReader § Util.CompoundDataReader
+Composite Base.DataReader § Pharm.PharmacophireReaderBase implementation
+The reader shared reference § The requested reader instance
 
 #
 # --- CDPL.Grid package ---
@@ -2189,6 +2195,13 @@ DGStructureGeneratorSettings.DEFAULT_ § DGStructureGeneratorSettings.DEFAULT
 #
 *Property. § *Property.
 double § float
+std::size_t § int
+long § int
+unsigned int § int
+std::string § str
+
+*Parameter. § *Parameter.
+valuetype  <tt>double § valuetype  <tt>float
 std::size_t § int
 long § int
 unsigned int § int

@@ -45,7 +45,7 @@ namespace CDPL
     {
 
         /**
-         * \brief Chem::TautomerizationRule implementation that enumerates tautomers obtained by switching the
+         * \brief Chem::TautomerizationRule implementation that enumerates resonance structures obtained by switching the
          *        single/double bond pattern of conjugated rings (e.g. the two Kekulé forms of benzene).
          * \since 1.3
          */

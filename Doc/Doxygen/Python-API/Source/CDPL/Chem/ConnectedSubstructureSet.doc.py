@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Enumerates the connected substructures of a molecular graph of a specified bond count.
+# \brief Extracts connected molecular graph substructures comprising a specified number of bonds.
 # 
-# After construction or a call to reset(), invoke findSubstructures() with a target size to populate the inherited Chem.FragmentList with all connected subgraphs of that size. Successive findSubstructures() calls accumulate fragments in the list; use getSubstructureSize() to query the most recently requested size.
+# After construction or a call to reset(), findSubstructures() populates the parent Chem.FragmentList instance with all connected subgraphs comprising the specified number of bonds. Successive findSubstructures() calls will extend the list of previously found substructures. The most recently requested substructure size can be queried by calling getSubstructureSize().
 # 
 class ConnectedSubstructureSet(FragmentList):
 
@@ -59,7 +59,7 @@ class ConnectedSubstructureSet(FragmentList):
     ##
     # \brief Searches the specified molecular graph for connected substructures of the given size.
     # 
-    # If a molecular graph has not yet been specified (in the constructor or by a prior call to reset(const Chem.MolecularGraph&)), the method has no effect. Otherwise, all connected substructures of the specified size are added as Chem.Fragment instances to the list of previously found (if any) substructures. If the specified size is zero, substructures of size <em>1</em> (i.e. the bonds of the molecular graph) will be extracted.
+    # If a molecular graph has not yet been specified (in the constructor or by a prior call to reset()), the method has no effect. Otherwise, all connected substructures of the specified size are added as Chem.Fragment instances to the list of previously found (if any) substructures. If the specified size is zero, substructures of size <em>1</em> (i.e. the bonds of the molecular graph) will be extracted.
     # 
     # \param size The substructure size in terms of number of bonds.
     # 

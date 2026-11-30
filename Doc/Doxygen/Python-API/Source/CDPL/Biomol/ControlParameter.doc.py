@@ -190,7 +190,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies the <em>PDB</em> format version to use when generating <em>PDB</em> output (see Biomol.PDBFormatVersion).
     # 
-    # \valuetype  <tt>unsigned int</tt> 
+    # \valuetype  <tt>int</tt> 
     # \see [\ref PDB]
     # 
     PDB_FORMAT_VERSION = CDPL.Base.LookupKey('PDB_FORMAT_VERSION')
