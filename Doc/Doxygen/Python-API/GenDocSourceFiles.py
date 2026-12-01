@@ -297,7 +297,7 @@ def getAPIDocBlock(key, ident = '', func_data = None, func_name = None, class_na
 
     if not doc_block:
         mod_orig_key = key
-    
+
         for entry in CPP_API_DOC_KEY_STR_REPLACEMENTS:
             mod_orig_key = mod_orig_key.replace(entry[0], entry[1])
 

@@ -155,7 +155,7 @@ namespace CDPL
             extern CDPL_CHEM_API const unsigned int MDL_RXN_FILE_VERSION;
 
             /**
-             * \brief Default value (= \c "S") of the control-parameter Chem::ControlParameter::SMILES_RECORD_FORMAT.
+             * \brief Default value (= \c "SN") of the control-parameter Chem::ControlParameter::SMILES_RECORD_FORMAT.
              */
             extern CDPL_CHEM_API const std::string SMILES_RECORD_FORMAT;
 

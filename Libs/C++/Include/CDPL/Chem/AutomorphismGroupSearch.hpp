@@ -106,7 +106,7 @@ namespace CDPL
             /**
              * \brief Constructs and initializes the \c %AutomorphismGroupSearch instance for the specified atom and bond properties.
              * \param atom_flags Bitwise-OR combination of constants in namespace Chem::AtomPropertyFlag specifying the set of
-             *                   considered atom properties.
+             *                   considered atomic properties.
              * \param bond_flags Bitwise-OR combination of constants in namespace Chem::BondPropertyFlag specifying the set of
              *                   considered bond properties.
              */

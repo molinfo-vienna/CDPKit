@@ -55,7 +55,7 @@ namespace CDPL
             typedef std::shared_ptr<DefaultMultiConfMoleculeInputProcessor> SharedPointer;
 
             /**
-             * \brief Specifies the default set of atom properties considered when checking conformer compatibility.
+             * \brief Specifies the default set of atomic properties considered when checking conformer compatibility.
              */
             static constexpr unsigned int DEF_ATOM_PROPERTY_FLAGS =
                 AtomPropertyFlag::TYPE | AtomPropertyFlag::ISOTOPE |
@@ -70,8 +70,10 @@ namespace CDPL
             /**
              * \brief Constructs the processor with the given atom/bond property comparison configuration.
              * \param comp_names If \c true, the molecule name property must agree between successive conformers.
-             * \param atom_flags The bitwise-OR combination of Chem::AtomPropertyFlag values that must agree atom-wise.
-             * \param bond_flags The bitwise-OR combination of Chem::BondPropertyFlag values that must agree bond-wise.
+             * \param atom_flags Bitwise-OR combination of constants in namespace Chem::AtomPropertyFlag specifying the set of
+             *                   considered atomic properties.
+             * \param bond_flags Bitwise-OR combination of constants in namespace Chem::BondPropertyFlag specifying the set of
+             *                   considered bond properties.
              */
             DefaultMultiConfMoleculeInputProcessor(bool comp_names = true, unsigned int atom_flags = DEF_ATOM_PROPERTY_FLAGS, unsigned int bond_flags = DEF_BOND_PROPERTY_FLAGS);
 

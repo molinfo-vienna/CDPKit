@@ -41,10 +41,33 @@ class MultiConfMoleculeInputProcessor(Boost.Python.instance):
     # 
     def getObjectID() -> int: pass
 
+    ##
+    # \brief Performs initial tests and setup tasks for <em>tgt_molgraph</em> as the new conformer collection target.
+    # 
+    # \param tgt_molgraph The molecular graph that will store the read conformers.
+    # 
+    # \return <tt>True</tt> if <em>tgt_molgraph</em> fulfills all prerequisites and was successfully initialized, and <tt>False</tt> otherwise.
+    # 
     def init(tgt_molgraph: MolecularGraph) -> bool: pass
 
+    ##
+    # \brief Tells whether <em>conf_molgraph</em> is a conformer of the conformer collection target <em>tgt_molgraph</em>.
+    # 
+    # \param tgt_molgraph The conformer collection target.
+    # \param conf_molgraph The molecular graph representing the conformer to check.
+    # 
+    # \return <tt>True</tt> if <em>conf_molgraph</em> could be identified as a conformer of tgt_molgraph, and <tt>False</tt> otherwise.
+    # 
     def isConformation(tgt_molgraph: MolecularGraph, conf_molgraph: MolecularGraph) -> bool: pass
 
+    ##
+    # \brief Adds the set of atom 3D coordinates of <em>conf_molgraph</em> as a new conformer to <em>tgt_molgraph</em>.
+    # 
+    # \param tgt_molgraph The conformer collection target.
+    # \param conf_molgraph The molecular graph representing the conformer to add.
+    # 
+    # \return <tt>True</tt> if the conformer was added, and <tt>False</tt> if the addition failed.
+    # 
     def addConformation(tgt_molgraph: MolecularGraph, conf_molgraph: MolecularGraph) -> bool: pass
 
     objectID = property(getObjectID)

@@ -228,6 +228,7 @@ Util.BitSetArray. § Util.Array.
 *List.__setitem__ § CDPL.Util.Array.setElement
 
 *List.operator= § CDPL.Util.Array.assign
+array § list
 
 # ---
 
@@ -1990,6 +1991,11 @@ Chem.MatchExpression<Chem.Bond, Chem.MolecularGraph> § Chem.BondMatchExpression
 
 # --
 
+ControlParameterDefault.MULTI_CONF_INPUT_PROCESSOR § ControlParameterDefault.MULTI_CONF_INPUT_PROCESSOR
+MultiConfMoleculeInputProcessor() § None
+
+# --
+
 Search.getSize() § Search.getNumMappings()
 
 Search.__getitem__ § Search.getMapping
@@ -1997,6 +2003,12 @@ Search.__getitem__ § Search.getMapping
 Search § Search
 ' or iteration using the iterator pair returned by the methods begin() and end(), respectively' §
 Chem.MatchExpression implementation instance § match expression
+
+# --
+
+ElectronSystem.getSize § AtomContainer.getNumAtoms
+
+ElectronSystem.__getitem__ § AtomContainer.getAtom
 
 #
 # --- CDPL.Pharm package ---

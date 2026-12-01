@@ -40,7 +40,7 @@ namespace CDPL
     {
 
         /**
-         * \brief %Base class for objects that have a position in 3D space (e.g. Chem::Atom and Chem::Feature).
+         * \brief %Base class for objects that have a position in 3D space (e.g. Chem::Atom and Pharm::Feature).
          */
         class CDPL_CHEM_API Entity3D : public Base::PropertyContainer
         {

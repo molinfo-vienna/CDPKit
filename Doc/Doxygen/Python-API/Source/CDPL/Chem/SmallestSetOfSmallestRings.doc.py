@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Implements the perception of the <em>Smallest Set of Smallest Rings (SSSR)</em> of a molecular graphs.
+# \brief Implements the perception of the <em>Smallest Set of Smallest Rings (SSSR)</em> of a molecular graph.
 # 
 # \see [\ref BALD]
 # 

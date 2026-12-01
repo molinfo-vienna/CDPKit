@@ -65,7 +65,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies whether to check if data lines exceed the maximum allowed line length when reading or writing data.
     # 
-    # If the parameter is set to <tt>True</tt>, the length of data lines that were read from or have to be written to data encoded in one of the above mentioned formats will be checked against the maximum allowed line length. Lines that exceeded the line length limit are considered as an error condition and cause the input or output operation to fail. If <tt>CHECK_LINE_LENGTH</tt> is <tt>False</tt>, the length of data lines will not be checked and has no impact on the success of the performed I/O operation.
+    # If the parameter is set to <tt>True</tt>, the length of data lines that were read from or have to be written to data in a line length-restricted format will be checked against the maximum allowed line length. Lines that exceeded the line length limit are considered as an error condition and cause the input or output operation to fail. If <tt>CHECK_LINE_LENGTH</tt> is <tt>False</tt>, the length of data lines will not be checked and has no impact on the success of the performed I/O operation.
     # 
     # \valuetype  <tt>bool</tt>
     # 
@@ -108,7 +108,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies whether the stereo parity of atoms shall be ignored when reading or writing data in an <em>MDL CTFile</em>-based format.
     # 
-    # If the parameter is set to <tt>True</tt>, the stereo parity of atoms will be ignored both on reading (i.e. the read <em>MDL</em> parity of an input atom will not be converted to the corresponding Chem.StereoDescriptor instance and stored in the Chem.Atom property Chem.AtomProperty.STEREO_DESCRIPTOR) and writing (i.e. the property Chem.AtomProperty.MDL_PARITY is not written to the corresponding connection table data field).
+    # If the parameter is set to <tt>True</tt>, the stereo parity of atoms will be ignored both on reading (i.e. the read <em>MDL</em> parity of an input atom will not be converted to a corresponding Chem.StereoDescriptor instance that gets stored as value of the property Chem.AtomProperty.STEREO_DESCRIPTOR) and writing.
     # 
     # \valuetype  <tt>bool</tt> 
     # \see [\ref CTFILE]
@@ -205,7 +205,7 @@ class ControlParameter(Boost.Python.instance):
     MDL_CONF_ENERGY_SD_TAG = CDPL.Base.LookupKey('MDL_CONF_ENERGY_SD_TAG')
 
     ##
-    # \brief Specifies whether to output the 'aromatic' bond type value (<tt>4</tt>) in the type field of aromatic bonds when writing molecular graph data in an <em>MDL CTFile</em>-based format. On data reading, the aromaticity flag property of bonds having this type will be set to <tt>True</tt> and to <tt>False</tt> if the bond type specifies a defined bond order.
+    # \brief Specifies whether to output the 'aromatic' bond type value (= <em>4</em>) in the type field of aromatic bonds when writing molecular graph data in an <em>MDL CTFile</em>-based format. On data reading, the aromaticity flag property of bonds having this type will be set to <tt>True</tt> and to <tt>False</tt> if the bond type specifies a defined bond order.
     # 
     # \valuetype  <tt>bool</tt> 
     # \see [\ref CTFILE] 
@@ -220,6 +220,7 @@ class ControlParameter(Boost.Python.instance):
     # The data record format is specified by one of the two following format strings:
     #  - "S"
     #  - "SN"
+    #  - "NS"
     # 
     # The character 'S' denotes the <em>SMILES</em> representation of the molecular graph or reaction, and 'N' the name of the molecular graph/reaction (see Chem.MolecularGraphProperty.NAME and Chem.ReactionProperty.NAME).
     # 
@@ -286,7 +287,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies whether to generate molecule <em>SMILES</em> strings that contain atom-atom mapping numbers.
     # 
-    # If the parameter is set to <tt>True</tt>, the generated <em>SMILES</em> string will specify reaction atom-atom mapping numbers (see Chem.AtomProperty.ATOM_MAPPING_ID). If the value of <tt>SMILES_OUTPUT_ATOM_MAPPING_ID</tt> is <tt>False</tt>, atom-atom mapping numbers will not be specified.
+    # If the parameter is set to <tt>True</tt>, the generated <em>SMILES</em> string will specify reaction atom-atom mapping numbers (see Chem.AtomProperty.ATOM_MAPPING_ID). If the value of <tt>SMILES_OUTPUT_ATOM_MAPPING_ID</tt> is <tt>False</tt>, atom-atom mapping numbers will not be output.
     # 
     # \valuetype  <tt>bool</tt> 
     # \see [\ref SMILES] 
@@ -298,7 +299,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies whether to generate reaction <em>SMILES</em> strings that contain atom-atom mapping numbers.
     # 
-    # If the parameter is set to <tt>True</tt>, the generated <em>SMILES</em> string will specify reaction atom-atom mapping numbers (see Chem.AtomProperty.ATOM_MAPPING_ID). If the value of <tt>SMILES_OUTPUT_ATOM_MAPPING_ID</tt> is <tt>False</tt>, atom-atom mapping numbers will not be specified.
+    # If the parameter is set to <tt>True</tt>, the generated <em>SMILES</em> string will specify reaction atom-atom mapping numbers (see Chem.AtomProperty.ATOM_MAPPING_ID). If the value of <tt>SMILES_OUTPUT_ATOM_MAPPING_ID</tt> is <tt>False</tt>, atom-atom mapping numbers will not be output.
     # 
     # \valuetype  <tt>bool</tt> 
     # \see [\ref SMILES] 
@@ -346,7 +347,7 @@ class ControlParameter(Boost.Python.instance):
     ##
     # \brief Specifies whether to generate <em>SMILES</em> strings with kekulized aromatic rings.
     # 
-    # If the parameter is set to <tt>True</tt>, aromatic rings will be represented as <em>Kekul&eacute;</em> structures with standard (non-lowercase) atom element symbols and localized bond orders. If the value of <tt>SMILES_OUTPUT_KEKULE_FORM</tt> is <tt>False</tt>, the order of localized aromatic bonds is left unspecified and aromatic atoms of type <em>C, N, O, S, Se, Te</em> or <em>As</em> will be indicated by lowercase atom element symbols.
+    # If the parameter is set to <tt>True</tt>, aromatic rings will be represented as <em>Kekul&eacute;</em> structures with standard (non-lowercase) atom element symbols and localized bond orders. If the value of <tt>SMILES_OUTPUT_KEKULE_FORM</tt> is <tt>False</tt>, the order of localized aromatic bonds is left unspecified and aromatic atoms of type <em>C, N, O, S, P, Se, Te</em> or <em>As</em> will be indicated by lowercase atom element symbols.
     # 
     # \valuetype  <tt>bool</tt> 
     # \see [\ref SMILES] 

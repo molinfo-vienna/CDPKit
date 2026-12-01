@@ -66,11 +66,11 @@ void CDPLPythonChem::exportMultiConfMoleculeInputProcessor()
         .def(python::init<>(python::arg("self")))
         .def(CDPLPythonBase::ObjectIdentityCheckVisitor<Chem::MultiConfMoleculeInputProcessor>())
         .def("init", python::pure_virtual(&Chem::MultiConfMoleculeInputProcessor::init), 
-             python::arg("tgt_molgraph"))
+             (python::arg("self"), python::arg("tgt_molgraph")))
         .def("isConformation", python::pure_virtual(&Chem::MultiConfMoleculeInputProcessor::isConformation), 
-             (python::arg("tgt_molgraph"), python::arg("conf_molgraph")))
+             (python::arg("self"), python::arg("tgt_molgraph"), python::arg("conf_molgraph")))
         .def("addConformation", python::pure_virtual(&Chem::MultiConfMoleculeInputProcessor::addConformation), 
-             (python::arg("tgt_molgraph"), python::arg("conf_molgraph")));
+             (python::arg("self"), python::arg("tgt_molgraph"), python::arg("conf_molgraph")));
 
     python::register_ptr_to_python<Chem::MultiConfMoleculeInputProcessor::SharedPointer>();
 }

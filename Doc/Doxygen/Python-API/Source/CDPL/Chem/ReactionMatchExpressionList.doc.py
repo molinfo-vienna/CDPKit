@@ -104,9 +104,9 @@ class ReactionMatchExpressionList(ReactionMatchExpression):
     def assign(list: ReactionMatchExpressionList) -> ReactionMatchExpressionList: pass
 
     ##
-    # \brief This function fills the array with <em>num_elem</em> copies of the given <em>value</em>.
+    # \brief This function fills the list with <em>num_elem</em> copies of the given <em>value</em>.
     # 
-    # Note that the assignment completely changes the array and the new size is the same as the number of elements assigned. Old data will be lost.
+    # Note that the assignment completely changes the list and the new size is the same as the number of elements assigned. Old data will be lost.
     # 
     # \param num_elem The number of elements to be assigned.
     # \param value The value to be assigned.

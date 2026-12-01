@@ -132,7 +132,7 @@ class ControlParameterDefault(Boost.Python.instance):
     MDL_ENABLE_AROMATIC_BOND_TYPES = False
 
     ##
-    # \brief Default value (= <tt>"S"</tt>) of the control-parameter Chem.ControlParameter.SMILES_RECORD_FORMAT.
+    # \brief Default value (= <tt>"SN"</tt>) of the control-parameter Chem.ControlParameter.SMILES_RECORD_FORMAT.
     # 
     SMILES_RECORD_FORMAT = 'SN'
 
@@ -234,7 +234,7 @@ class ControlParameterDefault(Boost.Python.instance):
     MULTI_CONF_EXPORT = True
 
     ##
-    # \brief Default value (= <tt>MultiConfMoleculeInputProcessor()</tt>) of the control-parameter Chem.ControlParameter.MULTI_CONF_INPUT_PROCESSOR.
+    # \brief Default value (= <tt>None</tt>) of the control-parameter Chem.ControlParameter.MULTI_CONF_INPUT_PROCESSOR.
     # 
     MULTI_CONF_INPUT_PROCESSOR = None
 

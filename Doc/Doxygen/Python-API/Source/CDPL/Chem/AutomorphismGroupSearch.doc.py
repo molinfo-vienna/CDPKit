@@ -29,7 +29,7 @@ class AutomorphismGroupSearch(Boost.Python.instance):
     ##
     # \brief Constructs and initializes the <tt>AutomorphismGroupSearch</tt> instance for the specified atom and bond properties.
     # 
-    # \param atom_flags Bitwise-OR combination of constants in class Chem.AtomPropertyFlag specifying the set of considered atom properties.
+    # \param atom_flags Bitwise-OR combination of constants in class Chem.AtomPropertyFlag specifying the set of considered atomic properties.
     # \param bond_flags Bitwise-OR combination of constants in class Chem.BondPropertyFlag specifying the set of considered bond properties.
     # 
     def __init__(atom_flags: int = 12702, bond_flags: int = 30) -> None: pass

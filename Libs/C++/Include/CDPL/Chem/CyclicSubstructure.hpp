@@ -44,7 +44,7 @@ namespace CDPL
     {
 
         /**
-         * \brief Implements the perception of ring atoms and bonds in a molecular graph.
+         * \brief Implements the perception of atoms and bonds in cycles of a molecular graph.
          */
         class CDPL_CHEM_API CyclicSubstructure : public Fragment
         {
@@ -61,9 +61,9 @@ namespace CDPL
             CyclicSubstructure() {}
 
             /**
-             * \brief Construct a \c %CyclicSubstructure instance that consists of the ring atoms and bonds of the
+             * \brief Construct a \c %CyclicSubstructure instance storing the ring atoms and bonds of the
              *        molecular graph \a molgraph.
-             * \param molgraph The molecular graph for which to perceive ring atoms and bonds.
+             * \param molgraph The molecular graph for which to perceive the ring atoms and bonds.
              */
             CyclicSubstructure(const MolecularGraph& molgraph);
 
@@ -72,9 +72,9 @@ namespace CDPL
             CyclicSubstructure& operator=(const CyclicSubstructure&) = delete;
 
             /**
-             * \brief Replaces the currently stored atoms and bonds by the set of ring atoms and bonds of the
+             * \brief Replaces the currently stored atoms and bonds by the ring atoms and bonds of the
              *        molecular graph \a molgraph.
-             * \param molgraph The molecular graph for which to perceive ring atoms and bonds.
+             * \param molgraph The molecular graph for which to perceive the ring atoms and bonds.
              */
             void perceive(const MolecularGraph& molgraph);
 

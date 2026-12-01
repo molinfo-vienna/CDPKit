@@ -25,7 +25,7 @@
 class DefaultMultiConfMoleculeInputProcessor(MultiConfMoleculeInputProcessor):
 
     ##
-    # \brief Specifies the default set of atom properties considered when checking conformer compatibility.
+    # \brief Specifies the default set of atomic properties considered when checking conformer compatibility.
     # 
     DEF_ATOM_PROPERTY_FLAGS = 14
 
@@ -38,7 +38,7 @@ class DefaultMultiConfMoleculeInputProcessor(MultiConfMoleculeInputProcessor):
     # \brief Constructs the processor with the given atom/bond property comparison configuration.
     # 
     # \param comp_names If <tt>True</tt>, the molecule name property must agree between successive conformers.
-    # \param atom_flags The bitwise-OR combination of Chem.AtomPropertyFlag values that must agree atom-wise.
-    # \param bond_flags The bitwise-OR combination of Chem.BondPropertyFlag values that must agree bond-wise.
+    # \param atom_flags Bitwise-OR combination of constants in class Chem.AtomPropertyFlag specifying the set of considered atomic properties.
+    # \param bond_flags Bitwise-OR combination of constants in class Chem.BondPropertyFlag specifying the set of considered bond properties.
     # 
     def __init__(comp_names: bool = False, atom_flags: int = 14, bond_flags: int = 2) -> None: pass

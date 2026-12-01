@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Implements the perception of ring atoms and bonds in a molecular graph.
+# \brief Implements the perception of atoms and bonds in cycles of a molecular graph.
 # 
 class CyclicSubstructure(Fragment):
 
@@ -30,15 +30,15 @@ class CyclicSubstructure(Fragment):
     def __init__() -> None: pass
 
     ##
-    # \brief Construct a <tt>CyclicSubstructure</tt> instance that consists of the ring atoms and bonds of the molecular graph <em>molgraph</em>.
+    # \brief Construct a <tt>CyclicSubstructure</tt> instance storing the ring atoms and bonds of the molecular graph <em>molgraph</em>.
     # 
-    # \param molgraph The molecular graph for which to perceive ring atoms and bonds.
+    # \param molgraph The molecular graph for which to perceive the ring atoms and bonds.
     # 
     def __init__(molgraph: MolecularGraph) -> None: pass
 
     ##
-    # \brief Replaces the currently stored atoms and bonds by the set of ring atoms and bonds of the molecular graph <em>molgraph</em>.
+    # \brief Replaces the currently stored atoms and bonds by the ring atoms and bonds of the molecular graph <em>molgraph</em>.
     # 
-    # \param molgraph The molecular graph for which to perceive ring atoms and bonds.
+    # \param molgraph The molecular graph for which to perceive the ring atoms and bonds.
     # 
     def perceive(molgraph: MolecularGraph) -> None: pass
