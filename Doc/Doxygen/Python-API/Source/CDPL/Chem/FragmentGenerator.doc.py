@@ -22,12 +22,14 @@
 ##
 # \brief Generic rule-based molecule fragmentation engine that splits a molecular graph along bonds matching user-defined fragmentation rules.
 # 
-# Fragmentation rules are added via addFragmentationRule() (each rule has a substructure pattern describing a bond plus a numeric rule ID). Bonds matching any registered rule are scheduled for splitting, unless a registered exclude pattern overrides the split. The optional fragment filter rejects generated fragments based on a user-supplied predicate. The connectivity between the resulting fragments is exposed via the FragmentLink list, recording for each cleaved bond the two adjacent fragment indices, the cleaved bond, the matching rule and per-side atom labels.
+# Fragmentation rules are added via addFragmentationRule() (each rule has a substructure pattern describing a bond plus a numeric rule ID). Bonds matching any registered rule are scheduled for splitting, unless a registered exclude pattern overrides the split. The optional fragment filter rejects generated fragments based on a user-supplied predicate. The connectivity between the resulting fragments is exposed via the FragmentLink list, recording for each cleaved bond the indices of the two adjacent fragments, the cleaved bond, the ID of the matching rule and per-side atom labels.
 # 
 class FragmentGenerator(Boost.Python.instance):
 
     ##
     # \brief A single fragmentation rule, consisting of a bond substructure match pattern and a numeric rule ID.
+    # 
+    # In the substructure match pattern the bond to cleave needs to be marked by non-zero Chem.AtomProperty.ATOM_MAPPING_ID property values (which equal the atom labels) set (see Chem.setAtomMappingID()) on the two atoms connected by the bond.
     # 
     class FragmentationRule(Boost.Python.instance):
 
@@ -41,7 +43,7 @@ class FragmentGenerator(Boost.Python.instance):
         # \brief Constructs the fragmentation rule.
         # 
         # \param match_ptn The bond substructure match pattern (must match a single bond to be cleaved).
-        # \param id The rule identifier (forwarded to FragmentLink.getRuleID() for cleaved bonds).
+        # \param id The rule ID (forwarded to FragmentLink.getRuleID() for cleaved bonds).
         # 
         def __init__(match_ptn: MolecularGraph, id: int) -> None: pass
 
@@ -79,16 +81,16 @@ class FragmentGenerator(Boost.Python.instance):
         def setMatchPattern(ptn: MolecularGraph) -> None: pass
 
         ##
-        # \brief Returns the rule identifier.
+        # \brief Returns the rule ID.
         # 
-        # \return The numeric rule ID.
+        # \return The rule ID.
         # 
         def getID() -> int: pass
 
         ##
-        # \brief Sets the rule identifier.
+        # \brief Sets the rule ID.
         # 
-        # \param id The new numeric rule ID.
+        # \param id The new rule ID.
         # 
         def setID(id: int) -> None: pass
 
@@ -101,7 +103,7 @@ class FragmentGenerator(Boost.Python.instance):
     ##
     # \brief A pattern descriptor specifying bonds that shall not be cleaved.
     # 
-    # An exclude pattern is either rule-specific (only the matching rule is suppressed) or generic (all rules are suppressed for the matching bonds).
+    # An exclude pattern is either rule-specific (only the matching rule is suppressed) or generic (all rules are suppressed for the matching bonds). In the substructure match pattern specific bonds that shall be excluded need to be marked by arbitrary Chem.AtomProperty.ATOM_MAPPING_ID property values set (see Chem.setAtomMappingID()) on the two atoms connected by the bonds. If no such bonds are present then all bonds matched by the pattern will be excluded from cleavage.
     # 
     class ExcludePattern(Boost.Python.instance):
 
@@ -115,7 +117,7 @@ class FragmentGenerator(Boost.Python.instance):
         # \brief Constructs a rule-specific exclude pattern.
         # 
         # \param match_ptn The substructure match pattern.
-        # \param rule_id The rule ID this exclusion applies to.
+        # \param rule_id The ID of the rule this exclusion applies to.
         # 
         def __init__(match_ptn: MolecularGraph, rule_id: int) -> None: pass
 
@@ -153,14 +155,14 @@ class FragmentGenerator(Boost.Python.instance):
         def setMatchPattern(ptn: MolecularGraph) -> None: pass
 
         ##
-        # \brief Returns the rule ID this exclusion applies to (only meaningful when isGeneric() is <tt>False</tt>).
+        # \brief Returns the ID of the rule this exclusion applies to (only meaningful when isGeneric() returns <tt>False</tt>).
         # 
         # \return The rule ID.
         # 
         def getRuleID() -> int: pass
 
         ##
-        # \brief Sets the rule ID this exclusion applies to.
+        # \brief Sets the ID of the rulethis exclusion applies to.
         # 
         # \param id The new rule ID.
         # 
@@ -174,7 +176,7 @@ class FragmentGenerator(Boost.Python.instance):
         def isGeneric() -> bool: pass
 
         ##
-        # \brief Sets whether this exclude pattern is generic.
+        # \brief Specifies whether this exclude pattern is generic.
         # 
         # \param generic If <tt>True</tt>, the pattern applies to all rules. If <tt>False</tt>, only to the configured rule ID.
         # 
@@ -202,8 +204,8 @@ class FragmentGenerator(Boost.Python.instance):
         ##
         # \brief Constructs the fragment link.
         # 
-        # \param frag1_idx The index of the first fragment in the output fragment list.
-        # \param frag2_idx The index of the second fragment in the output fragment list.
+        # \param frag1_idx The zero-based index of the first fragment in the output fragment list.
+        # \param frag2_idx The zero-based index of the second fragment in the output fragment list.
         # \param bond The cleaved bond (from the original molecular graph).
         # \param rule_id The rule ID that triggered the cleavage.
         # \param atom1_label The label assigned to the first atom of the cleaved bond.
@@ -233,14 +235,14 @@ class FragmentGenerator(Boost.Python.instance):
         ##
         # \brief Returns the index of the first fragment in the output fragment list.
         # 
-        # \return The first fragment index.
+        # \return The zero-based index of the first fragment.
         # 
         def getFragment1Index() -> int: pass
 
         ##
         # \brief Returns the index of the second fragment in the output fragment list.
         # 
-        # \return The second fragment index.
+        # \return The zero-based index of the second fragment.
         # 
         def getFragment2Index() -> int: pass
 
@@ -261,14 +263,14 @@ class FragmentGenerator(Boost.Python.instance):
         ##
         # \brief Returns the label of the first atom of the cleaved bond.
         # 
-        # \return The first atom label.
+        # \return The label of the first atom.
         # 
         def getAtom1Label() -> int: pass
 
         ##
         # \brief Returns the label of the second atom of the cleaved bond.
         # 
-        # \return The second atom label.
+        # \return The label of the second atom.
         # 
         def getAtom2Label() -> int: pass
 
@@ -328,7 +330,7 @@ class FragmentGenerator(Boost.Python.instance):
     def addFragmentationRule(match_ptn: MolecularGraph, rule_id: int) -> None: pass
 
     ##
-    # \brief Appends a copy of the pre-built fragmentation rule <em>rule</em>.
+    # \brief Appends a copy of the pre-configured fragmentation rule <em>rule</em>.
     # 
     # \param rule The rule to copy and register.
     # 
@@ -375,7 +377,7 @@ class FragmentGenerator(Boost.Python.instance):
     def addExcludePattern(match_ptn: MolecularGraph, rule_id: int) -> None: pass
 
     ##
-    # \brief Appends a copy of the pre-built exclude pattern <em>excl_ptn</em>.
+    # \brief Appends a copy of the pre-configured exclude pattern <em>excl_ptn</em>.
     # 
     # \param excl_ptn The exclude pattern to copy and register.
     # 
@@ -409,7 +411,7 @@ class FragmentGenerator(Boost.Python.instance):
     ##
     # \brief Returns the number of registered exclude patterns.
     # 
-    # \return The exclude-pattern count.
+    # \return The exclude pattern count.
     # 
     def getNumExcludePatterns() -> int: pass
 

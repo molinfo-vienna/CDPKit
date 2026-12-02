@@ -55,8 +55,8 @@ namespace CDPL
          * a bond plus a numeric rule ID). Bonds matching any registered rule are scheduled for splitting,
          * unless a registered exclude pattern overrides the split. The optional fragment filter rejects
          * generated fragments based on a user-supplied predicate. The connectivity between the resulting
-         * fragments is exposed via the FragmentLink list, recording for each cleaved bond the two adjacent
-         * fragment indices, the cleaved bond, the matching rule and per-side atom labels.
+         * fragments is exposed via the FragmentLink list, recording for each cleaved bond the indices of the two adjacent
+         * fragments, the cleaved bond, the ID of the matching rule and per-side atom labels.
          */
         class CDPL_CHEM_API FragmentGenerator
         {
@@ -74,6 +74,10 @@ namespace CDPL
 
             /**
              * \brief A single fragmentation rule, consisting of a bond substructure match pattern and a numeric rule ID.
+             *
+             * In the substructure match pattern the bond to cleave needs to be marked by non-zero 
+             * Chem::AtomProperty::ATOM_MAPPING_ID property values (which equal the atom labels) 
+             * set (see Chem::setAtomMappingID()) on the two atoms connected by the bond.
              */
             class CDPL_CHEM_API FragmentationRule
             {
@@ -82,7 +86,7 @@ namespace CDPL
                 /**
                  * \brief Constructs the fragmentation rule.
                  * \param match_ptn The bond substructure match pattern (must match a single bond to be cleaved).
-                 * \param id The rule identifier (forwarded to FragmentLink::getRuleID() for cleaved bonds).
+                 * \param id The rule ID (forwarded to FragmentLink::getRuleID() for cleaved bonds).
                  */
                 FragmentationRule(const MolecularGraph::SharedPointer& match_ptn, unsigned int id);
 
@@ -99,14 +103,14 @@ namespace CDPL
                 void setMatchPattern(const MolecularGraph::SharedPointer& ptn);
 
                 /**
-                 * \brief Returns the rule identifier.
-                 * \return The numeric rule ID.
+                 * \brief Returns the rule ID.
+                 * \return The rule ID.
                  */
                 unsigned int getID() const;
 
                 /**
-                 * \brief Sets the rule identifier.
-                 * \param id The new numeric rule ID.
+                 * \brief Sets the rule ID.
+                 * \param id The new rule ID.
                  */
                 void setID(unsigned int id);
 
@@ -120,6 +124,10 @@ namespace CDPL
              *
              * An exclude pattern is either rule-specific (only the matching rule is suppressed) or generic
              * (all rules are suppressed for the matching bonds).
+             * In the substructure match pattern specific bonds that shall be excluded need to be marked by arbitrary
+             * Chem::AtomProperty::ATOM_MAPPING_ID property values 
+             * set (see Chem::setAtomMappingID()) on the two atoms connected by the bonds. If no such bonds are present 
+             * then all bonds matched by the pattern will be excluded from cleavage.
              */
             class CDPL_CHEM_API ExcludePattern
             {
@@ -128,7 +136,7 @@ namespace CDPL
                 /**
                  * \brief Constructs a rule-specific exclude pattern.
                  * \param match_ptn The substructure match pattern.
-                 * \param rule_id The rule ID this exclusion applies to.
+                 * \param rule_id The ID of the rule this exclusion applies to.
                  */
                 ExcludePattern(const MolecularGraph::SharedPointer& match_ptn, unsigned int rule_id);
 
@@ -151,13 +159,13 @@ namespace CDPL
                 void setMatchPattern(const MolecularGraph::SharedPointer& ptn);
 
                 /**
-                 * \brief Returns the rule ID this exclusion applies to (only meaningful when isGeneric() is \c false).
+                 * \brief Returns the ID of the rule this exclusion applies to (only meaningful when isGeneric() returns \c false).
                  * \return The rule ID.
                  */
                 unsigned int getRuleID() const;
 
                 /**
-                 * \brief Sets the rule ID this exclusion applies to.
+                 * \brief Sets the ID of the rulethis exclusion applies to.
                  * \param id The new rule ID.
                  */
                 void setRuleID(unsigned int id);
@@ -169,7 +177,7 @@ namespace CDPL
                 bool isGeneric() const;
 
                 /**
-                 * \brief Sets whether this exclude pattern is generic.
+                 * \brief Specifies whether this exclude pattern is generic.
                  * \param generic If \c true, the pattern applies to all rules. If \c false, only to the configured rule ID.
                  */
                 void setGeneric(bool generic);
@@ -189,8 +197,8 @@ namespace CDPL
               public:
                 /**
                  * \brief Constructs the fragment link.
-                 * \param frag1_idx The index of the first fragment in the output fragment list.
-                 * \param frag2_idx The index of the second fragment in the output fragment list.
+                 * \param frag1_idx The zero-based index of the first fragment in the output fragment list.
+                 * \param frag2_idx The zero-based index of the second fragment in the output fragment list.
                  * \param bond The cleaved bond (from the original molecular graph).
                  * \param rule_id The rule ID that triggered the cleavage.
                  * \param atom1_label The label assigned to the first atom of the cleaved bond.
@@ -201,13 +209,13 @@ namespace CDPL
 
                 /**
                  * \brief Returns the index of the first fragment in the output fragment list.
-                 * \return The first fragment index.
+                 * \return The zero-based index of the first fragment.
                  */
                 std::size_t getFragment1Index() const;
 
                 /**
                  * \brief Returns the index of the second fragment in the output fragment list.
-                 * \return The second fragment index.
+                 * \return The zero-based index of the second fragment.
                  */
                 std::size_t getFragment2Index() const;
 
@@ -225,13 +233,13 @@ namespace CDPL
 
                 /**
                  * \brief Returns the label of the first atom of the cleaved bond.
-                 * \return The first atom label.
+                 * \return The label of the first atom.
                  */
                 unsigned int getAtom1Label() const;
 
                 /**
                  * \brief Returns the label of the second atom of the cleaved bond.
-                 * \return The second atom label.
+                 * \return The label of the second atom.
                  */
                 unsigned int getAtom2Label() const;
 
@@ -306,7 +314,7 @@ namespace CDPL
             void addFragmentationRule(const MolecularGraph::SharedPointer& match_ptn, unsigned int rule_id);
 
             /**
-             * \brief Appends a copy of the pre-built fragmentation rule \a rule.
+             * \brief Appends a copy of the pre-configured fragmentation rule \a rule.
              * \param rule The rule to copy and register.
              */
             void addFragmentationRule(const FragmentationRule& rule);
@@ -383,7 +391,7 @@ namespace CDPL
             void addExcludePattern(const MolecularGraph::SharedPointer& match_ptn);
 
             /**
-             * \brief Appends a copy of the pre-built exclude pattern \a excl_ptn.
+             * \brief Appends a copy of the pre-configured exclude pattern \a excl_ptn.
              * \param excl_ptn The exclude pattern to copy and register.
              */
             void addExcludePattern(const ExcludePattern& excl_ptn);
@@ -437,7 +445,7 @@ namespace CDPL
 
             /**
              * \brief Returns the number of registered exclude patterns.
-             * \return The exclude-pattern count.
+             * \return The exclude pattern count.
              */
             std::size_t getNumExcludePatterns() const;
 

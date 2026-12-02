@@ -146,6 +146,7 @@ Base.PropertyContainer.getSize § Base.PropertyContainer.getNumProperties
 Base.PropertyContainer.__delitem__ § Base.PropertyContainer.removeProperty
 
 Base.PropertyContainer.__setitem__ § Base.PropertyContainer.setProperty
+of type Base.Any and empty, i.e. the method Base.Any.isEmpty() returns <tt>True</tt> § \c None
 
 Base.PropertyContainer.__getitem__(key) § Base.PropertyContainer.getProperty(key,throw_)
 Otherwise an empty Base.Any instance gets returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt> § Otherwise a Base.ItemNotFound exception will be thrown
@@ -1905,11 +1906,23 @@ Chem.*.AtomSequence.getSize § Chem.AtomContainer.getNumAtoms
 Chem.*.AtomSequence.__getitem__ § Chem.AtomContainer.getAtom
 getNumAtoms() § \c len(self)
 
+Chem.Fragment.AtomSequence.__delitem__(idx) § Chem.Fragment.removeAtom(idx)
+getNumAtoms() § \c len(self)
+
+Chem.Molecule.AtomSequence.__delitem__(idx) § Chem.Molecule.removeAtom(idx)
+getNumAtoms() § \c len(self)
+
 # --
 
 Chem.*.BondSequence.getSize § Chem.BondContainer.getNumBonds
 
 Chem.*.BondSequence.__getitem__ § Chem.BondContainer.getBond
+getNumBonds() § \c len(self)
+
+Chem.Fragment.BondSequence.__delitem__(idx) § Chem.Fragment.removeBond(idx)
+getNumBonds() § \c len(self)
+
+Chem.Molecule.BondSequence.__delitem__(idx) § Chem.Molecule.removeBond(idx)
 getNumBonds() § \c len(self)
 
 # --
@@ -2009,6 +2022,16 @@ Chem.MatchExpression implementation instance § match expression
 ElectronSystem.getSize § AtomContainer.getNumAtoms
 
 ElectronSystem.__getitem__ § AtomContainer.getAtom
+
+# --
+
+HashCodeCalculator.__call__ § HashCodeCalculator.calculate
+
+HashCodeCalculator.setAtomHashSeed § HashCodeCalculator.setAtomHashSeed
+A HashCodeCalculator.AtomHashSeedFunction instance that wraps the target function § The new atom hash seed function
+
+HashCodeCalculator.setBondHashSeed § HashCodeCalculator.setBondHashSeed
+A HashCodeCalculator.BondHashSeedFunction instance that wraps the target function § The new bond hash seed function
 
 #
 # --- CDPL.Pharm package ---
@@ -2287,5 +2310,6 @@ Otherwise an empty Base.Any instance gets returned if <em>_throw</em> is <tt>Fal
 CDPL.*.*.__delitem__(key) § CDPL.Base.PropertyContainer.removeProperty(key)
 
 CDPL.*.*.__setitem__(key,val) § CDPL.Base.PropertyContainer.setProperty(key,val)
+of type Base.Any and empty, i.e. the method Base.Any.isEmpty() returns <tt>True</tt> § \c None
 
 CDPL.*.*.__contains__(key) § CDPL.Base.PropertyContainer.isPropertySet(key)

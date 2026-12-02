@@ -49,6 +49,15 @@ class Molecule(MolecularGraph):
         # 
         def __getitem__(idx: int) -> Atom: pass
 
+        ##
+        # \brief Removes the atom at index <em>idx</em>.
+        # 
+        # If the specified atom is connected to any other atoms of the molecule then the connecting bonds will also be removed.
+        # 
+        # \param idx The index of the atom to remove.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         def __delitem__(idx: int) -> None: pass
 
         ##
@@ -83,6 +92,13 @@ class Molecule(MolecularGraph):
         # 
         def __getitem__(idx: int) -> Bond: pass
 
+        ##
+        # \brief Removes the bond at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the bond to remove.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         def __delitem__(idx: int) -> None: pass
 
         ##
@@ -146,7 +162,7 @@ class Molecule(MolecularGraph):
     def addBond(atom1_idx: int, atom2_idx: int) -> Bond: pass
 
     ##
-    # \brief Removes the atom at the specified index.
+    # \brief Removes the atom at index <em>idx</em>.
     # 
     # If the specified atom is connected to any other atoms of the molecule then the connecting bonds will also be removed.
     # 
@@ -157,7 +173,7 @@ class Molecule(MolecularGraph):
     def removeAtom(idx: int) -> None: pass
 
     ##
-    # \brief Removes the bond at the specified index.
+    # \brief Removes the bond at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the bond to remove.
     # 
@@ -364,7 +380,7 @@ class Molecule(MolecularGraph):
     ##
     # \brief Sets the value of the property specified by <em>key</em> to <em>val</em>.
     # 
-    # If <em>val</em> is of type Base.Any and empty, i.e. the method Base.Any.isEmpty() returns <tt>True</tt>, and a property entry for <em>key</em> exists, the entry gets erased (equivalent to removeProperty() with <em>key</em> as argument).
+    # If <em>val</em> is \c None, and a property entry for <em>key</em> exists, the entry gets erased (equivalent to removeProperty() with <em>key</em> as argument).
     # 
     # \param key The key of the property value to assign or remove.
     # \param val The value of the property.

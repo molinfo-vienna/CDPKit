@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Concrete implementation of the Chem.MolecularGraph interface that stores references to selectable Chem.Atom and Chem.Bond instances.
+# \brief Concrete implementation of the Chem.MolecularGraph interface that stores references to arbitrary Chem.Atom and Chem.Bond instances.
 # 
-# Atoms and bonds are added via addAtom() / addBond() and removed via removeAtom() / removeBond(). Adding a bond automatically adds its end atoms when needed and removing an atom automatically removes any referenced incident bonds. Unlike a Chem.Molecule instance, a <tt>Fragment</tt> instance does not own its atoms and bonds. It is typically used to represent substructures comprising atoms and bonds that live elsewhere.
+# Atoms and bonds can be added via addAtom() / addBond() and removed via removeAtom() / removeBond(). Adding a bond also adds its end atoms if not yet present in the fragment. Removing an atom automatically removes any referenced incident bonds. Unlike a Chem.Molecule instance, a <tt>Fragment</tt> instance does not own its atoms and bonds. It is typically used to represent substructures comprising atoms and bonds that live elsewhere.
 # 
 # \note Since <tt>Fragment</tt> does not own the referenced atoms or bonds they must outlive any <tt>Fragment</tt> instance that references them!
 # 
@@ -51,6 +51,15 @@ class Fragment(MolecularGraph):
         # 
         def __getitem__(idx: int) -> Atom: pass
 
+        ##
+        # \brief Removes the atom at index <em>idx</em>.
+        # 
+        # If the specified atom is connected to any other atoms of the fragment, the connecting bonds will also be removed.
+        # 
+        # \param idx The zero-based index of the atom to remove.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         def __delitem__(idx: int) -> None: pass
 
         ##
@@ -85,6 +94,13 @@ class Fragment(MolecularGraph):
         # 
         def __getitem__(idx: int) -> Bond: pass
 
+        ##
+        # \brief Removes the bond at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the bond to remove.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         def __delitem__(idx: int) -> None: pass
 
         ##
@@ -143,7 +159,7 @@ class Fragment(MolecularGraph):
     def addAtom(atom: Atom) -> bool: pass
 
     ##
-    # \brief Removes the atom at the specified index.
+    # \brief Removes the atom at index <em>idx</em>.
     # 
     # If the specified atom is connected to any other atoms of the fragment, the connecting bonds will also be removed.
     # 
@@ -176,7 +192,7 @@ class Fragment(MolecularGraph):
     def addBond(bond: Bond) -> bool: pass
 
     ##
-    # \brief Removes the bond at the specified index.
+    # \brief Removes the bond at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the bond to remove.
     # 
@@ -275,7 +291,7 @@ class Fragment(MolecularGraph):
     ##
     # \brief Sets the value of the property specified by <em>key</em> to <em>val</em>.
     # 
-    # If <em>val</em> is of type Base.Any and empty, i.e. the method Base.Any.isEmpty() returns <tt>True</tt>, and a property entry for <em>key</em> exists, the entry gets erased (equivalent to removeProperty() with <em>key</em> as argument).
+    # If <em>val</em> is \c None, and a property entry for <em>key</em> exists, the entry gets erased (equivalent to removeProperty() with <em>key</em> as argument).
     # 
     # \param key The key of the property value to assign or remove.
     # \param val The value of the property.

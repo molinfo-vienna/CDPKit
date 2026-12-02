@@ -113,7 +113,7 @@ namespace CDPL
             virtual Atom& addAtom() = 0;
 
             /**
-             * \brief Removes the atom at the specified index.
+             * \brief Removes the atom at index \a idx.
              *
              * If the specified atom is connected to any other atoms of the molecule then the connecting bonds
              * will also be removed.
@@ -151,7 +151,7 @@ namespace CDPL
             virtual Bond& addBond(std::size_t atom1_idx, std::size_t atom2_idx) = 0;
 
             /**
-             * \brief Removes the bond at the specified index.
+             * \brief Removes the bond at index \a idx.
              * \param idx The zero-based index of the bond to remove.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumBonds()).
              */

@@ -46,10 +46,10 @@ namespace CDPL
     {
 
         /**
-         * \brief Concrete implementation of the Chem::MolecularGraph interface that stores references to selectable Chem::Atom and Chem::Bond instances.
+         * \brief Concrete implementation of the Chem::MolecularGraph interface that stores references to arbitrary Chem::Atom and Chem::Bond instances.
          *
-         * Atoms and bonds are added via addAtom() / addBond() and removed via removeAtom() / removeBond().
-         * Adding a bond automatically adds its end atoms when needed and removing an atom automatically 
+         * Atoms and bonds can be added via addAtom() / addBond() and removed via removeAtom() / removeBond().
+         * Adding a bond also adds its end atoms if not yet present in the fragment. Removing an atom automatically 
          * removes any referenced incident bonds. Unlike a Chem::Molecule instance, a \c %Fragment instance does not own its atoms and bonds. 
          * It is typically used to represent substructures comprising atoms and bonds that live elsewhere.
          *
@@ -199,7 +199,7 @@ namespace CDPL
             bool addBond(const Bond& bond);
 
             /**
-             * \brief Removes the atom at the specified index.
+             * \brief Removes the atom at index \a idx.
              *
              * If the specified atom is connected to any other atoms of the fragment, the connecting bonds
              * will also be removed.
@@ -233,7 +233,7 @@ namespace CDPL
             bool removeAtom(const Atom& atom);
 
             /**
-             * \brief Removes the bond at the specified index.
+             * \brief Removes the bond at index \a idx.
              * \param idx The zero-based index of the bond to remove.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumBonds()).
              */

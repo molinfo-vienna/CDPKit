@@ -53,14 +53,13 @@ namespace CDPL
          * \brief Computes 64-bit hash codes that are characteristic for the topology of a molecular graph and
          *        the properties of its atoms and bonds.
          *
-         * The algorithm assigns initial seeds to each atom and bond through the user-replaceable
-         * functors HashCodeCalculator::AtomHashSeedFunction and HashCodeCalculator::BondHashSeedFunction,
-         * iteratively propagates the seeds over the graph topology in the spirit of Morgan-style
+         * The algorithm assigns initial seeds to each atom and bond through user-replaceable
+         * functors, iteratively propagates the seeds over the graph topology in the spirit of Morgan-style
          * extended connectivity hashing, and finally folds the per-atom hash codes into a single
          * 64-bit unsigned integer result via an SHA-style mixing step. The default seed functors
          * (DefAtomHashSeedFunctor, DefBondHashSeedFunctor) take into account the property flags
-         * specified by the static constants DEF_ATOM_PROPERTY_FLAGS and DEF_BOND_PROPERTY_FLAGS,
-         * respectively.
+         * specified by the static constants HashCodeCalculator::DEF_ATOM_PROPERTY_FLAGS and 
+         * HashCodeCalculator::DEF_BOND_PROPERTY_FLAGS, respectively.
          *
          * \see [\ref MHASH]
          */
@@ -104,11 +103,11 @@ namespace CDPL
                  *  - Chem::AtomPropertyFlag::AROMATICITY
                  *  - and Chem::AtomPropertyFlag::CIP_CONFIGURATION
                  *
-                 * \param calculator The \c %HashCodeCalculator instance that 'owns' the functor object.
+                 * \param calc The \c %HashCodeCalculator instance that 'owns' the functor object.
                  * \param flags Specifies the set of considered atomic properties.
                  */
-                DefAtomHashSeedFunctor(const HashCodeCalculator& calculator, unsigned int flags = DEF_ATOM_PROPERTY_FLAGS):
-                    calculator(calculator), flags(flags) {}
+                DefAtomHashSeedFunctor(const HashCodeCalculator& calc, unsigned int flags = DEF_ATOM_PROPERTY_FLAGS):
+                    calculator(calc), flags(flags) {}
 
                 /**
                  * \brief Generates an initial hash code value (seed) for the specified atom.
