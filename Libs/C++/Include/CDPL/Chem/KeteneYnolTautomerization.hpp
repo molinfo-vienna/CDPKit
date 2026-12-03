@@ -49,7 +49,7 @@ namespace CDPL
             /**
              * \brief Constructs the rule and registers the corresponding ketene ⇄ ynol transformation patterns.
              *
-             * Numeric rule ID: Chem::TautomerizationType::KETENE_YNOL.
+             * Numeric rule identifier: Chem::TautomerizationType::KETENE_YNOL.
              */
             KeteneYnolTautomerization();
         };

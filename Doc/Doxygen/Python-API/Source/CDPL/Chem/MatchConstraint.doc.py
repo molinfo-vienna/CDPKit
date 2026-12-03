@@ -22,7 +22,7 @@
 ##
 # \brief Describes a single attribute comparison constraint between a query and a target object.
 # 
-# Each constraint is identified by an integer identifier (e.g. Chem.AtomMatchConstraint.AROMATICITY) and pairs it with a relation (<, ==, >, <=, >=, != or any) plus an optional query-side value stored in a Base.Any instance.
+# Each constraint consists of an integer identifier (e.g. Chem.AtomMatchConstraint.AROMATICITY) paired with a relation (<, ==, >, <=, >=, != or any) plus an optional query-side value stored in a Base.Any instance.
 # 
 class MatchConstraint(Boost.Python.instance):
 
@@ -73,9 +73,10 @@ class MatchConstraint(Boost.Python.instance):
     def __init__(constr: MatchConstraint) -> None: pass
 
     ##
-    # \brief Contructs the \c MatchConstraint instance.
-    # \param id 
-    # \param rel 
+    # \brief Constructs the <tt>MatchConstraint</tt> instance with the given identifier and relational constraint on the values of matching query/target attribute pairs.
+    # 
+    # \param id The identifier of the match constraint.
+    # \param rel The relational constraint on the values of matching query/target attribute pairs.
     # 
     def __init__(id: int, rel: Relation) -> None: pass
 
@@ -133,14 +134,14 @@ class MatchConstraint(Boost.Python.instance):
     ##
     # \brief Sets the value of the query attribute.
     # 
-    # \param val The value of the query attribute.
+    # \param val The new value of the query attribute.
     # 
     def setValue(val: Base.Any) -> None: pass
 
     ##
     # \brief Tells whether a query attribute value has been set.
     # 
-    # \return <tt>True</tt> if the value of the query attribute has been set, <tt>False</tt> otherwise.
+    # \return <tt>True</tt> if a query attribute value has been set, and <tt>False</tt> otherwise.
     # 
     def hasValue() -> bool: pass
 

@@ -49,7 +49,7 @@ namespace CDPL
             /**
              * \brief Constructs the rule and registers the corresponding phosphinic acid tautomer transformation patterns.
              *
-             * Numeric rule ID: Chem::TautomerizationType::PHOSPHINIC_ACID.
+             * Numeric rule identifier: Chem::TautomerizationType::PHOSPHINIC_ACID.
              */
             PhosphinicAcidTautomerization();
         };

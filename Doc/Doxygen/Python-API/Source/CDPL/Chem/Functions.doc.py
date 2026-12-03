@@ -326,7 +326,7 @@ def setAromaticityFlags(molgraph: MolecularGraph, overwrite: bool) -> None: pass
 # \brief Sets the value of the Chem.AtomProperty.ATOM_MAPPING_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new reactant-to-product atom mapping ID.
+# \param id The new reactant-to-product atom mapping identifier.
 # 
 def setAtomMappingID(atom: Atom, id: int) -> None: pass
 
@@ -344,7 +344,7 @@ def hasAtomMappingID(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored reactant-to-product atom mapping ID.
+# \return The stored reactant-to-product atom mapping identifier.
 # 
 def getAtomMappingID(atom: Atom) -> int: pass
 
@@ -651,7 +651,7 @@ def getCompleteBondCount(molgraph: MolecularGraph) -> int: pass
 # \brief Sets the value of the Chem.AtomProperty.COMPONENT_GROUP_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new component-group ID.
+# \param id The new component-group identifier.
 # 
 def setComponentGroupID(atom: Atom, id: int) -> None: pass
 
@@ -669,7 +669,7 @@ def hasComponentGroupID(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored component-group ID.
+# \return The stored component-group identifier.
 # 
 def getComponentGroupID(atom: Atom) -> int: pass
 
@@ -2037,7 +2037,7 @@ def clearMOL2SubstructureChain(atom: Atom) -> None: pass
 # \brief Sets the value of the Chem.AtomProperty.MOL2_SUBSTRUCTURE_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new <em>Sybyl MOL2</em> substructure ID.
+# \param id The new <em>Sybyl MOL2</em> substructure identifier.
 # 
 def setMOL2SubstructureID(atom: Atom, id: int) -> None: pass
 
@@ -2055,7 +2055,7 @@ def hasMOL2SubstructureID(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored <em>Sybyl MOL2</em> substructure ID.
+# \return The stored <em>Sybyl MOL2</em> substructure identifier.
 # 
 def getMOL2SubstructureID(atom: Atom) -> int: pass
 
@@ -2462,38 +2462,38 @@ def getMatchExpressionString(bond: Bond) -> str: pass
 def clearMatchExpressionString(bond: Bond) -> None: pass
 
 ##
-# \brief Returns the largest atom mapping ID assigned to any atom of <em>cntnr</em>.
+# \brief Returns the largest atom mapping identifier assigned to any atom of <em>cntnr</em>.
 # 
 # \param cntnr The atom container.
 # 
-# \return The largest atom mapping ID (zero if no atom carries an atom mapping ID).
+# \return The largest atom mapping identifier (zero if no atom carries an atom mapping identifier).
 # 
 def getMaxAtomMappingID(cntnr: AtomContainer) -> int: pass
 
 ##
-# \brief Returns the largest atom mapping ID found for any of the atoms of the components of the reaction <em>rxn</em>.
+# \brief Returns the largest atom mapping identifier found for any of the atoms of the components of the reaction <em>rxn</em>.
 # 
 # \param rxn The reaction to scan.
 # 
-# \return The largest atom mapping ID, or zero if no IDs are assigned.
+# \return The largest atom mapping identifier, or zero if no identifiers are assigned.
 # 
 def getMaxAtomMappingID(rxn: Reaction) -> int: pass
 
 ##
-# \brief Returns the largest component-group ID assigned to any atom of <em>cntnr</em>.
+# \brief Returns the largest component-group identifier assigned to any atom of <em>cntnr</em>.
 # 
 # \param cntnr The atom container.
 # 
-# \return The largest component-group ID (zero if no atom carries a component-group ID).
+# \return The largest component-group identifier (zero if no atom carries a component-group identifier).
 # 
 def getMaxComponentGroupID(cntnr: AtomContainer) -> int: pass
 
 ##
-# \brief Returns the largest component group ID found for any of the atoms of the components of the reaction <em>rxn</em>.
+# \brief Returns the largest component group identifier found for any of the atoms of the components of the reaction <em>rxn</em>.
 # 
 # \param rxn The reaction to scan.
 # 
-# \return The largest component group ID, or zero if no IDs are assigned.
+# \return The largest component group identifier, or zero if no identifiers are assigned.
 # 
 def getMaxComponentGroupID(rxn: Reaction) -> int: pass
 
@@ -3364,7 +3364,7 @@ def getSymbolForType(atom: Atom) -> str: pass
 # \brief Sets the value of the Chem.AtomProperty.SYMMETRY_CLASS property of the atom <em>atom</em> to <em>class_id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param class_id The new topological-symmetry class ID.
+# \param class_id The new topological-symmetry class identifier.
 # 
 def setSymmetryClass(atom: Atom, class_id: int) -> None: pass
 
@@ -3382,7 +3382,7 @@ def hasSymmetryClass(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored topological-symmetry class ID.
+# \return The stored topological-symmetry class identifier.
 # 
 def getSymmetryClass(atom: Atom) -> int: pass
 
@@ -4837,7 +4837,7 @@ def perceiveAromaticSubstructure(molgraph: MolecularGraph) -> Fragment: pass
 def perceiveAromaticSubstructure(molgraph: MolecularGraph, overwrite: bool) -> Fragment: pass
 
 ##
-# \brief Derives the reactant-to-product atom mapping from the atom mapping IDs of the reaction <em>rxn</em>.
+# \brief Derives the reactant-to-product atom mapping from the atom mapping identifiers of the reaction <em>rxn</em>.
 # 
 # \param rxn The reaction.
 # 
@@ -5076,7 +5076,7 @@ def perceiveSybylType(bond: Bond, molgraph: MolecularGraph) -> int: pass
 # \brief Computes and stores topological symmetry classes for the atoms of the molecular graph <em>molgraph</em>.
 # 
 # \param molgraph The molecular graph.
-# \param overwrite Specifies whether already existing symmetry class ID properties should be replaced.
+# \param overwrite Specifies whether already existing symmetry class identifier properties should be replaced.
 # \param atom_flags A bitmask of Chem.AtomPropertyFlag flags controlling which atomic properties affect the perception.
 # \param bond_flags A bitmask of Chem.BondPropertyFlag flags controlling which bond properties affect the perception.
 # \param inc_impl_h If <tt>True</tt>, implicit hydrogens are treated as if they were explicit. Otherwise, they are ignored.

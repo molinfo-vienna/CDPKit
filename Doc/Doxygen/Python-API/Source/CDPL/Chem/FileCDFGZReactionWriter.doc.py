@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the gzip-compressed native I/O format of the <em>%CDPL</em>.
+# \brief Writer for files storing reaction data in the gzip-compressed native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFGZReactionWriter(ReactionWriterBase):
 

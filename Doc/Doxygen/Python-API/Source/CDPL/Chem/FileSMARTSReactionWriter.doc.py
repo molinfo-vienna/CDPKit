@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
+# \brief Writer for files storing reaction data in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
 # 
 class FileSMARTSReactionWriter(ReactionWriterBase):
 

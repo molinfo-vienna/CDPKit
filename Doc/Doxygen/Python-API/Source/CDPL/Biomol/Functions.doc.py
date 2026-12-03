@@ -89,7 +89,7 @@ def clearBFactor(atom: Chem.Atom) -> None: pass
 # \brief Sets the value of the Biomol.AtomProperty.CHAIN_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new chain ID.
+# \param id The new chain identifier.
 # 
 def setChainID(atom: Chem.Atom, id: str) -> None: pass
 
@@ -98,7 +98,7 @@ def setChainID(atom: Chem.Atom, id: str) -> None: pass
 # 
 # \param atom The atom for which to query the property value.
 # 
-# \return <tt>True</tt> if the chain ID is set, and <tt>False</tt> otherwise.
+# \return <tt>True</tt> if the chain identifier is set, and <tt>False</tt> otherwise.
 # 
 def hasChainID(atom: Chem.Atom) -> bool: pass
 
@@ -107,7 +107,7 @@ def hasChainID(atom: Chem.Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The chain ID.
+# \return The chain identifier.
 # 
 def getChainID(atom: Chem.Atom) -> str: pass
 
@@ -122,7 +122,7 @@ def clearChainID(atom: Chem.Atom) -> None: pass
 # \brief Sets the value of the Biomol.MolecularGraphProperty.CHAIN_ID property of the molecular graph <em>molgraph</em> to <em>id</em>.
 # 
 # \param molgraph The molecular graph for which to set the property value.
-# \param id The new chain ID.
+# \param id The new chain identifier.
 # 
 def setChainID(molgraph: Chem.MolecularGraph, id: str) -> None: pass
 
@@ -131,7 +131,7 @@ def setChainID(molgraph: Chem.MolecularGraph, id: str) -> None: pass
 # 
 # \param molgraph The molecular graph for which to query the property value.
 # 
-# \return <tt>True</tt> if the chain ID is set, and <tt>False</tt> otherwise.
+# \return <tt>True</tt> if the chain identifier is set, and <tt>False</tt> otherwise.
 # 
 def hasChainID(molgraph: Chem.MolecularGraph) -> bool: pass
 
@@ -140,7 +140,7 @@ def hasChainID(molgraph: Chem.MolecularGraph) -> bool: pass
 # 
 # \param molgraph The molecular graph for which to return the property value.
 # 
-# \return The chain ID.
+# \return The chain identifier.
 # 
 def getChainID(molgraph: Chem.MolecularGraph) -> str: pass
 
@@ -155,7 +155,7 @@ def clearChainID(molgraph: Chem.MolecularGraph) -> None: pass
 # \brief Sets the value of the Biomol.AtomProperty.ENTITY_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new entity ID.
+# \param id The new entity identifier.
 # 
 def setEntityID(atom: Chem.Atom, id: str) -> None: pass
 
@@ -164,7 +164,7 @@ def setEntityID(atom: Chem.Atom, id: str) -> None: pass
 # 
 # \param atom The atom for which to query the property value.
 # 
-# \return <tt>True</tt> if the entity ID is set, and <tt>False</tt> otherwise.
+# \return <tt>True</tt> if the entity identifier is set, and <tt>False</tt> otherwise.
 # 
 def hasEntityID(atom: Chem.Atom) -> bool: pass
 
@@ -173,7 +173,7 @@ def hasEntityID(atom: Chem.Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The entity ID. 
+# \return The entity identifier. 
 # 
 # \since 1.2
 # 
@@ -899,7 +899,7 @@ def isPDBBackboneAtom(atom: Chem.Atom) -> bool: pass
 # 
 # \param atom The atom to test.
 # \param res_code The <em>PDB</em> three-letter residue code to match (or <tt>None</tt> to ignore).
-# \param chain_id The <em>PDB</em> chain ID to match (or <tt>None</tt> to ignore).
+# \param chain_id The <em>PDB</em> chain identifier to match (or <tt>None</tt> to ignore).
 # \param res_seq_no The <em>PDB</em> residue sequence number to match (or Biomol.IGNORE_SEQUENCE_NO to ignore).
 # \param ins_code The <em>PDB</em> insertion code to match (or <em>0</em> to ignore).
 # \param model_no The <em>PDB</em> model number to match (or <em>0</em> to ignore).
@@ -917,7 +917,7 @@ def matchesResidueInfo(atom: Chem.Atom, res_code: str = '', chain_id: str = '', 
 # 
 # \param molgraph The molecular graph to test.
 # \param res_code The <em>PDB</em> three-letter residue code to match (or <tt>None</tt> to ignore).
-# \param chain_id The <em>PDB</em> chain ID to match (or <tt>None</tt> to ignore).
+# \param chain_id The <em>PDB</em> chain identifier to match (or <tt>None</tt> to ignore).
 # \param res_seq_no The <em>PDB</em> residue sequence number to match (or Biomol.IGNORE_SEQUENCE_NO to ignore).
 # \param ins_code The <em>PDB</em> insertion code to match (or <em>0</em> to ignore).
 # \param model_no The <em>PDB</em> model number to match (or <em>0</em> to ignore).

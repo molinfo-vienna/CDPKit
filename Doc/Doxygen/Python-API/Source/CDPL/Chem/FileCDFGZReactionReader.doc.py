@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for reaction data files in the gzip-compressed native I/O format of the <em>%CDPL</em>.
+# \brief Reader for files storing reaction data in the gzip-compressed native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFGZReactionReader(ReactionReaderBase):
 

@@ -46,10 +46,10 @@ class SymmetryClassCalculator(Boost.Python.instance):
     ##
     # \brief Constructs the <tt>SymmetryClassCalculator</tt> instance and perceives the topological symmetry classes of the atoms in the molecular graph <em>molgraph</em>.
     # 
-    # The perceived class IDs are stored in the same order as the atoms appear in the atom list of the molecular graph so that the symmetry class of an atom is accessible via its index.
+    # The perceived class identifiers are stored in the same order as the atoms appear in the atom list of the molecular graph so that the symmetry class of an atom is accessible via its index.
     # 
     # \param molgraph The molecular graph for which to perceive the symmetry classes.
-    # \param class_ids An array containing the perceived symmetry class IDs.
+    # \param class_ids An array containing the perceived symmetry class identifiers.
     # 
     def __init__(molgraph: MolecularGraph, class_ids: Util.STArray) -> None: pass
 
@@ -131,10 +131,10 @@ class SymmetryClassCalculator(Boost.Python.instance):
     ##
     # \brief Perceives the topological symmetry classes of the atoms in the molecular graph <em>molgraph</em>.
     # 
-    # The perceived class IDs are stored in the same order as the atoms appear in the atom list of the molecular graph so that the symmetry class of an atom is accessible via its index.
+    # The perceived class identifiers are stored in the same order as the atoms appear in the atom list of the molecular graph so that the symmetry class of an atom is accessible via its index.
     # 
     # \param molgraph The molecular graph for which to perceive the symmetry classes.
-    # \param class_ids An array containing the perceived symmetry class IDs.
+    # \param class_ids An array containing the perceived symmetry class identifiers.
     # 
     def calculate(molgraph: MolecularGraph, class_ids: Util.STArray) -> None: pass
 

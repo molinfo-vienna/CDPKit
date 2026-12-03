@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the <em>Daylight SMILES</em> [\ref SMILES] format.
+# \brief Writer for files storing reaction data in the <em>Daylight SMILES</em> [\ref SMILES] format.
 # 
 class FileSMILESReactionWriter(ReactionWriterBase):
 

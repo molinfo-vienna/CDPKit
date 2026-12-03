@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Generates 3D coordinates for the hydrogen atoms of a molecular graph from the existing positions of their heavy atom neighbors.
+# \brief Generates 3D coordinates for the hydrogen atoms of a molecular graph from the positions and hybridization states of connected atoms.
 # 
-# For every hydrogen-bearing center the calculator picks a coordination geometry (linear, trigonal-planar, tetrahedral, square-planar, trigonal-/pentagonal-bipyramidal or octahedral) consistent with the heavy atom neighborhood and places the hydrogens at appropriate template positions, oriented to avoid clashes with already positioned substituents. Heavy-atom coordinates can be supplied through user-defined accessor functions. By default only hydrogens without specified 3D coordinates are placed (see undefinedOnly()).
+# For every hydrogen-bearing atom the calculator picks a coordination geometry (linear, trigonal-planar, tetrahedral, square-planar, trigonal-/pentagonal-bipyramidal or octahedral) consistent with the hybridization state and places the hydrogens at appropriate template positions, oriented to avoid clashes with already positioned substituents. %Atom 3D coordinates are supplied through user-definable accessor functions (see setAtom3DCoordinatesFunction()). By default, only hydrogens without already existing 3D coordinates are placed (see undefinedOnly()).
 # 
 class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
 
@@ -38,7 +38,7 @@ class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
     # 
     # \param molgraph The molecular graph for which to calculate hydrogen 3D coordinates.
     # \param coords An array containing the output heavy atom and hydrogen 3D coordinates.
-    # \param undef_only Specifies whether or not to recalculate already defined hydrogen 3D coordinates.
+    # \param undef_only Specifies whether or not to recalculate already present hydrogen 3D coordinates.
     # 
     def __init__(molgraph: MolecularGraph, coords: Math.Vector3DArray, undef_only: bool = True) -> None: pass
 
@@ -55,16 +55,16 @@ class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
     def getObjectID() -> int: pass
 
     ##
-    # \brief Allows to specify whether already defined hydrogen atom 3D coordinates have to be recalculated or are left unchanged.
+    # \brief Allows to specify whether already present hydrogen atom 3D coordinates have to be recalculated or are left unchanged.
     # 
-    # \param undef_only <tt>True</tt> if already defined hydrogen 3D coordinates have to be left unchanged, and <tt>False</tt> otherwise.
+    # \param undef_only <tt>True</tt> if already present hydrogen 3D coordinates have to be left unchanged, and <tt>False</tt> otherwise.
     # 
-    # \note The default setting is to calculate coordinates only for hydrogens without defined 3D coordinates.
+    # \note The default setting is to calculate coordinates only for hydrogens without existing 3D coordinates.
     # 
     def undefinedOnly(undef_only: bool) -> None: pass
 
     ##
-    # \brief Tells whether already defined hydrogen atom 3D coordinates are recalculated or left unchanged.
+    # \brief Tells whether already present hydrogen atom 3D coordinates are recalculated or left unchanged.
     # 
     # \return <tt>True</tt> if already defined hydrogen 3D coordinates are left unchanged, and <tt>False</tt> otherwise.
     # 
@@ -74,6 +74,8 @@ class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
     # \brief Specifies a function for the retrieval of atom 3D coordinates.
     # 
     # \param func The atom 3D coordinates retrieval function.
+    # 
+    # \note By default, the function Chem.get3DCoordinates(Entity3D) is used.
     # 
     def setAtom3DCoordinatesFunction(func: Atom3DCoordinatesFunction) -> None: pass
 
@@ -89,6 +91,8 @@ class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
     # 
     # \param func The atom 3D coordinates check function.
     # 
+    # \note By default, the function Chem.has3DCoordinates() is used.
+    # 
     def setAtom3DCoordinatesCheckFunction(func: AtomPredicate) -> None: pass
 
     ##
@@ -101,7 +105,7 @@ class Hydrogen3DCoordinatesCalculator(Boost.Python.instance):
     ##
     # \brief Initializes the calculator for the molecular graph <em>molgraph</em>.
     # 
-    # The actual hydrogen placement is performed by calling calculate(Math.Vector3DArray&, bool).
+    # To perform the actual hydrogen placement the method calculate() needs to be called.
     # 
     # \param molgraph The molecular graph for which to set up the calculation.
     # 

@@ -49,7 +49,7 @@ namespace CDPL
             /**
              * \brief Constructs the rule and registers the corresponding nitroso ⇄ oxime transformation patterns.
              *
-             * Numeric rule ID: Chem::TautomerizationType::NITROSO_OXIME.
+             * Numeric rule identifier: Chem::TautomerizationType::NITROSO_OXIME.
              */
             NitrosoOximeTautomerization();
         };

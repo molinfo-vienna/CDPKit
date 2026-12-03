@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the native I/O format of the <em>JSME Molecular Editor</em> [\ref JME].
+# \brief Writer for files storing reaction data in the native I/O format of the <em>JSME Molecular Editor</em> [\ref JME].
 # 
 class FileJMEReactionWriter(ReactionWriterBase):
 

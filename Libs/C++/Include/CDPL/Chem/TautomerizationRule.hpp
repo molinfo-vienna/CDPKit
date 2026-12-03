@@ -69,7 +69,7 @@ namespace CDPL
 
             /**
              * \brief Returns the rule identifier.
-             * \return The rule identifier (see namespace Chem::TautomerizationType for IDs of built-in rules).
+             * \return The rule identifier (see namespace Chem::TautomerizationType for identifiers of built-in rules).
              */
             virtual unsigned int getID() const = 0;
 

@@ -278,14 +278,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Biomol::AtomProperty::CHAIN_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return A \c const reference to the chain ID.
+         * \return A \c const reference to the chain identifier.
          */
         CDPL_BIOMOL_API const std::string& getChainID(const Chem::Atom& atom);
 
         /**
          * \brief Sets the value of the Biomol::AtomProperty::CHAIN_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new chain ID.
+         * \param id The new chain identifier.
          */
         CDPL_BIOMOL_API void setChainID(Chem::Atom& atom, const std::string& id);
 
@@ -298,7 +298,7 @@ namespace CDPL
         /**
          * \brief Tells whether the Biomol::AtomProperty::CHAIN_ID property of the atom \a atom is set.
          * \param atom The atom for which to query the property value.
-         * \return \c true if the chain ID is set, and \c false otherwise.
+         * \return \c true if the chain identifier is set, and \c false otherwise.
          */
         CDPL_BIOMOL_API bool hasChainID(const Chem::Atom& atom);
 
@@ -333,7 +333,7 @@ namespace CDPL
         /**
          * \brief Returns the value of the Biomol::AtomProperty::ENTITY_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return A \c const reference to the entity ID.
+         * \return A \c const reference to the entity identifier.
          * \since 1.2
          */
         CDPL_BIOMOL_API const std::string& getEntityID(const Chem::Atom& atom);
@@ -341,7 +341,7 @@ namespace CDPL
         /**
          * \brief Sets the value of the Biomol::AtomProperty::ENTITY_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new entity ID.
+         * \param id The new entity identifier.
          */
         CDPL_BIOMOL_API void setEntityID(Chem::Atom& atom, const std::string& id);
 
@@ -354,7 +354,7 @@ namespace CDPL
         /**
          * \brief Tells whether the Biomol::AtomProperty::ENTITY_ID property of the atom \a atom is set.
          * \param atom The atom for which to query the property value.
-         * \return \c true if the entity ID is set, and \c false otherwise.
+         * \return \c true if the entity identifier is set, and \c false otherwise.
          */
         CDPL_BIOMOL_API bool hasEntityID(const Chem::Atom& atom);
 
@@ -486,7 +486,7 @@ namespace CDPL
          *
          * \param atom The atom to test.
          * \param res_code The \e PDB three-letter residue code to match (or \c nullptr to ignore).
-         * \param chain_id The \e PDB chain ID to match (or \c nullptr to ignore).
+         * \param chain_id The \e PDB chain identifier to match (or \c nullptr to ignore).
          * \param res_seq_no The \e PDB residue sequence number to match (or Biomol::IGNORE_SEQUENCE_NO to ignore).
          * \param ins_code The \e PDB insertion code to match (or \e 0 to ignore).
          * \param model_no The \e PDB model number to match (or \e 0 to ignore).

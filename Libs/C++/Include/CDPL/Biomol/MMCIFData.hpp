@@ -419,30 +419,30 @@ namespace CDPL
             typedef CategoryList::iterator       CategoryIterator;
 
             /**
-             * \brief Constructs an empty \c %MMCIFData instance with an empty data-block ID.
+             * \brief Constructs an empty \c %MMCIFData instance with an empty data-block identifier.
              */
             MMCIFData() = default;
 
             /**
-             * \brief Constructs an empty \c %MMCIFData instance with the data-block ID \a id.
-             * \param id The \e mmCIF data-block ID.
+             * \brief Constructs an empty \c %MMCIFData instance with the data-block identifier \a id.
+             * \param id The \e mmCIF data-block identifier.
              */
             MMCIFData(const std::string& id);
 
             /**
-             * \brief Sets the \e mmCIF data-block ID to \a id.
-             * \param id The new data-block ID.
+             * \brief Sets the \e mmCIF data-block identifier to \a id.
+             * \param id The new data-block identifier.
              */
             void setID(const std::string& id);
 
             /**
-             * \brief Returns the \e mmCIF data-block ID.
-             * \return A \c const reference to the data-block ID.
+             * \brief Returns the \e mmCIF data-block identifier.
+             * \return A \c const reference to the data-block identifier.
              */
             const std::string& getID() const;
 
             /**
-             * \brief Removes all categories from the data record (without changing the data-block ID).
+             * \brief Removes all categories from the data record (without changing the data-block identifier).
              */
             void clear();
 

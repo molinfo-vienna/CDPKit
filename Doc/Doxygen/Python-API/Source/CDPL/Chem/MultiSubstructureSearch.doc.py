@@ -48,7 +48,7 @@ class MultiSubstructureSearch(Boost.Python.instance):
     ##
     # \brief Appends a substructure query to the internal substructure list.
     # 
-    # The query receives the 1-based ID equal to the new value of getNumSubstructures(), which is how it is referenced in the boolean expression.
+    # The query receives the 1-based identifier equal to the new value of getNumSubstructures(), which is how it is referenced in the boolean expression.
     # 
     # \param molgraph The substructure query molecular graph.
     # 

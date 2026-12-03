@@ -59,7 +59,7 @@ namespace CDPL
          * are written by means of a \c std::ostream instance that was provided to the \c %INCHIMolecularGraphWriter constructor.
          *
          * For the generation of the \e InChI output, \c %INCHIMolecularGraphWriter uses the function \c GetINCHI() of the
-         * <em>InChI C-API</em>. The return value of the function provides information about the status of the performed
+         * <em>InChI</em> C-API. The return value of the function provides information about the status of the performed
          * operation (see Chem::INCHIReturnCode) and can be accessed by the method getReturnCode().
          * Produced error and log messages are accessible via the methods getMessage() and getLogOutput(), respectively.
          *

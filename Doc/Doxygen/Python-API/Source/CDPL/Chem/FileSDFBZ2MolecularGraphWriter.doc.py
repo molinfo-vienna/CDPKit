@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the bzip2-compressed <em>MDL SD-File</em> [\ref CTFILE] format.
+# \brief Writer for files storing molecular graph data in the bzip2-compressed <em>MDL SD-File</em> [\ref CTFILE] format.
 # 
 class FileSDFBZ2MolecularGraphWriter(MolecularGraphWriterBase):
 

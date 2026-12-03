@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the bzip2-compressed <em>MDL SD-File</em> [\ref CTFILE] format.
+# \brief Reader for files storing molecule data in the bzip2-compressed <em>MDL SD-File</em> [\ref CTFILE] format.
 # 
 class FileSDFBZ2MoleculeReader(MoleculeReaderBase):
 

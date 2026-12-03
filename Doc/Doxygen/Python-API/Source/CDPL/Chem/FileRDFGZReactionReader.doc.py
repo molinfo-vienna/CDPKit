@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for reaction data files in the gzip-compressed <em>MDL RD-File</em> [\ref CTFILE] format.
+# \brief Reader for files storing reaction data in the gzip-compressed <em>MDL RD-File</em> [\ref CTFILE] format.
 # 
 class FileRDFGZReactionReader(ReactionReaderBase):
 

@@ -89,7 +89,7 @@ namespace CDPL
             /**
              * \brief Appends a substructure query to the internal substructure list.
              *
-             * The query receives the 1-based ID equal to the new value of getNumSubstructures(),
+             * The query receives the 1-based identifier equal to the new value of getNumSubstructures(),
              * which is how it is referenced in the boolean expression.
              *
              * \param molgraph A smart pointer to the substructure query molecular graph.
@@ -110,7 +110,7 @@ namespace CDPL
             /**
              * \brief Compiles the boolean substructure expression \a qry_expr.
              *
-             * Substructure IDs in the expression are 1-based and refer to the order in which queries
+             * Substructure identifiers in the expression are 1-based and refer to the order in which queries
              * were added via addSubstructure(). Supported operators are \c AND, \c OR, \c XOR and \c NOT.
              *
              * \param qry_expr The boolean expression to compile (an empty string clears the compiled expression).
@@ -120,7 +120,7 @@ namespace CDPL
             /**
              * \brief Validates the syntax of \a qry_expr without compiling it for evaluation.
              * \param qry_expr The expression to validate.
-             * \param max_substr_id Largest accepted substructure ID. Expressions referencing larger IDs are rejected.
+             * \param max_substr_id Largest accepted substructure identifier. Expressions referencing larger identifiers are rejected.
              * \return An empty string if \a qry_expr is well-formed, otherwise an error message describing the failure.
              */
             std::string validate(const std::string& qry_expr, std::size_t max_substr_id);

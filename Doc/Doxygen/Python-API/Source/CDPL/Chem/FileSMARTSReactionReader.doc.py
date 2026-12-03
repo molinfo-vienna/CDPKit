@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for reaction data files in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
+# \brief Reader for files storing reaction data in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
 # 
 class FileSMARTSReactionReader(ReactionReaderBase):
 

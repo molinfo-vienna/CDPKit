@@ -45,22 +45,22 @@ class HierarchyViewModel(HierarchyViewNode):
     def getChain(idx: int) -> HierarchyViewChain: pass
 
     ##
-    # \brief Tells whether this model contains a chain with the given chain ID.
+    # \brief Tells whether this model contains a chain with the given chain identifier.
     # 
-    # \param id The chain ID.
+    # \param id The chain identifier.
     # 
     # \return <tt>True</tt> if such a chain exists, and <tt>False</tt> otherwise.
     # 
     def hasChainWithID(id: str) -> bool: pass
 
     ##
-    # \brief Returns the chain identified by the given chain ID.
+    # \brief Returns the chain identified by the given chain identifier.
     # 
-    # \param id The chain ID.
+    # \param id The chain identifier.
     # 
     # \return The chain. 
     # 
-    # \throw Base.ItemNotFound if no chain with the requested ID exists.
+    # \throw Base.ItemNotFound if no chain with the requested identifier exists.
     # 
     def getChainByID(id: str) -> HierarchyViewChain: pass
 

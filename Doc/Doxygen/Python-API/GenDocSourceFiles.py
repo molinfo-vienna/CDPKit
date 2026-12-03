@@ -411,11 +411,14 @@ def stripExtModuleName(name):
         name = name.replace('CDPL.Base.OpenMode', 'Base.IOStream.OpenMode')
     else:
         name = name.replace('CDPL.Base.OpenMode', 'IOStream.OpenMode')
-                
+        
     name = name.replace('OpenMode24', 'OpenMode(24)')
     name = name.replace('OpenMode60', 'OpenMode(60)')
     name = name.replace('OpenMode12', 'OpenMode(12)')
-    
+
+    if sys.argv[1] == 'CDPL.Chem':
+        name = name.replace('=CDPL.Chem.Type.', '=Type.')
+        
     return name
     
 def cleanModuleName(name):

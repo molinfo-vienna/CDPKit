@@ -140,14 +140,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Biomol::MolecularGraphProperty::CHAIN_ID property of the molecular graph \a molgraph.
          * \param molgraph The molecular graph for which to return the property value.
-         * \return A \c const reference to the chain ID.
+         * \return A \c const reference to the chain identifier.
          */
         CDPL_BIOMOL_API const std::string& getChainID(const Chem::MolecularGraph& molgraph);
 
         /**
          * \brief Sets the value of the Biomol::MolecularGraphProperty::CHAIN_ID property of the molecular graph \a molgraph to \a id.
          * \param molgraph The molecular graph for which to set the property value.
-         * \param id The new chain ID.
+         * \param id The new chain identifier.
          */
         CDPL_BIOMOL_API void setChainID(Chem::MolecularGraph& molgraph, const std::string& id);
 
@@ -160,7 +160,7 @@ namespace CDPL
         /**
          * \brief Tells whether the Biomol::MolecularGraphProperty::CHAIN_ID property of the molecular graph \a molgraph is set.
          * \param molgraph The molecular graph for which to query the property value.
-         * \return \c true if the chain ID is set, and \c false otherwise.
+         * \return \c true if the chain identifier is set, and \c false otherwise.
          */
         CDPL_BIOMOL_API bool hasChainID(const Chem::MolecularGraph& molgraph);
 
@@ -326,7 +326,7 @@ namespace CDPL
          *
          * \param molgraph The molecular graph to test.
          * \param res_code The \e PDB three-letter residue code to match (or \c nullptr to ignore).
-         * \param chain_id The \e PDB chain ID to match (or \c nullptr to ignore).
+         * \param chain_id The \e PDB chain identifier to match (or \c nullptr to ignore).
          * \param res_seq_no The \e PDB residue sequence number to match (or Biomol::IGNORE_SEQUENCE_NO to ignore).
          * \param ins_code The \e PDB insertion code to match (or \e 0 to ignore).
          * \param model_no The \e PDB model number to match (or \e 0 to ignore).

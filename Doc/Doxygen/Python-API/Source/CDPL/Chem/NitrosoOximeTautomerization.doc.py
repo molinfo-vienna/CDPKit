@@ -27,7 +27,7 @@ class NitrosoOximeTautomerization(PatternBasedTautomerizationRule):
     ##
     # \brief Constructs the rule and registers the corresponding nitroso ⇄ oxime transformation patterns.
     # 
-    # Numeric rule ID: Chem.TautomerizationType.NITROSO_OXIME.
+    # Numeric rule identifier: Chem.TautomerizationType.NITROSO_OXIME.
     # 
     def __init__() -> None: pass
 

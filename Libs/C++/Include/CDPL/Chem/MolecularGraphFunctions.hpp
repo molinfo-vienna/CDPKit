@@ -1317,7 +1317,7 @@ namespace CDPL
         /**
          * \brief Computes and stores topological symmetry classes for the atoms of the molecular graph \a molgraph.
          * \param molgraph The molecular graph.
-         * \param overwrite Specifies whether already existing symmetry class ID properties should be replaced.
+         * \param overwrite Specifies whether already existing symmetry class identifier properties should be replaced.
          * \param atom_flags A bitmask of Chem::AtomPropertyFlag flags controlling which atomic properties affect the perception.
          * \param bond_flags A bitmask of Chem::BondPropertyFlag flags controlling which bond properties affect the perception.
          * \param inc_impl_h If \c true, implicit hydrogens are treated as if they were explicit. Otherwise, they are ignored.

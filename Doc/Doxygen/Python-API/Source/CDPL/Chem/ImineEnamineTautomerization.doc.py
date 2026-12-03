@@ -27,7 +27,7 @@ class ImineEnamineTautomerization(PatternBasedTautomerizationRule):
     ##
     # \brief Constructs the rule and registers the corresponding imine ⇄ enamine transformation patterns.
     # 
-    # Numeric rule ID: Chem.TautomerizationType.IMINE_ENAMINE.
+    # Numeric rule identifier: Chem.TautomerizationType.IMINE_ENAMINE.
     # 
     def __init__() -> None: pass
 

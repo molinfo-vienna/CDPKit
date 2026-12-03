@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the bzip2-compressed <em>XYZ</em> format.
+# \brief Reader for files storing molecule data in the bzip2-compressed <em>XYZ</em> format.
 # 
 # \since 1.1
 # 

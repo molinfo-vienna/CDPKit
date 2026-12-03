@@ -49,7 +49,7 @@ namespace CDPL
             /**
              * \brief Constructs the rule and registers the corresponding keto ⇄ enol transformation patterns.
              *
-             * Numeric rule ID: Chem::TautomerizationType::KETO_ENOL.
+             * Numeric rule identifier: Chem::TautomerizationType::KETO_ENOL.
              */
             KetoEnolTautomerization();
         };

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
+# \brief Reader for files storing molecule data in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
 # 
 class FileSMARTSMoleculeReader(MoleculeReaderBase):
 

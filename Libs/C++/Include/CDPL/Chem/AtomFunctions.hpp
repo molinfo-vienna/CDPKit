@@ -614,14 +614,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::SYMMETRY_CLASS property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored topological-symmetry class ID.
+         * \return The stored topological-symmetry class identifier.
          */
         CDPL_CHEM_API std::size_t getSymmetryClass(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::SYMMETRY_CLASS property of the atom \a atom to \a class_id.
          * \param atom The atom for which to set the property value.
-         * \param class_id The new topological-symmetry class ID.
+         * \param class_id The new topological-symmetry class identifier.
          */
         CDPL_CHEM_API void setSymmetryClass(Atom& atom, std::size_t class_id);
 
@@ -863,14 +863,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::MOL2_SUBSTRUCTURE_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored <em>Sybyl MOL2</em> substructure ID.
+         * \return The stored <em>Sybyl MOL2</em> substructure identifier.
          */
         CDPL_CHEM_API std::size_t getMOL2SubstructureID(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::MOL2_SUBSTRUCTURE_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new <em>Sybyl MOL2</em> substructure ID.
+         * \param id The new <em>Sybyl MOL2</em> substructure identifier.
          */
         CDPL_CHEM_API void setMOL2SubstructureID(Atom& atom, std::size_t id);
 
@@ -1067,14 +1067,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::ATOM_MAPPING_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored reactant-to-product atom mapping ID.
+         * \return The stored reactant-to-product atom mapping identifier.
          */
         CDPL_CHEM_API std::size_t getAtomMappingID(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::ATOM_MAPPING_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new reactant-to-product atom mapping ID.
+         * \param id The new reactant-to-product atom mapping identifier.
          */
         CDPL_CHEM_API void setAtomMappingID(Atom& atom, std::size_t id);
 
@@ -1095,14 +1095,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::COMPONENT_GROUP_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored component-group ID.
+         * \return The stored component-group identifier.
          */
         CDPL_CHEM_API std::size_t getComponentGroupID(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::COMPONENT_GROUP_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new component-group ID.
+         * \param id The new component-group identifier.
          */
         CDPL_CHEM_API void setComponentGroupID(Atom& atom, std::size_t id);
 

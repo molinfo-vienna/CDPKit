@@ -56,7 +56,7 @@ namespace CDPL
          * \param it Iterator pointing to the first atom of the range.
          * \param end Iterator pointing one past the last atom of the range.
          * \param res_code The \e PDB three-letter residue code to match (or \c nullptr to ignore).
-         * \param chain_id The \e PDB chain ID to match (or \c nullptr to ignore).
+         * \param chain_id The \e PDB chain identifier to match (or \c nullptr to ignore).
          * \param res_seq_no The \e PDB residue sequence number to match (or Biomol::IGNORE_SEQUENCE_NO to ignore).
          * \param ins_code The \e PDB insertion code to match (or \e 0 to ignore).
          * \param model_no The \e PDB model number to match (or \e 0 to ignore).
@@ -85,7 +85,7 @@ namespace CDPL
          * \param it Iterator pointing to the first residue of the range.
          * \param end Iterator pointing one past the last residue of the range.
          * \param res_code The \e PDB three-letter residue code to match (or \c nullptr to ignore).
-         * \param chain_id The \e PDB chain ID to match (or \c nullptr to ignore).
+         * \param chain_id The \e PDB chain identifier to match (or \c nullptr to ignore).
          * \param res_seq_no The \e PDB residue sequence number to match (or Biomol::IGNORE_SEQUENCE_NO to ignore).
          * \param ins_code The \e PDB insertion code to match (or \e 0 to ignore).
          * \param model_no The \e PDB model number to match (or \e 0 to ignore).

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the bzip2-compressed <em>Daylight SMILES</em> [\ref SMILES] format.
+# \brief Reader for files storing molecule data in the bzip2-compressed <em>Daylight SMILES</em> [\ref SMILES] format.
 # 
 class FileSMILESBZ2MoleculeReader(MoleculeReaderBase):
 

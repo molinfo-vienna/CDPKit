@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the <em>MDL Rxn-File</em> [\ref CTFILE] format.
+# \brief Writer for files storing reaction data in the <em>MDL Rxn-File</em> [\ref CTFILE] format.
 # 
 class FileRXNReactionWriter(ReactionWriterBase):
 

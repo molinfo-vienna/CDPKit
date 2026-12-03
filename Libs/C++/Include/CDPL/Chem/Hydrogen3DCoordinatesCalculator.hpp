@@ -51,14 +51,15 @@ namespace CDPL
         class Atom;
 
         /**
-         * \brief Generates 3D coordinates for the hydrogen atoms of a molecular graph from the existing
-         *        positions of their heavy atom neighbors.
+         * \brief Generates 3D coordinates for the hydrogen atoms of a molecular graph from the
+         *        positions and hybridization states of connected atoms.
          *
-         * For every hydrogen-bearing center the calculator picks a coordination geometry (linear, trigonal-planar,
-         * tetrahedral, square-planar, trigonal-/pentagonal-bipyramidal or octahedral) consistent with the heavy atom
-         * neighborhood and places the hydrogens at appropriate template positions, oriented to avoid clashes with
-         * already positioned substituents. Heavy-atom coordinates can be supplied through user-defined accessor
-         * functions. By default only hydrogens without specified 3D coordinates are placed (see undefinedOnly()).
+         * For every hydrogen-bearing atom the calculator picks a coordination geometry (linear, trigonal-planar,
+         * tetrahedral, square-planar, trigonal-/pentagonal-bipyramidal or octahedral) consistent with the
+         * hybridization state and places the hydrogens at appropriate template positions, oriented to avoid clashes with
+         * already positioned substituents. %Atom 3D coordinates are supplied through user-definable accessor
+         * functions (see setAtom3DCoordinatesFunction()). By default, only hydrogens without already existing 3D
+         * coordinates are placed (see undefinedOnly()).
          */
         class CDPL_CHEM_API Hydrogen3DCoordinatesCalculator
         {
@@ -78,19 +79,19 @@ namespace CDPL
              *
              * \param molgraph The molecular graph for which to calculate hydrogen 3D coordinates.
              * \param coords An array containing the output heavy atom and hydrogen 3D coordinates.
-             * \param undef_only Specifies whether or not to recalculate already defined hydrogen 3D coordinates.
+             * \param undef_only Specifies whether or not to recalculate already present hydrogen 3D coordinates.
              */
             Hydrogen3DCoordinatesCalculator(const MolecularGraph& molgraph, Math::Vector3DArray& coords, bool undef_only = true);
 
             /**
-             * \brief Allows to specify whether already defined hydrogen atom 3D coordinates have to be recalculated or are left unchanged.
-             * \param undef_only \c true if already defined hydrogen 3D coordinates have to be left unchanged, and \c false otherwise.
-             * \note The default setting is to calculate coordinates only for hydrogens without defined 3D coordinates.
+             * \brief Allows to specify whether already present hydrogen atom 3D coordinates have to be recalculated or are left unchanged.
+             * \param undef_only \c true if already present hydrogen 3D coordinates have to be left unchanged, and \c false otherwise.
+             * \note The default setting is to calculate coordinates only for hydrogens without existing 3D coordinates.
              */
             void undefinedOnly(bool undef_only);
 
             /**
-             * \brief Tells whether already defined hydrogen atom 3D coordinates are recalculated or left unchanged.
+             * \brief Tells whether already present hydrogen atom 3D coordinates are recalculated or left unchanged.
              * \return \c true if already defined hydrogen 3D coordinates are left unchanged, and \c false otherwise.
              */
             bool undefinedOnly() const;
@@ -98,6 +99,7 @@ namespace CDPL
             /**
              * \brief Specifies a function that tells whether 3D coordinates are available for it's argument atom.
              * \param func The atom 3D coordinates check function.
+             * \note By default, the function Chem::has3DCoordinates() is used.
              */
             void setAtom3DCoordinatesCheckFunction(const AtomPredicate& func);
 
@@ -110,6 +112,7 @@ namespace CDPL
             /**
              * \brief Specifies a function for the retrieval of atom 3D coordinates.
              * \param func The atom 3D coordinates retrieval function.
+             * \note By default, the function Chem::get3DCoordinates(const Entity3D&) is used.
              */
             void setAtom3DCoordinatesFunction(const Atom3DCoordinatesFunction& func);
 
@@ -122,11 +125,23 @@ namespace CDPL
             /**
              * \brief Initializes the calculator for the molecular graph \a molgraph.
              *
-             * The actual hydrogen placement is performed by calling calculate(Math::Vector3DArray&, bool).
+             * To perform the actual hydrogen placement the method calculate(Math::Vector3DArray&, bool) needs to be called.
              *
              * \param molgraph The molecular graph for which to set up the calculation.
              */
             void setup(const MolecularGraph& molgraph);
+
+            /**
+             * \brief Calculates 3D coordinates for the hydrogen atoms of the molecular graph previously specified via setup().
+             *
+             * The output coordinates are stored in the same order as the atoms appear in the atom list of
+             * the molecular graph so that the coordinates of an atom are accessible via its index.
+             *
+             * \param coords An array containing the output heavy atom and hydrogen 3D coordinates. 
+             * \param init_coords If \c false, defined atom 3D coordinates are already present in \a coords
+             *                    and thus won't get assigned again.
+             */
+            void calculate(Math::Vector3DArray& coords, bool init_coords = true);
 
             /**
              * \brief Calculates 3D coordinates for the hydrogen atoms of the molecular graph \a molgraph.
@@ -140,18 +155,6 @@ namespace CDPL
              *                    and thus won't get assigned again.
              */
             void calculate(const MolecularGraph& molgraph, Math::Vector3DArray& coords, bool init_coords = true);
-
-            /**
-             * \brief Calculates 3D coordinates for the hydrogen atoms of the molecular graph previously specified via setup().
-             *
-             * The output coordinates are stored in the same order as the atoms appear in the atom list of
-             * the molecular graph so that the coordinates of an atom are accessible via its index.
-             *
-             * \param coords An array containing the output heavy atom and hydrogen 3D coordinates. 
-             * \param init_coords If \c false, defined atom 3D coordinates are already present in \a coords
-             *                    and thus won't get assigned again.
-             */
-            void calculate(Math::Vector3DArray& coords, bool init_coords = true);
 
           private:
             typedef std::vector<std::size_t> AtomIndexList;

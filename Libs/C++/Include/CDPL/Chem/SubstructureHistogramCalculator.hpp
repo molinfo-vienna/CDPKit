@@ -52,7 +52,7 @@ namespace CDPL
          * \brief Counts occurrences of registered substructure patterns in a molecular graph,
          *        emitting the per-pattern hit counts into a user-supplied histogram container.
          *
-         * Patterns are added via addPattern() (each pattern carries a query molecular graph, a numeric ID, a priority and
+         * Patterns are added via addPattern() (each pattern carries a query molecular graph, a numeric identifier, a priority and
          * match-handling flags). On calculate() the registered patterns are run in priority order
          * against the input molecular graph. Matched atom/bond regions are masked so that subsequent
          * lower-priority patterns cannot re-count overlapping substructures. The per-pattern hit count
@@ -84,7 +84,7 @@ namespace CDPL
             typedef PatternList::iterator       PatternIterator;
 
             /**
-             * \brief Stores a single substructure query molecular graph, its histogram ID, its priority and match-handling flags.
+             * \brief Stores a single substructure query molecular graph, its histogram identifier, its priority and match-handling flags.
              */
             class CDPL_CHEM_API Pattern
             {
@@ -93,7 +93,7 @@ namespace CDPL
                 /**
                  * \brief Constructs a \c %Pattern instance for the specified values.
                  * \param molgraph The query molecular graph.
-                 * \param id The histogram bin ID to which matches of this pattern contribute.
+                 * \param id The histogram bin identifier to which matches of this pattern contribute.
                  * \param priority The priority of this pattern (higher priority patterns are evaluated first).
                  * \param all_matches If \c true, every match of \a molgraph in the target is processed. If \c false, only the first match is processed.
                  * \param unique_matches If \c true, only one of multiple equivalent substructure mappings is processed per match.
@@ -108,8 +108,8 @@ namespace CDPL
                 const MolecularGraph::SharedPointer& getStructure() const;
 
                 /**
-                 * \brief Returns the histogram bin ID of this pattern.
-                 * \return The histogram bin ID.
+                 * \brief Returns the histogram bin identifier of this pattern.
+                 * \return The histogram bin identifier.
                  */
                 std::size_t getID() const;
 
@@ -153,7 +153,7 @@ namespace CDPL
             /**
              * \brief Registers a new pattern by its query molecular graph and per-pattern settings.
              * \param molgraph The query molecular graph.
-             * \param id The histogram bin ID to which matches of this pattern contribute.
+             * \param id The histogram bin identifier to which matches of this pattern contribute.
              * \param priority The pattern's priority (higher priority patterns are evaluated first).
              * \param all_matches If \c true, every match of the query is processed. Otherwise, only the first.
              * \param unique_matches If \c true, only one of multiple equivalent substructure mappings is processed per match.
@@ -251,8 +251,8 @@ namespace CDPL
             /**
              * \brief Counts substructure occurrences in \a molgraph and writes the per-pattern hit counts to \a histo.
              *
-             * For every accepted match, the histogram is updated via <tt>histo[id] += 1</tt> with the ID being the
-             * histogram-bin ID of the matching pattern.
+             * For every accepted match, the histogram is updated via <tt>histo[id] += 1</tt> with the identifier being the
+             * histogram bin identifier of the matching pattern.
              *
              * \tparam T The histogram type (must support \c operator[] returning an arithmetic value).
              * \param molgraph The molecular graph to be analyzed.

@@ -1179,7 +1179,7 @@ The reader shared reference § The requested reader instance
 # ---
 
 Chem.FileCDFMoleculeReader § Chem.CDFMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCDFMoleculeReader § Util.FileDataReader
 FileDataReader § FileCDFMoleculeReader
@@ -1187,7 +1187,7 @@ FileDataReader § FileCDFMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFMolecularGraphWriter § Chem.CDFMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCDFMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCDFMolecularGraphWriter
@@ -1197,7 +1197,7 @@ FileDataWriter § FileCDFMolecularGraphWriter
 # ---
 
 Chem.FileMOL2GZMoleculeReader § Chem.MOL2GZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileMOL2GZMoleculeReader § Util.FileDataReader
 FileDataReader § FileMOL2GZMoleculeReader
@@ -1205,7 +1205,7 @@ FileDataReader § FileMOL2GZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileMOL2GZMolecularGraphWriter § Chem.MOL2GZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileMOL2GZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileMOL2GZMolecularGraphWriter
@@ -1215,7 +1215,7 @@ FileDataWriter § FileMOL2GZMolecularGraphWriter
 # ---
 
 Chem.FileJMEMoleculeReader § Chem.JMEMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileJMEMoleculeReader § Util.FileDataReader
 FileDataReader § FileJMEMoleculeReader
@@ -1223,7 +1223,7 @@ FileDataReader § FileJMEMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileJMEMolecularGraphWriter § Chem.JMEMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileJMEMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileJMEMolecularGraphWriter
@@ -1233,7 +1233,7 @@ FileDataWriter § FileJMEMolecularGraphWriter
 # ---
 
 Chem.FileMOL2BZ2MoleculeReader § Chem.MOL2BZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileMOL2BZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileMOL2BZ2MoleculeReader
@@ -1241,7 +1241,7 @@ FileDataReader § FileMOL2BZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileMOL2BZ2MolecularGraphWriter § Chem.MOL2BZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileMOL2BZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileMOL2BZ2MolecularGraphWriter
@@ -1251,7 +1251,7 @@ FileDataWriter § FileMOL2BZ2MolecularGraphWriter
 # ---
 
 Chem.FileSMILESGZMoleculeReader § Chem.SMILESGZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSMILESGZMoleculeReader § Util.FileDataReader
 FileDataReader § FileSMILESGZMoleculeReader
@@ -1259,7 +1259,7 @@ FileDataReader § FileSMILESGZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESGZMolecularGraphWriter § Chem.SMILESGZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSMILESGZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESGZMolecularGraphWriter
@@ -1269,7 +1269,7 @@ FileDataWriter § FileSMILESGZMolecularGraphWriter
 # ---
 
 Chem.FileSDFBZ2MoleculeReader § Chem.SDFBZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSDFBZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileSDFBZ2MoleculeReader
@@ -1277,7 +1277,7 @@ FileDataReader § FileSDFBZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSDFBZ2MolecularGraphWriter § Chem.SDFBZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSDFBZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSDFBZ2MolecularGraphWriter
@@ -1287,7 +1287,7 @@ FileDataWriter § FileSDFBZ2MolecularGraphWriter
 # ---
 
 Chem.FileXYZMoleculeReader § Chem.XYZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileXYZMoleculeReader § Util.FileDataReader
 FileDataReader § FileXYZMoleculeReader
@@ -1295,7 +1295,7 @@ FileDataReader § FileXYZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileXYZMolecularGraphWriter § Chem.XYZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileXYZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileXYZMolecularGraphWriter
@@ -1305,7 +1305,10 @@ FileDataWriter § FileXYZMolecularGraphWriter
 # ---
 
 Chem.FileINCHIMoleculeReader § Chem.INCHIMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
+INCHIMoleculeReader § FileINCHIMoleculeReader
+<tt>FileINCHIMoleculeReader</tt> implements the conversion of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) to corresponding Chem.Molecule instances. The input data are read by means of a <tt>std::istream</tt> instance that was provided to the <tt>FileINCHIMoleculeReader</tt> constructor. § <tt>FileINCHIMoleculeReader</tt> implements the conversion of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) to corresponding Chem.Molecule instances by means of a wrapped <tt>INCHIMoleculeReader</tt> instance.
+For the actual decoding of the <em>InChI</em> input, <tt>FileINCHIMoleculeReader</tt> uses an appropriate function (<tt>GetStructFromINCHI()</tt> for <em>InChI</em> strings and <tt>Get_inchi_Input_FromAuxInfo()</tt> for auxiliary <em>InChI</em> information) of the <em>InChI C-API</em>. The return value of the called function provides information about the status of the performed operation (see Chem.INCHIReturnCode) and can be accessed by the method getReturnCode(). Produced error and log messages are accessible via the methods getMessage() and getLogOutput(), respectively. §
 
 Chem.FileINCHIMoleculeReader § Util.FileDataReader
 FileDataReader § FileINCHIMoleculeReader
@@ -1313,7 +1316,10 @@ FileDataReader § FileINCHIMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileINCHIMolecularGraphWriter § Chem.INCHIMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
+INCHIMolecularGraphWriter § FileINCHIMolecularGraphWriter
+<tt>FileINCHIMolecularGraphWriter</tt> implements the generation of <em>InChI</em> strings from Chem.MolecularGraph instances. The output data are written by means of a <tt>std::ostream</tt> instance that was provided to the <tt>FileINCHIMolecularGraphWriter</tt> constructor. § <tt>FileINCHIMolecularGraphWriter</tt> implements the generation of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) from Chem.MolecularGraph instances by means of a wrapped <tt>INCHIMolecularGraphWriter</tt> instance.
+For the generation of the <em>InChI</em> output, <tt>FileINCHIMolecularGraphWriter</tt> uses the function <tt>GetINCHI()</tt> of the <em>InChI</em> C-API. The return value of the function provides information about the status of the performed operation (see Chem.INCHIReturnCode) and can be accessed by the method getReturnCode(). Produced error and log messages are accessible via the methods getMessage() and getLogOutput(), respectively. §
 
 Chem.FileINCHIMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileINCHIMolecularGraphWriter
@@ -1323,7 +1329,7 @@ FileDataWriter § FileINCHIMolecularGraphWriter
 # ---
 
 Chem.FileSMILESMoleculeReader § Chem.SMILESMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSMILESMoleculeReader § Util.FileDataReader
 FileDataReader § FileSMILESMoleculeReader
@@ -1331,7 +1337,7 @@ FileDataReader § FileSMILESMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESMolecularGraphWriter § Chem.SMILESMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSMILESMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESMolecularGraphWriter
@@ -1341,7 +1347,7 @@ FileDataWriter § FileSMILESMolecularGraphWriter
 # ---
 
 Chem.FileSMARTSMoleculeReader § Chem.SMARTSMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSMARTSMoleculeReader § Util.FileDataReader
 FileDataReader § FileSMARTSMoleculeReader
@@ -1349,7 +1355,7 @@ FileDataReader § FileSMARTSMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMARTSMolecularGraphWriter § Chem.SMARTSMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSMARTSMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSMARTSMolecularGraphWriter
@@ -1359,7 +1365,7 @@ FileDataWriter § FileSMARTSMolecularGraphWriter
 # ---
 
 Chem.FileSDFGZMoleculeReader § Chem.SDFGZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSDFGZMoleculeReader § Util.FileDataReader
 FileDataReader § FileSDFGZMoleculeReader
@@ -1367,7 +1373,7 @@ FileDataReader § FileSDFGZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSDFGZMolecularGraphWriter § Chem.SDFGZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSDFGZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSDFGZMolecularGraphWriter
@@ -1377,7 +1383,7 @@ FileDataWriter § FileSDFGZMolecularGraphWriter
 # ---
 
 Chem.FileCMLBZ2MoleculeReader § Chem.CMLBZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCMLBZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileCMLBZ2MoleculeReader
@@ -1385,7 +1391,7 @@ FileDataReader § FileCMLBZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCMLBZ2MolecularGraphWriter § Chem.CMLBZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCMLBZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCMLBZ2MolecularGraphWriter
@@ -1395,7 +1401,7 @@ FileDataWriter § FileCMLBZ2MolecularGraphWriter
 # ---
 
 Chem.FileMOLMoleculeReader § Chem.MOLMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileMOLMoleculeReader § Util.FileDataReader
 FileDataReader § FileMOLMoleculeReader
@@ -1403,7 +1409,7 @@ FileDataReader § FileMOLMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileMOLMolecularGraphWriter § Chem.MOLMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileMOLMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileMOLMolecularGraphWriter
@@ -1413,7 +1419,7 @@ FileDataWriter § FileMOLMolecularGraphWriter
 # ---
 
 Chem.FileXYZBZ2MoleculeReader § Chem.XYZBZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileXYZBZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileXYZBZ2MoleculeReader
@@ -1421,7 +1427,7 @@ FileDataReader § FileXYZBZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileXYZBZ2MolecularGraphWriter § Chem.XYZBZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileXYZBZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileXYZBZ2MolecularGraphWriter
@@ -1431,7 +1437,7 @@ FileDataWriter § FileXYZBZ2MolecularGraphWriter
 # ---
 
 Chem.FileMOL2MoleculeReader § Chem.MOL2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileMOL2MoleculeReader § Util.FileDataReader
 FileDataReader § FileMOL2MoleculeReader
@@ -1439,7 +1445,7 @@ FileDataReader § FileMOL2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileMOL2MolecularGraphWriter § Chem.MOL2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileMOL2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileMOL2MolecularGraphWriter
@@ -1449,7 +1455,7 @@ FileDataWriter § FileMOL2MolecularGraphWriter
 # ---
 
 Chem.FileCMLMoleculeReader § Chem.CMLMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCMLMoleculeReader § Util.FileDataReader
 FileDataReader § FileCMLMoleculeReader
@@ -1457,7 +1463,7 @@ FileDataReader § FileCMLMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCMLMolecularGraphWriter § Chem.CMLMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCMLMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCMLMolecularGraphWriter
@@ -1467,7 +1473,7 @@ FileDataWriter § FileCMLMolecularGraphWriter
 # ---
 
 Chem.FileSMILESBZ2MoleculeReader § Chem.SMILESBZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSMILESBZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileSMILESBZ2MoleculeReader
@@ -1475,7 +1481,7 @@ FileDataReader § FileSMILESBZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESBZ2MolecularGraphWriter § Chem.SMILESBZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSMILESBZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESBZ2MolecularGraphWriter
@@ -1485,7 +1491,7 @@ FileDataWriter § FileSMILESBZ2MolecularGraphWriter
 # ---
 
 Chem.FileCDFBZ2MoleculeReader § Chem.CDFBZ2MoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCDFBZ2MoleculeReader § Util.FileDataReader
 FileDataReader § FileCDFBZ2MoleculeReader
@@ -1493,7 +1499,7 @@ FileDataReader § FileCDFBZ2MoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFBZ2MolecularGraphWriter § Chem.CDFBZ2MolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCDFBZ2MolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCDFBZ2MolecularGraphWriter
@@ -1503,7 +1509,7 @@ FileDataWriter § FileCDFBZ2MolecularGraphWriter
 # ---
 
 Chem.FileXYZGZMoleculeReader § Chem.XYZGZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileXYZGZMoleculeReader § Util.FileDataReader
 FileDataReader § FileXYZGZMoleculeReader
@@ -1511,7 +1517,7 @@ FileDataReader § FileXYZGZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileXYZGZMolecularGraphWriter § Chem.XYZGZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileXYZGZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileXYZGZMolecularGraphWriter
@@ -1521,7 +1527,7 @@ FileDataWriter § FileXYZGZMolecularGraphWriter
 # ---
 
 Chem.FileSDFMoleculeReader § Chem.SDFMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileSDFMoleculeReader § Util.FileDataReader
 FileDataReader § FileSDFMoleculeReader
@@ -1529,7 +1535,7 @@ FileDataReader § FileSDFMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSDFMolecularGraphWriter § Chem.SDFMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileSDFMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileSDFMolecularGraphWriter
@@ -1539,7 +1545,7 @@ FileDataWriter § FileSDFMolecularGraphWriter
 # ---
 
 Chem.FileCMLGZMoleculeReader § Chem.CMLGZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCMLGZMoleculeReader § Util.FileDataReader
 FileDataReader § FileCMLGZMoleculeReader
@@ -1547,7 +1553,7 @@ FileDataReader § FileCMLGZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCMLGZMolecularGraphWriter § Chem.CMLGZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCMLGZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCMLGZMolecularGraphWriter
@@ -1557,7 +1563,7 @@ FileDataWriter § FileCMLGZMolecularGraphWriter
 # ---
 
 Chem.FileCDFGZMoleculeReader § Chem.CDFGZMoleculeReader
-molecule data § molecule data files
+Reader for molecule data § Reader for files storing molecule data
 
 Chem.FileCDFGZMoleculeReader § Util.FileDataReader
 FileDataReader § FileCDFGZMoleculeReader
@@ -1565,7 +1571,7 @@ FileDataReader § FileCDFGZMoleculeReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFGZMolecularGraphWriter § Chem.CDFGZMolecularGraphWriter
-molecular graph data § molecular graph data files
+Writer for molecular graph data § Writer for files storing molecular graph data
 
 Chem.FileCDFGZMolecularGraphWriter § Util.FileDataWriter
 FileDataWriter § FileCDFGZMolecularGraphWriter
@@ -1575,7 +1581,7 @@ FileDataWriter § FileCDFGZMolecularGraphWriter
 # ---
 
 Chem.FileCDFBZ2ReactionReader § Chem.CDFBZ2ReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileCDFBZ2ReactionReader § Util.FileDataReader
 FileDataReader § FileCDFBZ2ReactionReader
@@ -1583,7 +1589,7 @@ FileDataReader § FileCDFBZ2ReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFBZ2ReactionWriter § Chem.CDFBZ2ReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileCDFBZ2ReactionWriter § Util.FileDataWriter
 FileDataWriter § FileCDFBZ2ReactionWriter
@@ -1593,7 +1599,7 @@ FileDataWriter § FileCDFBZ2ReactionWriter
 # ---
 
 Chem.FileSMILESReactionReader § Chem.SMILESReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileSMILESReactionReader § Util.FileDataReader
 FileDataReader § FileSMILESReactionReader
@@ -1601,7 +1607,7 @@ FileDataReader § FileSMILESReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESReactionWriter § Chem.SMILESReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileSMILESReactionWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESReactionWriter
@@ -1611,7 +1617,7 @@ FileDataWriter § FileSMILESReactionWriter
 # ---
 
 Chem.FileRDFReactionReader § Chem.RDFReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileRDFReactionReader § Util.FileDataReader
 FileDataReader § FileRDFReactionReader
@@ -1619,7 +1625,7 @@ FileDataReader § FileRDFReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileRDFReactionWriter § Chem.RDFReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileRDFReactionWriter § Util.FileDataWriter
 FileDataWriter § FileRDFReactionWriter
@@ -1629,7 +1635,7 @@ FileDataWriter § FileRDFReactionWriter
 # ---
 
 Chem.FileRDFGZReactionReader § Chem.RDFGZReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileRDFGZReactionReader § Util.FileDataReader
 FileDataReader § FileRDFGZReactionReader
@@ -1637,7 +1643,7 @@ FileDataReader § FileRDFGZReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileRDFGZGZReactionWriter § Chem.RDFGZGZReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileRDFGZReactionWriter § Util.FileDataWriter
 FileDataWriter § FileRDFGZReactionWriter
@@ -1647,7 +1653,7 @@ FileDataWriter § FileRDFGZReactionWriter
 # ---
 
 Chem.FileCDFReactionReader § Chem.CDFReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileCDFReactionReader § Util.FileDataReader
 FileDataReader § FileCDFReactionReader
@@ -1655,7 +1661,7 @@ FileDataReader § FileCDFReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFReactionWriter § Chem.CDFReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileCDFReactionWriter § Util.FileDataWriter
 FileDataWriter § FileCDFReactionWriter
@@ -1665,7 +1671,7 @@ FileDataWriter § FileCDFReactionWriter
 # ---
 
 Chem.FileJMEReactionReader § Chem.JMEReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileJMEReactionReader § Util.FileDataReader
 FileDataReader § FileJMEReactionReader
@@ -1673,7 +1679,7 @@ FileDataReader § FileJMEReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileJMEReactionWriter § Chem.JMEReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileJMEReactionWriter § Util.FileDataWriter
 FileDataWriter § FileJMEReactionWriter
@@ -1683,7 +1689,7 @@ FileDataWriter § FileJMEReactionWriter
 # ---
 
 Chem.FileSMILESBZ2ReactionReader § Chem.SMILESBZ2ReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileSMILESBZ2ReactionReader § Util.FileDataReader
 FileDataReader § FileSMILESBZ2ReactionReader
@@ -1691,7 +1697,7 @@ FileDataReader § FileSMILESBZ2ReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESBZ2ReactionWriter § Chem.SMILESBZ2ReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileSMILESBZ2ReactionWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESBZ2ReactionWriter
@@ -1701,7 +1707,7 @@ FileDataWriter § FileSMILESBZ2ReactionWriter
 # ---
 
 Chem.FileSMARTSReactionReader § Chem.SMARTSReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileSMARTSReactionReader § Util.FileDataReader
 FileDataReader § FileSMARTSReactionReader
@@ -1709,7 +1715,7 @@ FileDataReader § FileSMARTSReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMARTSReactionWriter § Chem.SMARTSReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileSMARTSReactionWriter § Util.FileDataWriter
 FileDataWriter § FileSMARTSReactionWriter
@@ -1719,7 +1725,7 @@ FileDataWriter § FileSMARTSReactionWriter
 # ---
 
 Chem.FileCDFGZReactionReader § Chem.CDFGZReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileCDFGZReactionReader § Util.FileDataReader
 FileDataReader § FileCDFGZReactionReader
@@ -1727,7 +1733,7 @@ FileDataReader § FileCDFGZReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileCDFGZReactionWriter § Chem.CDFGZReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileCDFGZReactionWriter § Util.FileDataWriter
 FileDataWriter § FileCDFGZReactionWriter
@@ -1737,7 +1743,7 @@ FileDataWriter § FileCDFGZReactionWriter
 # ---
 
 Chem.FileRDFBZ2ReactionReader § Chem.RDFBZ2ReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileRDFBZ2ReactionReader § Util.FileDataReader
 FileDataReader § FileRDFBZ2ReactionReader
@@ -1745,7 +1751,7 @@ FileDataReader § FileRDFBZ2ReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileRDFBZ2ReactionWriter § Chem.RDFBZ2ReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileRDFBZ2ReactionWriter § Util.FileDataWriter
 FileDataWriter § FileRDFBZ2ReactionWriter
@@ -1755,7 +1761,7 @@ FileDataWriter § FileRDFBZ2ReactionWriter
 # ---
 
 Chem.FileSMILESGZReactionReader § Chem.SMILESGZReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileSMILESGZReactionReader § Util.FileDataReader
 FileDataReader § FileSMILESGZReactionReader
@@ -1763,7 +1769,7 @@ FileDataReader § FileSMILESGZReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileSMILESGZReactionWriter § Chem.SMILESGZReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileSMILESGZReactionWriter § Util.FileDataWriter
 FileDataWriter § FileSMILESGZReactionWriter
@@ -1773,7 +1779,7 @@ FileDataWriter § FileSMILESGZReactionWriter
 # ---
 
 Chem.FileRXNReactionReader § Chem.RXNReactionReader
-reaction data § reaction data files
+Reader for reaction data § Reader for files storing reaction data
 
 Chem.FileRXNReactionReader § Util.FileDataReader
 FileDataReader § FileRXNReactionReader
@@ -1781,7 +1787,7 @@ FileDataReader § FileRXNReactionReader
 <tt>std::ifstream</tt> § file stream
 
 Chem.FileRXNReactionWriter § Chem.RXNReactionWriter
-reaction data § reaction data files
+Writer for reaction data § Writer for files storing reaction data
 
 Chem.FileRXNReactionWriter § Util.FileDataWriter
 FileDataWriter § FileRXNReactionWriter
@@ -1880,6 +1886,11 @@ a given query/target object pairing in the context of §
 As soon as a pairing is found to be invalid, the current mapping solution is rejected § As soon the current mapping solution is found to be invalid it is rejected
 possible query to target graph mapping § possible query to target mapping
 pre-mapping stage of the graph matching § pre-mapping stage of the matching
+
+# --
+
+.MatchConstraintList § .MatchConstraintList
+Chem.MatchExpression implementation instances § match expression objects
 
 # --
 
@@ -2032,6 +2043,22 @@ A HashCodeCalculator.AtomHashSeedFunction instance that wraps the target functio
 
 HashCodeCalculator.setBondHashSeed § HashCodeCalculator.setBondHashSeed
 A HashCodeCalculator.BondHashSeedFunction instance that wraps the target function § The new bond hash seed function
+
+# --
+
+Hydrogen3DCoordinatesCalculator.setAtom3DCoordinatesFunction § Hydrogen3DCoordinatesCalculator.setAtom3DCoordinatesFunction
+Chem.get3DCoordinates(const Entity3D&) § Chem.get3DCoordinates(Entity3D)
+
+Hydrogen3DCoordinatesCalculator.setup § Hydrogen3DCoordinatesCalculator.setup
+calculate(Math.Vector3DArray&, bool) § calculate()
+
+# --
+
+INCHIMolecularGraphWriter § INCHIMolecularGraphWriter
+<tt>std::ostream</tt> § Base.OStream
+
+INCHIMoleculeReader § INCHIMoleculeReader
+<tt>std::istream</tt> § Base.IStream
 
 #
 # --- CDPL.Pharm package ---

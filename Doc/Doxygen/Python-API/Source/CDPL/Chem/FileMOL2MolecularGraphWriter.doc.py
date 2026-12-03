@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the <em>Sybyl MOL2</em> format.
+# \brief Writer for files storing molecular graph data in the <em>Sybyl MOL2</em> format.
 # 
 class FileMOL2MolecularGraphWriter(MolecularGraphWriterBase):
 

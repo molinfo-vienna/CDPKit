@@ -296,7 +296,7 @@ class MMCIFData(Boost.Python.instance):
         name = property(getName)
 
     ##
-    # \brief Constructs an empty <tt>MMCIFData</tt> instance with an empty data-block ID.
+    # \brief Constructs an empty <tt>MMCIFData</tt> instance with an empty data-block identifier.
     # 
     def __init__() -> None: pass
 
@@ -307,9 +307,9 @@ class MMCIFData(Boost.Python.instance):
     def __init__(data: MMCIFData) -> None: pass
 
     ##
-    # \brief Constructs an empty <tt>MMCIFData</tt> instance with the data-block ID <em>id</em>.
+    # \brief Constructs an empty <tt>MMCIFData</tt> instance with the data-block identifier <em>id</em>.
     # 
-    # \param id The <em>mmCIF</em> data-block ID.
+    # \param id The <em>mmCIF</em> data-block identifier.
     # 
     def __init__(id: str) -> None: pass
 
@@ -326,16 +326,16 @@ class MMCIFData(Boost.Python.instance):
     def getObjectID() -> int: pass
 
     ##
-    # \brief Returns the <em>mmCIF</em> data-block ID.
+    # \brief Returns the <em>mmCIF</em> data-block identifier.
     # 
-    # \return The data-block ID.
+    # \return The data-block identifier.
     # 
     def getID() -> str: pass
 
     ##
-    # \brief Sets the <em>mmCIF</em> data-block ID to <em>id</em>.
+    # \brief Sets the <em>mmCIF</em> data-block identifier to <em>id</em>.
     # 
-    # \param id The new data-block ID.
+    # \param id The new data-block identifier.
     # 
     def setID(id: str) -> None: pass
 
@@ -361,7 +361,7 @@ class MMCIFData(Boost.Python.instance):
     def swap(data: MMCIFData) -> None: pass
 
     ##
-    # \brief Removes all categories from the data record (without changing the data-block ID).
+    # \brief Removes all categories from the data record (without changing the data-block identifier).
     # 
     def clear() -> None: pass
 

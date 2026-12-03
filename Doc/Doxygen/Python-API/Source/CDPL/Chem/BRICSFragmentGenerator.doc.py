@@ -22,7 +22,7 @@
 ##
 # \brief Molecular graph fragment generator implementing the BRICS bond-cleavage rule set.
 # 
-# The rule (and exclude-pattern) set follows the original publication [\ref BRICS]. BRICS rule IDs are defined in class Chem.BRICSRuleID and the corresponding atom label values in class Chem.BRICSAtomLabel.
+# The rule (and exclude-pattern) set follows the original publication [\ref BRICS]. BRICS rule identifiers are defined in class Chem.BRICSRuleID and the corresponding atom label values in class Chem.BRICSAtomLabel.
 # 
 class BRICSFragmentGenerator(FragmentGenerator):
 

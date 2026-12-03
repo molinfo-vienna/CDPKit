@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
+# \brief Reader for files storing molecule data in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFBZ2MoleculeReader(MoleculeReaderBase):
 

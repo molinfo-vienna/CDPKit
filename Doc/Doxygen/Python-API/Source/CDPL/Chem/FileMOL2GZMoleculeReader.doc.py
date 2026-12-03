@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the gzip-compressed <em>Sybyl MOL2</em> format.
+# \brief Reader for files storing molecule data in the gzip-compressed <em>Sybyl MOL2</em> format.
 # 
 class FileMOL2GZMoleculeReader(MoleculeReaderBase):
 

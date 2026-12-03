@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the <em>MDL Mol-File</em> [\ref CTFILE] format.
+# \brief Writer for files storing molecular graph data in the <em>MDL Mol-File</em> [\ref CTFILE] format.
 # 
 class FileMOLMolecularGraphWriter(MolecularGraphWriterBase):
 

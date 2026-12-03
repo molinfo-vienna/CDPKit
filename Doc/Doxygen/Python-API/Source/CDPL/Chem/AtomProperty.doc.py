@@ -240,7 +240,7 @@ class AtomProperty(Boost.Python.instance):
     REACTION_CENTER_STATUS = CDPL.Base.LookupKey('REACTION_CENTER_STATUS')
 
     ##
-    # \brief Specifies the atom-atom mapping ID relating reaction reactant atoms to product atoms.
+    # \brief Specifies the atom-atom mapping identifier relating reaction reactant atoms to product atoms.
     # 
     # \valuetype  <tt>int</tt>
     # 
@@ -268,7 +268,7 @@ class AtomProperty(Boost.Python.instance):
     MATCH_EXPRESSION_STRING = CDPL.Base.LookupKey('MATCH_EXPRESSION_STRING')
 
     ##
-    # \brief Specifies the ID of the component group the atom beints to.
+    # \brief Specifies the identifier of the component group the atom beints to.
     # 
     # \valuetype  <tt>int</tt>
     # 

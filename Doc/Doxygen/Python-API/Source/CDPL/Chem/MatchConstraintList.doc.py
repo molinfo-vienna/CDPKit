@@ -22,7 +22,7 @@
 ##
 # \brief Data structure storing a set of Chem.MatchConstraint objects together with a logical type.
 # 
-# Match constraint lists are usually stored as object properties (e.g. Chem.AtomProperty.MATCH_CONSTRAINTS) and evaluated by code building corresponding Chem.MatchExpression implementation instances for substructure searching purposes.
+# Match constraint lists are usually stored as object properties (e.g. Chem.AtomProperty.MATCH_CONSTRAINTS) and evaluated by code building corresponding match expression objects for substructure searching purposes.
 # 
 class MatchConstraintList(Boost.Python.instance):
 
@@ -62,7 +62,7 @@ class MatchConstraintList(Boost.Python.instance):
     # 
     # \param type The logical type of the match constraint list.
     # 
-    def __init__(type: Type = CDPL.Chem.Type.AND_LIST) -> None: pass
+    def __init__(type: Type = CDPL.Chem.MatchConstraintList.Type.AND_LIST) -> None: pass
 
     ##
     # \brief Returns the numeric identifier (ID) of the wrapped C++ class instance.

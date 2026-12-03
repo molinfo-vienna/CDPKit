@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the bzip2-compressed <em>Chemical Markup Language</em> [\ref CML] format.
+# \brief Writer for files storing molecular graph data in the bzip2-compressed <em>Chemical Markup Language</em> [\ref CML] format.
 # 
 # \since 1.2
 # 

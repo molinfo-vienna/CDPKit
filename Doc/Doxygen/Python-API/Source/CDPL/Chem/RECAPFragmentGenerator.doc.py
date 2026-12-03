@@ -22,7 +22,7 @@
 ##
 # \brief Molecular graph fragment generator implementing the RECAP bond-cleavage rule set.
 # 
-# The rule (and exclude-pattern) set follows the original publication [\ref RECAP]. RECAP rule IDs are defined in class Chem.RECAPRuleID and the corresponding atom label values in class Chem.RECAPAtomLabel.
+# The rule (and exclude-pattern) set follows the original publication [\ref RECAP]. RECAP rule identifiers are defined in class Chem.RECAPRuleID and the corresponding atom label values in class Chem.RECAPAtomLabel.
 # 
 class RECAPFragmentGenerator(FragmentGenerator):
 

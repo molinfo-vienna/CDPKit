@@ -46,8 +46,8 @@ namespace CDPL
         /**
          * \brief Describes a single attribute comparison constraint between a query and a target object.
          *
-         * Each constraint is identified by an integer identifier (e.g. Chem::AtomMatchConstraint::AROMATICITY) and pairs
-         * it with a relation (<, ==, >, <=, >=, != or any) plus an optional query-side value stored in a Base::Any instance. 
+         * Each constraint consists of an integer identifier (e.g. Chem::AtomMatchConstraint::AROMATICITY) paired
+         * with a relation (<, ==, >, <=, >=, != or any) plus an optional query-side value stored in a Base::Any instance. 
          */
         class CDPL_CHEM_API MatchConstraint
         {
@@ -106,10 +106,10 @@ namespace CDPL
              * \brief Constructs the \c %MatchConstraint instance with the given identifier and relational constraint on the values of matching query/target
              *        attribute pairs.
              * \param id The identifier of the match constraint.
-             * \param relation The relational constraint on the values of matching query/target attribute pairs.
+             * \param rel The relational constraint on the values of matching query/target attribute pairs.
              */
-            MatchConstraint(unsigned int id, Relation relation):
-                id(id), relation(relation) {}
+            MatchConstraint(unsigned int id, Relation rel):
+                id(id), relation(rel) {}
 
             /**
              * \brief Constructs the \c %MatchConstraint instance with the given identifier, relational constraint on the values of matching query/target
@@ -167,7 +167,7 @@ namespace CDPL
 
             /**
              * \brief Sets the value of the query attribute.
-             * \param val The value of the query attribute.
+             * \param val The new value of the query attribute.
              */
             template <typename T>
             void setValue(T&& val)
@@ -177,7 +177,7 @@ namespace CDPL
 
             /**
              * \brief Tells whether a query attribute value has been set.
-             * \return \c true if the value of the query attribute has been set, \c false otherwise.
+             * \return \c true if a query attribute value has been set, and \c false otherwise.
              */
             bool hasValue() const;
             

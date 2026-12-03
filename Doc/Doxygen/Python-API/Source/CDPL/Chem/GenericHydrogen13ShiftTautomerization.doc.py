@@ -27,7 +27,7 @@ class GenericHydrogen13ShiftTautomerization(PatternBasedTautomerizationRule):
     ##
     # \brief Constructs the rule and registers the corresponding 1,3-H-shift transformation patterns.
     # 
-    # Numeric rule ID: Chem.TautomerizationType.GENERIC_H_13_SHIFT.
+    # Numeric rule identifier: Chem.TautomerizationType.GENERIC_H_13_SHIFT.
     # 
     def __init__() -> None: pass
 

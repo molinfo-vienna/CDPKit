@@ -27,7 +27,7 @@ class SulfenicAcidTautomerization(PatternBasedTautomerizationRule):
     ##
     # \brief Constructs the rule and registers the corresponding sulfenic tautomer transformation patterns.
     # 
-    # Numeric rule ID: Chem.TautomerizationType.SULFENIC_ACID.
+    # Numeric rule identifier: Chem.TautomerizationType.SULFENIC_ACID.
     # 
     def __init__() -> None: pass
 

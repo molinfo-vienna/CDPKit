@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the <em>MDL Mol-File</em> [\ref CTFILE] format.
+# \brief Reader for files storing molecule data in the <em>MDL Mol-File</em> [\ref CTFILE] format.
 # 
 class FileMOLMoleculeReader(MoleculeReaderBase):
 

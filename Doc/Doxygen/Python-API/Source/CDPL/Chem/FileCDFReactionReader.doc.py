@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for reaction data files in the native I/O format of the <em>%CDPL</em>.
+# \brief Reader for files storing reaction data in the native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFReactionReader(ReactionReaderBase):
 

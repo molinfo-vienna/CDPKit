@@ -195,16 +195,16 @@ namespace CDPL
 
 
         /**
-         * \brief Returns the largest component-group ID assigned to any atom of \a cntnr.
+         * \brief Returns the largest component-group identifier assigned to any atom of \a cntnr.
          * \param cntnr The atom container.
-         * \return The largest component-group ID (zero if no atom carries a component-group ID).
+         * \return The largest component-group identifier (zero if no atom carries a component-group identifier).
          */
         CDPL_CHEM_API std::size_t getMaxComponentGroupID(const AtomContainer& cntnr);
 
         /**
-         * \brief Returns the largest atom mapping ID assigned to any atom of \a cntnr.
+         * \brief Returns the largest atom mapping identifier assigned to any atom of \a cntnr.
          * \param cntnr The atom container.
-         * \return The largest atom mapping ID (zero if no atom carries an atom mapping ID).
+         * \return The largest atom mapping identifier (zero if no atom carries an atom mapping identifier).
          */
         CDPL_CHEM_API std::size_t getMaxAtomMappingID(const AtomContainer& cntnr);
 

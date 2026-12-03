@@ -45,7 +45,7 @@ namespace CDPL
          * \brief Molecular graph fragment generator implementing the RECAP bond-cleavage rule set.
          *
          * The rule (and exclude-pattern) set follows the original publication [\ref RECAP].
-         * RECAP rule IDs are defined in namespace Chem::RECAPRuleID and the corresponding
+         * RECAP rule identifiers are defined in namespace Chem::RECAPRuleID and the corresponding
          * atom label values in namespace Chem::RECAPAtomLabel.
          */
         class CDPL_CHEM_API RECAPFragmentGenerator : public FragmentGenerator

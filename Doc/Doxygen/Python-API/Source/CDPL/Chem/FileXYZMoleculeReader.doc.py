@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in <em>XYZ</em> format from an input stream.
+# \brief Reader for files storing molecule data in <em>XYZ</em> format from an input stream.
 # 
 # The reader decodes one molecule per record. The configuration of the input parsing is controlled by the I/O-related control parameters registered for the reader instance.
 # 

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the native I/O format of the <em>%CDPL</em>.
+# \brief Reader for files storing molecule data in the native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFMoleculeReader(MoleculeReaderBase):
 

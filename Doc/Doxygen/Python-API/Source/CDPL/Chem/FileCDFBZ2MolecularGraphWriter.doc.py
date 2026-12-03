@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
+# \brief Writer for files storing molecular graph data in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFBZ2MolecularGraphWriter(MolecularGraphWriterBase):
 

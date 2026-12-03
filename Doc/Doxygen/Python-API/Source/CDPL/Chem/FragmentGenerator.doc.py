@@ -22,12 +22,12 @@
 ##
 # \brief Generic rule-based molecule fragmentation engine that splits a molecular graph along bonds matching user-defined fragmentation rules.
 # 
-# Fragmentation rules are added via addFragmentationRule() (each rule has a substructure pattern describing a bond plus a numeric rule ID). Bonds matching any registered rule are scheduled for splitting, unless a registered exclude pattern overrides the split. The optional fragment filter rejects generated fragments based on a user-supplied predicate. The connectivity between the resulting fragments is exposed via the FragmentLink list, recording for each cleaved bond the indices of the two adjacent fragments, the cleaved bond, the ID of the matching rule and per-side atom labels.
+# Fragmentation rules are added via addFragmentationRule() (each rule has a substructure pattern describing a bond plus a numeric rule identifier). Bonds matching any registered rule are scheduled for splitting, unless a registered exclude pattern overrides the split. The optional fragment filter rejects generated fragments based on a user-supplied predicate. The connectivity between the resulting fragments is exposed via the FragmentLink list, recording for each cleaved bond the indices of the two adjacent fragments, the cleaved bond, the identifier of the matching rule and per-side atom labels.
 # 
 class FragmentGenerator(Boost.Python.instance):
 
     ##
-    # \brief A single fragmentation rule, consisting of a bond substructure match pattern and a numeric rule ID.
+    # \brief A single fragmentation rule, consisting of a bond substructure match pattern and a numeric rule identifier.
     # 
     # In the substructure match pattern the bond to cleave needs to be marked by non-zero Chem.AtomProperty.ATOM_MAPPING_ID property values (which equal the atom labels) set (see Chem.setAtomMappingID()) on the two atoms connected by the bond.
     # 
@@ -43,7 +43,7 @@ class FragmentGenerator(Boost.Python.instance):
         # \brief Constructs the fragmentation rule.
         # 
         # \param match_ptn The bond substructure match pattern (must match a single bond to be cleaved).
-        # \param id The rule ID (forwarded to FragmentLink.getRuleID() for cleaved bonds).
+        # \param id The rule identifier (forwarded to FragmentLink.getRuleID() for cleaved bonds).
         # 
         def __init__(match_ptn: MolecularGraph, id: int) -> None: pass
 
@@ -81,16 +81,16 @@ class FragmentGenerator(Boost.Python.instance):
         def setMatchPattern(ptn: MolecularGraph) -> None: pass
 
         ##
-        # \brief Returns the rule ID.
+        # \brief Returns the rule identifier.
         # 
-        # \return The rule ID.
+        # \return The rule identifier.
         # 
         def getID() -> int: pass
 
         ##
-        # \brief Sets the rule ID.
+        # \brief Sets the rule identifier.
         # 
-        # \param id The new rule ID.
+        # \param id The new rule identifier.
         # 
         def setID(id: int) -> None: pass
 
@@ -117,7 +117,7 @@ class FragmentGenerator(Boost.Python.instance):
         # \brief Constructs a rule-specific exclude pattern.
         # 
         # \param match_ptn The substructure match pattern.
-        # \param rule_id The ID of the rule this exclusion applies to.
+        # \param rule_id The identifier of the rule this exclusion applies to.
         # 
         def __init__(match_ptn: MolecularGraph, rule_id: int) -> None: pass
 
@@ -155,16 +155,16 @@ class FragmentGenerator(Boost.Python.instance):
         def setMatchPattern(ptn: MolecularGraph) -> None: pass
 
         ##
-        # \brief Returns the ID of the rule this exclusion applies to (only meaningful when isGeneric() returns <tt>False</tt>).
+        # \brief Returns the identifier of the rule this exclusion applies to (only meaningful when isGeneric() returns <tt>False</tt>).
         # 
-        # \return The rule ID.
+        # \return The rule identifier.
         # 
         def getRuleID() -> int: pass
 
         ##
-        # \brief Sets the ID of the rulethis exclusion applies to.
+        # \brief Sets the identifier of the rule this exclusion applies to.
         # 
-        # \param id The new rule ID.
+        # \param id The new rule identifier.
         # 
         def setRuleID(id: int) -> None: pass
 
@@ -178,7 +178,7 @@ class FragmentGenerator(Boost.Python.instance):
         ##
         # \brief Specifies whether this exclude pattern is generic.
         # 
-        # \param generic If <tt>True</tt>, the pattern applies to all rules. If <tt>False</tt>, only to the configured rule ID.
+        # \param generic If <tt>True</tt>, the pattern applies to all rules. If <tt>False</tt>, only to the configured rule identifier.
         # 
         def setGeneric(generic: bool) -> None: pass
 
@@ -207,7 +207,7 @@ class FragmentGenerator(Boost.Python.instance):
         # \param frag1_idx The zero-based index of the first fragment in the output fragment list.
         # \param frag2_idx The zero-based index of the second fragment in the output fragment list.
         # \param bond The cleaved bond (from the original molecular graph).
-        # \param rule_id The rule ID that triggered the cleavage.
+        # \param rule_id The rule identifier that triggered the cleavage.
         # \param atom1_label The label assigned to the first atom of the cleaved bond.
         # \param atom2_label The label assigned to the second atom of the cleaved bond.
         # 
@@ -254,9 +254,9 @@ class FragmentGenerator(Boost.Python.instance):
         def getBond() -> Bond: pass
 
         ##
-        # \brief Returns the rule ID that triggered the cleavage of this bond.
+        # \brief Returns the rule identifier that triggered the cleavage of this bond.
         # 
-        # \return The rule ID.
+        # \return The rule identifier.
         # 
         def getRuleID() -> int: pass
 
@@ -322,7 +322,7 @@ class FragmentGenerator(Boost.Python.instance):
     def assign(gen: FragmentGenerator) -> FragmentGenerator: pass
 
     ##
-    # \brief Registers a new fragmentation rule by its bond substructure match pattern and rule ID.
+    # \brief Registers a new fragmentation rule by its bond substructure match pattern and rule identifier.
     # 
     # \param match_ptn The bond substructure match pattern (must match a single bond to be cleaved).
     # \param rule_id The rule identifier.
@@ -372,7 +372,7 @@ class FragmentGenerator(Boost.Python.instance):
     # \brief Registers a rule-specific exclude pattern.
     # 
     # \param match_ptn The substructure match pattern.
-    # \param rule_id The rule ID this exclusion applies to.
+    # \param rule_id The rule identifier this exclusion applies to.
     # 
     def addExcludePattern(match_ptn: MolecularGraph, rule_id: int) -> None: pass
 

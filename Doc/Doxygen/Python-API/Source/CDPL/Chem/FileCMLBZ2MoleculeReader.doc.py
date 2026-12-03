@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data files in the bzip2-compressed <em>Chemical Markup Language</em> [\ref CML] format.
+# \brief Reader for files storing molecule data in the bzip2-compressed <em>Chemical Markup Language</em> [\ref CML] format.
 # 
 # \since 1.2
 # 

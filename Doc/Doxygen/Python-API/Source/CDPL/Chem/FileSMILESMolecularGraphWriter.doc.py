@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the <em>Daylight SMILES</em> [\ref SMILES] format.
+# \brief Writer for files storing molecular graph data in the <em>Daylight SMILES</em> [\ref SMILES] format.
 # 
 class FileSMILESMolecularGraphWriter(MolecularGraphWriterBase):
 

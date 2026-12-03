@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
+# \brief Writer for files storing reaction data in the bzip2-compressed native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFBZ2ReactionWriter(ReactionWriterBase):
 

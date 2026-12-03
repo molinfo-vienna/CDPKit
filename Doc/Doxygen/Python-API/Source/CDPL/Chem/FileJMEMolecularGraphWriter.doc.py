@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the native I/O format of the <em>JSME Molecular Editor</em> [\ref JME].
+# \brief Writer for files storing molecular graph data in the native I/O format of the <em>JSME Molecular Editor</em> [\ref JME].
 # 
 class FileJMEMolecularGraphWriter(MolecularGraphWriterBase):
 

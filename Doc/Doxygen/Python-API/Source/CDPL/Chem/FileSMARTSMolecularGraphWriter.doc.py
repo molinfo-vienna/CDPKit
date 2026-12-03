@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
+# \brief Writer for files storing molecular graph data in the <em>Daylight SMARTS</em> [\ref SMARTS] format.
 # 
 class FileSMARTSMolecularGraphWriter(MolecularGraphWriterBase):
 

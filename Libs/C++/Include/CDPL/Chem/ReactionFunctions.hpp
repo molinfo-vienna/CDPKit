@@ -280,7 +280,7 @@ namespace CDPL
         CDPL_CHEM_API bool hasAtomMapping(const Reaction& rxn);
 
         /**
-         * \brief Derives the reactant-to-product atom mapping from the atom mapping IDs of the reaction \a rxn.
+         * \brief Derives the reactant-to-product atom mapping from the atom mapping identifiers of the reaction \a rxn.
          * \param rxn The reaction.
          * \return The perceived atom mapping.
          */
@@ -550,16 +550,16 @@ namespace CDPL
 
 
         /**
-         * \brief Returns the largest component group ID found for any of the atoms of the components of the reaction \a rxn.
+         * \brief Returns the largest component group identifier found for any of the atoms of the components of the reaction \a rxn.
          * \param rxn The reaction to scan.
-         * \return The largest component group ID, or zero if no IDs are assigned.
+         * \return The largest component group identifier, or zero if no identifiers are assigned.
          */
         CDPL_CHEM_API std::size_t getMaxComponentGroupID(const Reaction& rxn);
 
         /**
-         * \brief Returns the largest atom mapping ID found for any of the atoms of the components of the reaction \a rxn.
+         * \brief Returns the largest atom mapping identifier found for any of the atoms of the components of the reaction \a rxn.
          * \param rxn The reaction to scan.
-         * \return The largest atom mapping ID, or zero if no IDs are assigned.
+         * \return The largest atom mapping identifier, or zero if no identifiers are assigned.
          */
         CDPL_CHEM_API std::size_t getMaxAtomMappingID(const Reaction& rxn);
 

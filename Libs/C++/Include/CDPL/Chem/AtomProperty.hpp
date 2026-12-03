@@ -266,7 +266,7 @@ namespace CDPL
             extern CDPL_CHEM_API const Base::LookupKey REACTION_CENTER_STATUS;
 
             /**
-             * \brief Specifies the atom-atom mapping ID relating reaction reactant atoms to product atoms.
+             * \brief Specifies the atom-atom mapping identifier relating reaction reactant atoms to product atoms.
              *
              * \valuetype \c std::size_t
              */
@@ -294,7 +294,7 @@ namespace CDPL
             extern CDPL_CHEM_API const Base::LookupKey MATCH_EXPRESSION_STRING;
 
             /**
-             * \brief Specifies the ID of the component group the atom belongs to.
+             * \brief Specifies the identifier of the component group the atom belongs to.
              *
              * \valuetype \c std::size_t
              */

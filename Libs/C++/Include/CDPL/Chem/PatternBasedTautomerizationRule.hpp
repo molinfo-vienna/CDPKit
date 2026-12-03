@@ -76,12 +76,12 @@ namespace CDPL
             {
 
                 /**
-                 * \brief Pattern atom mapping ID of the first atom of the bond whose order changes.
+                 * \brief Pattern atom mapping identifier of the first atom of the bond whose order changes.
                  */
                 std::size_t atom1ID;
     
                 /**
-                 * \brief Pattern atom mapping ID of the second atom of the bond whose order changes.
+                 * \brief Pattern atom mapping identifier of the second atom of the bond whose order changes.
                  */
                 std::size_t atom2ID;
     
@@ -115,7 +115,7 @@ namespace CDPL
              *
              * Bond order changes are read from the iterator range [\a bond_chgs_beg, \a bond_chgs_end).
              * Each element must be a value of type BondOrderChange that specifies the bond to change
-             * via the mapping IDs of the match pattern atoms.
+             * via the mapping identifiers of the match pattern atoms.
              *
              * \tparam Iter Input iterator type yielding BondOrderChange values.
              * \param molgraph The match pattern specifying the substructure to transform.

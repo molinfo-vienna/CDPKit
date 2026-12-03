@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data files in the native I/O format of the <em>%CDPL</em>.
+# \brief Writer for files storing reaction data in the native I/O format of the <em>%CDPL</em>.
 # 
 class FileCDFReactionWriter(ReactionWriterBase):
 

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecular graph data files in the bzip2-compressed <em>Daylight SMILES</em> [\ref SMILES] format.
+# \brief Writer for files storing molecular graph data in the bzip2-compressed <em>Daylight SMILES</em> [\ref SMILES] format.
 # 
 class FileSMILESBZ2MolecularGraphWriter(MolecularGraphWriterBase):
 
