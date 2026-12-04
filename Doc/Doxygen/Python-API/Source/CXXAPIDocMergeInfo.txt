@@ -1071,6 +1071,39 @@ Chem.MoleculeReaderBase.read(idx,mol,overwrite) § Base.DataReader.read(idx,obj,
 obj § mol
 molect § Molecule object
 
+# ---
+
+Chem.MolecularGraphReaderBase § Base.DataReader
+DataReader § MolecularGraphReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
+of a given type § of type Chem.MolecularGraph
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+DataType& obj § mol: MolecularGraph
+ , the method read(std::size_t idx, molgraph: MolecularGraph) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(molgraph: MolecularGraph) § read()
+
+Chem.MolecularGraphReaderBase.read(molgraph,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § molgraph
+molgraphect § MolecularGraph object
+
+Chem.MolecularGraphReaderBase.read(idx,molgraph,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § molgraph
+molgraphect § MolecularGraph object
+
+# ---
+
+Chem.MoleculeWriterBase § Base.DataWriter
+DataWriter § MoleculeWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.Molecule
+of a given type § of type Chem.Molecule
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+
+Chem.MoleculeWriterBase.write(mol) § Base.DataWriter.write(obj)
+obj § mol
+data molect § Molecule object
+
+# ---
+
 Chem.MolecularGraphWriterBase § Base.DataWriter
 DataWriter § MolecularGraphWriterBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
@@ -1112,17 +1145,171 @@ data rxnect § Reaction object
 
 # ---
 
+Chem.MoleculeIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+# ---
+
+Chem.MoleculeIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+# ---
+
 Chem.MoleculeIOManager § Base.DataIOManager
 Base.DataIOManager § Chem.MoleculeIOManager
 Base.DataInputHandler § Chem.MoleculeInputHandler
 Base.DataOutputHandler § Chem.MoleculeOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
 
+# ---
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+# ---
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+# ---
+
 Chem.MolecularGraphIOManager § Base.DataIOManager
 Base.DataIOManager § Chem.MolecularGraphIOManager
 Base.DataInputHandler § Chem.MolecularGraphInputHandler
 Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+# ---
+
+Chem.ReactionIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+# ---
+
+Chem.ReactionIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+# ---
 
 Chem.ReactionIOManager § Base.DataIOManager
 Base.DataIOManager § Chem.ReactionIOManager
@@ -1137,6 +1324,20 @@ Base.DataReader § MoleculeReaderBase
 
 Chem.MoleculeInputHandler § Base.DataInputHandler
 Base.DataReader instances handling a particular object type and storage format § Chem.MoleculeReaderBase instances for reading data provided in a particular storage format
+
+Chem.MoleculeOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § MoleculeWriterBase
+
+Chem.MoleculeOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Chem.MoleculeWriterBase instances for data output in a particular storage format
+
+# ---
+
+Chem.MolecularGraphInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § MolecularGraphReaderBase
+
+Chem.MolecularGraphInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Chem.MolecularGraphReaderBase instances for reading data provided in a particular storage format
 
 Chem.MolecularGraphOutputHandler.create § Base.DataOutputHandler.create
 Base.DataWriter § MolecularGraphWriterBase
@@ -2050,7 +2251,7 @@ Hydrogen3DCoordinatesCalculator.setAtom3DCoordinatesFunction § Hydrogen3DCoordi
 Chem.get3DCoordinates(const Entity3D&) § Chem.get3DCoordinates(Entity3D)
 
 Hydrogen3DCoordinatesCalculator.setup § Hydrogen3DCoordinatesCalculator.setup
-calculate(Math.Vector3DArray&, bool) § calculate()
+calculate(Math.Vector3DArray& coords, bool init_coords) § calculate()
 
 # --
 

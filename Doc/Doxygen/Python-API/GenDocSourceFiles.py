@@ -417,7 +417,7 @@ def stripExtModuleName(name):
     name = name.replace('OpenMode12', 'OpenMode(12)')
 
     if sys.argv[1] == 'CDPL.Chem':
-        name = name.replace('=CDPL.Chem.Type.', '=Type.')
+        name = name.replace('CDPL.Chem.Type.', 'Type.')
         
     return name
     

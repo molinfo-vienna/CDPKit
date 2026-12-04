@@ -125,7 +125,7 @@ namespace CDPL
             /**
              * \brief Initializes the calculator for the molecular graph \a molgraph.
              *
-             * To perform the actual hydrogen placement the method calculate(Math::Vector3DArray&, bool) needs to be called.
+             * To perform the actual hydrogen placement the method calculate(Math::Vector3DArray& coords, bool init_coords) needs to be called.
              *
              * \param molgraph The molecular graph for which to set up the calculation.
              */

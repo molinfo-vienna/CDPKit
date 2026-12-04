@@ -49,7 +49,7 @@ namespace CDPL
             constexpr unsigned int UNDEF = 0;
 
             /**
-             * \brief Specifies that the atom is not a stereogenic center and thus has no defined parity.
+             * \brief Specifies that the atom is not a stereogenic center.
              */
             constexpr unsigned int NONE = 0x1;
 

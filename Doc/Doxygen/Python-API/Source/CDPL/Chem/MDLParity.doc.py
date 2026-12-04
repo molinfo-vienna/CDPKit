@@ -32,7 +32,7 @@ class MDLParity(Boost.Python.instance):
     UNDEF = 0
 
     ##
-    # \brief Specifies that the atom is not a stereogenic center and thus has no defined parity.
+    # \brief Specifies that the atom is not a stereogenic center.
     # 
     NONE = 1
 

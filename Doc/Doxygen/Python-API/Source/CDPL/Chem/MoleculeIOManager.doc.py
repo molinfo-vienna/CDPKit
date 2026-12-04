@@ -35,63 +35,159 @@
 class MoleculeIOManager(Boost.Python.instance):
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.MoleculeInputHandler implementation instances.
+    # 
     class InputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.MoleculeInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MoleculeInputHandler implementation instance to return.
+        # 
+        # \return The Chem.MoleculeInputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> MoleculeInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MoleculeInputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.MoleculeInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MoleculeInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> MoleculeInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MoleculeInputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.MoleculeInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MoleculeInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> MoleculeInputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.MoleculeInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MoleculeInputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.MoleculeInputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.MoleculeInputHandler implementation instance.
+        # 
+        # \param handler The Chem.MoleculeInputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: MoleculeInputHandler) -> bool: pass
 
         ##
-        # \brief Returns the number of property entries.
+        # \brief Returns the number of registered Chem.MoleculeInputHandler implementation instances.
         # 
-        # \return The number of property entries.
+        # \return The number of registered Chem.MoleculeInputHandler implementation instances.
         # 
         @staticmethod
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.MoleculeOutputHandler implementation instances.
+    # 
     class OutputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MoleculeOutputHandler implementation instance to return.
+        # 
+        # \return The Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> MoleculeOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MoleculeOutputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.MoleculeOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MoleculeOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> MoleculeOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MoleculeOutputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.MoleculeOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MoleculeOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> MoleculeOutputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MoleculeOutputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.MoleculeOutputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.MoleculeOutputHandler implementation instance.
+        # 
+        # \param handler The Chem.MoleculeOutputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: MoleculeOutputHandler) -> bool: pass
 
         ##
-        # \brief Returns the number of property entries.
+        # \brief Returns the number of registered Chem.MoleculeOutputHandler implementation instances.
         # 
-        # \return The number of property entries.
+        # \return The number of registered Chem.MoleculeOutputHandler implementation instances.
         # 
         @staticmethod
         def __len__(: ) -> int: pass
@@ -125,13 +221,13 @@ class MoleculeIOManager(Boost.Python.instance):
     def registerInputHandler(handler: MoleculeInputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.MoleculeInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.MoleculeInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MoleculeInputHandler implementation instance to return.
     # 
-    # \return The Chem.MoleculeInputHandler implementation instance with the specified index. 
+    # \return The Chem.MoleculeInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> MoleculeInputHandler: pass
@@ -207,11 +303,11 @@ class MoleculeIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.MoleculeInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.MoleculeInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MoleculeInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -246,13 +342,13 @@ class MoleculeIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: MoleculeOutputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.MoleculeOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MoleculeOutputHandler implementation instance to return.
     # 
-    # \return The Chem.MoleculeOutputHandler implementation instance with the specified index. 
+    # \return The Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> MoleculeOutputHandler: pass
@@ -328,11 +424,11 @@ class MoleculeIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.MoleculeOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.MoleculeOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MoleculeOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass

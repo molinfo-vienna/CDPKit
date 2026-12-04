@@ -42,6 +42,7 @@ void CDPLPythonChem::exportMoleculeReader()
     using namespace CDPL;
 
     CDPLPythonBase::DataReaderExport<Chem::Molecule>("MoleculeReaderBase", "mol");
+    CDPLPythonBase::DataReaderExport<Chem::MolecularGraph>("MolecularGraphReaderBase", "molgraph");
     CDPLPythonUtil::CompoundDataReaderExport<Chem::Molecule>("CompoundMoleculeReader");
     CDPLPythonUtil::MultiFormatDataReaderExport<Chem::Molecule>("MoleculeReader");
 }

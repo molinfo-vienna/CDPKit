@@ -57,7 +57,7 @@ namespace CDPL
          * \brief Searches for the maximum common bond substructures between a query and a target
          *        molecular graph.
          *
-         * Successive calls to setQuery() and findMappings() produce all possible
+         * Successive calls to setQuery() and findMappings() produce all possible bond count-maximal
          * common substructure atom/bond mapping solutions (subject to a bond count lower bound set by setMinSubstructureSize()).
          * If just the information whether or not a common substructure (fulfilling the size lower bound) exists is of interest
          * then the more efficient method mappingExists() can be used.

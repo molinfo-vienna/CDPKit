@@ -35,54 +35,160 @@
 class ReactionIOManager(Boost.Python.instance):
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.ReactionInputHandler implementation instances.
+    # 
     class InputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.ReactionInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.ReactionInputHandler implementation instance to return.
+        # 
+        # \return The Chem.ReactionInputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> ReactionInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> ReactionInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> ReactionInputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.ReactionInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.ReactionInputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.ReactionInputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.ReactionInputHandler implementation instance.
+        # 
+        # \param handler The Chem.ReactionInputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: ReactionInputHandler) -> bool: pass
 
+        ##
+        # \brief Returns the number of registered Chem.ReactionInputHandler implementation instances.
+        # 
+        # \return The number of registered Chem.ReactionInputHandler implementation instances.
+        # 
         @staticmethod
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.ReactionOutputHandler implementation instances.
+    # 
     class OutputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.ReactionOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.ReactionOutputHandler implementation instance to return.
+        # 
+        # \return The Chem.ReactionOutputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> ReactionOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> ReactionOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> ReactionOutputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.ReactionOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.ReactionOutputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.ReactionOutputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.ReactionOutputHandler implementation instance.
+        # 
+        # \param handler The Chem.ReactionOutputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: ReactionOutputHandler) -> bool: pass
 
+        ##
+        # \brief Returns the number of registered Chem.ReactionOutputHandler implementation instances.
+        # 
+        # \return The number of registered Chem.ReactionOutputHandler implementation instances.
+        # 
         @staticmethod
         def __len__(: ) -> int: pass
 
@@ -115,13 +221,13 @@ class ReactionIOManager(Boost.Python.instance):
     def registerInputHandler(handler: ReactionInputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.ReactionInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.ReactionInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.ReactionInputHandler implementation instance to return.
     # 
-    # \return The Chem.ReactionInputHandler implementation instance with the specified index. 
+    # \return The Chem.ReactionInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> ReactionInputHandler: pass
@@ -197,11 +303,11 @@ class ReactionIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.ReactionInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.ReactionInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.ReactionInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -236,13 +342,13 @@ class ReactionIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: ReactionOutputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.ReactionOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.ReactionOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.ReactionOutputHandler implementation instance to return.
     # 
-    # \return The Chem.ReactionOutputHandler implementation instance with the specified index. 
+    # \return The Chem.ReactionOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> ReactionOutputHandler: pass
@@ -318,11 +424,11 @@ class ReactionIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.ReactionOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.ReactionOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.ReactionOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass

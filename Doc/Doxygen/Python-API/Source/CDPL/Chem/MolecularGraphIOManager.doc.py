@@ -35,63 +35,159 @@
 class MolecularGraphIOManager(Boost.Python.instance):
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.MolecularGraphInputHandler implementation instances.
+    # 
     class InputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MolecularGraphInputHandler implementation instance to return.
+        # 
+        # \return The Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> MolecularGraphInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MolecularGraphInputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.MolecularGraphInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MolecularGraphInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> MolecularGraphInputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MolecularGraphInputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.MolecularGraphInputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MolecularGraphInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> MolecularGraphInputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MolecularGraphInputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.MolecularGraphInputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.MolecularGraphInputHandler implementation instance.
+        # 
+        # \param handler The Chem.MolecularGraphInputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: MolecularGraphInputHandler) -> bool: pass
 
         ##
-        # \brief Returns the number of property entries.
+        # \brief Returns the number of registered Chem.MolecularGraphInputHandler implementation instances.
         # 
-        # \return The number of property entries.
+        # \return The number of registered Chem.MolecularGraphInputHandler implementation instances.
         # 
         @staticmethod
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
+    # \brief Sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
+    # 
     class OutputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MolecularGraphOutputHandler implementation instance to return.
+        # 
+        # \return The Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> MolecularGraphOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MolecularGraphOutputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Chem.MolecularGraphOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MolecularGraphOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> MolecularGraphOutputHandler: pass
 
+        ##
+        # \brief Returns a reference to a Chem.MolecularGraphOutputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Chem.MolecularGraphOutputHandler implementation instance.
+        # 
+        # \return A reference to a Chem.MolecularGraphOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> MolecularGraphOutputHandler: pass
 
+        ##
+        # \brief Unregisters the Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Chem.MolecularGraphOutputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Chem.MolecularGraphOutputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Chem.MolecularGraphOutputHandler implementation instance.
+        # 
+        # \param handler The Chem.MolecularGraphOutputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: MolecularGraphOutputHandler) -> bool: pass
 
         ##
-        # \brief Returns the number of property entries.
+        # \brief Returns the number of registered Chem.MolecularGraphOutputHandler implementation instances.
         # 
-        # \return The number of property entries.
+        # \return The number of registered Chem.MolecularGraphOutputHandler implementation instances.
         # 
         @staticmethod
         def __len__(: ) -> int: pass
@@ -125,13 +221,13 @@ class MolecularGraphIOManager(Boost.Python.instance):
     def registerInputHandler(handler: MolecularGraphInputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.MolecularGraphInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MolecularGraphInputHandler implementation instance to return.
     # 
-    # \return The Chem.MolecularGraphInputHandler implementation instance with the specified index. 
+    # \return The Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> MolecularGraphInputHandler: pass
@@ -207,11 +303,11 @@ class MolecularGraphIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.MolecularGraphInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.MolecularGraphInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MolecularGraphInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -246,13 +342,13 @@ class MolecularGraphIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: MolecularGraphOutputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Chem.MolecularGraphOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MolecularGraphOutputHandler implementation instance to return.
     # 
-    # \return The Chem.MolecularGraphOutputHandler implementation instance with the specified index. 
+    # \return The Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> MolecularGraphOutputHandler: pass
@@ -328,11 +424,11 @@ class MolecularGraphIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Chem.MolecularGraphOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Chem.MolecularGraphOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Chem.MolecularGraphOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass

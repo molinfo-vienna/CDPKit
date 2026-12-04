@@ -62,7 +62,7 @@ class MatchConstraintList(Boost.Python.instance):
     # 
     # \param type The logical type of the match constraint list.
     # 
-    def __init__(type: Type = CDPL.Chem.MatchConstraintList.Type.AND_LIST) -> None: pass
+    def __init__(type: Type = Type.AND_LIST) -> None: pass
 
     ##
     # \brief Returns the numeric identifier (ID) of the wrapped C++ class instance.

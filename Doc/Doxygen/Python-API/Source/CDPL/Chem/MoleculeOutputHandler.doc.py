@@ -20,8 +20,8 @@
 #
 
 ##
-# \brief 
-#
+# \brief Factory interface providing methods for the creation of Chem.MoleculeWriterBase instances for data output in a particular storage format.
+# 
 class MoleculeOutputHandler(Boost.Python.instance):
 
     ##
@@ -41,10 +41,30 @@ class MoleculeOutputHandler(Boost.Python.instance):
     # 
     def getObjectID() -> int: pass
 
+    ##
+    # \brief Returns a Base.DataFormat instance that provides information about the handled output data format.
+    # 
+    # \return A Base.DataFormat instance that provides information about the handled data format.
+    # 
     def getDataFormat() -> Base.DataFormat: pass
 
-    def createWriter(os: Base.OStream) -> object: pass
+    ##
+    # \brief Creates a MoleculeWriterBase instance that will write the data to the output stream <em>os</em>.
+    # 
+    # \param os The output stream to write to.
+    # 
+    # \return The created MoleculeWriterBase instance.
+    # 
+    def createWriter(os: Base.OStream) -> MoleculeWriterBase: pass
 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> object: pass
+    ##
+    # \brief Creates a MoleculeWriterBase instance that will write the data to the file specified by <em>file_name</em>.
+    # 
+    # \param file_name The full path of the file to write to.
+    # \param mode Flags specifying the file open mode.
+    # 
+    # \return The created MoleculeWriterBase instance.
+    # 
+    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> MoleculeWriterBase: pass
 
     objectID = property(getObjectID)

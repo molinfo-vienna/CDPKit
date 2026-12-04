@@ -115,13 +115,13 @@ class FeatureContainerIOManager(Boost.Python.instance):
     def registerInputHandler(handler: object) -> None: pass
 
     ##
-    # \brief Returns the registered Pharm.FeatureContainerInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Pharm.FeatureContainerInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.FeatureContainerInputHandler implementation instance to return.
     # 
-    # \return The Pharm.FeatureContainerInputHandler implementation instance with the specified index. 
+    # \return The Pharm.FeatureContainerInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> object: pass
@@ -197,11 +197,11 @@ class FeatureContainerIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Pharm.FeatureContainerInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Pharm.FeatureContainerInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.FeatureContainerInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -236,13 +236,13 @@ class FeatureContainerIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: FeatureContainerOutputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Pharm.FeatureContainerOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Pharm.FeatureContainerOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.FeatureContainerOutputHandler implementation instance to return.
     # 
-    # \return The Pharm.FeatureContainerOutputHandler implementation instance with the specified index. 
+    # \return The Pharm.FeatureContainerOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> FeatureContainerOutputHandler: pass
@@ -318,11 +318,11 @@ class FeatureContainerIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Pharm.FeatureContainerOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Pharm.FeatureContainerOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.FeatureContainerOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass

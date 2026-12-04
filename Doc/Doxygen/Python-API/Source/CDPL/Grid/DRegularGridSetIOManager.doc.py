@@ -115,13 +115,13 @@ class DRegularGridSetIOManager(Boost.Python.instance):
     def registerInputHandler(handler: DRegularGridSetInputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Grid.DRegularGridSetInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Grid.DRegularGridSetInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Grid.DRegularGridSetInputHandler implementation instance to return.
     # 
-    # \return The Grid.DRegularGridSetInputHandler implementation instance with the specified index. 
+    # \return The Grid.DRegularGridSetInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> DRegularGridSetInputHandler: pass
@@ -197,11 +197,11 @@ class DRegularGridSetIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Grid.DRegularGridSetInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Grid.DRegularGridSetInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Grid.DRegularGridSetInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -236,13 +236,13 @@ class DRegularGridSetIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: DRegularGridSetOutputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Grid.DRegularGridSetOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Grid.DRegularGridSetOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Grid.DRegularGridSetOutputHandler implementation instance to return.
     # 
-    # \return The Grid.DRegularGridSetOutputHandler implementation instance with the specified index. 
+    # \return The Grid.DRegularGridSetOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> DRegularGridSetOutputHandler: pass
@@ -318,11 +318,11 @@ class DRegularGridSetIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Grid.DRegularGridSetOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Grid.DRegularGridSetOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Grid.DRegularGridSetOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass

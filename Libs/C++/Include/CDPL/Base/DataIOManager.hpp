@@ -196,16 +196,16 @@ namespace CDPL
             static bool unregisterOutputHandler(const OutputHandlerPointer& handler);
 
             /**
-             * \brief Unregisters the Base::DataInputHandler implementation instance with the specified index.
+             * \brief Unregisters the Base::DataInputHandler implementation instance at index \a idx.
              * \param idx The zero-based index of the Base::DataInputHandler implementation instance to unregister.
-             * \throw Base::IndexError if \a idx is out of bounds.
+             * \throw Base::IndexError if \a idx is not in the range [0, getNumInputHandlers()).
              */
             static void unregisterInputHandler(std::size_t idx);
 
             /**
-             * \brief Unregisters the Base::DataOutputHandler implementation instance with the specified index.
+             * \brief Unregisters the Base::DataOutputHandler implementation instance at index \a idx.
              * \param idx The zero-based index of the Base::DataOutputHandler implementation instance to unregister.
-             * \throw Base::IndexError if \a idx is out of bounds.
+             * \throw Base::IndexError if \a idx is not in the range [0, getNumOutputHandlers()).
              */
             static void unregisterOutputHandler(std::size_t idx);
 
@@ -236,18 +236,18 @@ namespace CDPL
             static std::size_t getNumOutputHandlers();
 
             /**
-             * \brief Returns a reference to the registered Base::DataInputHandler implementation instance with the specified index.
+             * \brief Returns a reference to the registered Base::DataInputHandler implementation instance at index \a idx.
              * \param idx The zero-based index of the Base::DataInputHandler implementation instance to return.
-             * \return A reference to the Base::DataInputHandler implementation instance with the specified index.
-             * \throw Base::IndexError if \a idx is out of bounds.
+             * \return A reference to the Base::DataInputHandler implementation instance at index \a idx.
+             * \throw Base::IndexError if \a idx is not in the range [0, getNumInputHandlers()).
              */
             static const InputHandlerPointer& getInputHandler(std::size_t idx);
 
             /**
-             * \brief Returns a reference to the registered Base::DataOutputHandler implementation instance with the specified index.
+             * \brief Returns a reference to the registered Base::DataOutputHandler implementation instance at index \a idx.
              * \param idx The zero-based index of the Base::DataOutputHandler implementation instance to return.
-             * \return A reference to the Base::DataOutputHandler implementation instance with the specified index.
-             * \throw Base::IndexError if \a idx is out of bounds.
+             * \return A reference to the Base::DataOutputHandler implementation instance at index \a idx.
+             * \throw Base::IndexError if \a idx is not in the range [0, getNumOutputHandlers()).
              */
             static const OutputHandlerPointer& getOutputHandler(std::size_t idx);
 

@@ -22,7 +22,7 @@
  */
 
 
-#include "CDPL/Chem/MolecularGraph.hpp"
+#include "CDPL/Chem/Molecule.hpp"
 
 #include "Base/DataWriterExport.hpp"
 #include "Util/MultiFormatDataWriterExport.hpp"
@@ -41,5 +41,6 @@ void CDPLPythonChem::exportMolecularGraphWriter()
     using namespace CDPL;
     
     CDPLPythonBase::DataWriterExport<Chem::MolecularGraph>("MolecularGraphWriterBase", "molgraph");
+    CDPLPythonBase::DataWriterExport<Chem::Molecule>("MoleculeWriterBase", "mol");
     CDPLPythonUtil::MultiFormatDataWriterExport<Chem::MolecularGraph>("MolecularGraphWriter");
 }

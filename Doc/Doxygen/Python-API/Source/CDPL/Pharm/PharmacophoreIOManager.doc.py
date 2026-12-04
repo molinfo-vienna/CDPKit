@@ -115,13 +115,13 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def registerInputHandler(handler: PharmacophoreInputHandler) -> None: pass
 
     ##
-    # \brief Returns the registered Pharm.PharmacophoreInputHandler implementation instance with the specified index.
+    # \brief Returns the registered Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.PharmacophoreInputHandler implementation instance to return.
     # 
-    # \return The Pharm.PharmacophoreInputHandler implementation instance with the specified index. 
+    # \return The Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def getInputHandler(idx: int) -> PharmacophoreInputHandler: pass
@@ -197,11 +197,11 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def unregisterInputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance with the specified index.
+    # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.PharmacophoreInputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumInputHandlers()).
     # 
     @staticmethod
     def unregisterInputHandler(idx: int) -> None: pass
@@ -236,13 +236,13 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def registerOutputHandler(handler: object) -> None: pass
 
     ##
-    # \brief Returns the registered Pharm.PharmacophoreOutputHandler implementation instance with the specified index.
+    # \brief Returns the registered Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.PharmacophoreOutputHandler implementation instance to return.
     # 
-    # \return The Pharm.PharmacophoreOutputHandler implementation instance with the specified index. 
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>. 
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def getOutputHandler(idx: int) -> object: pass
@@ -318,11 +318,11 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def unregisterOutputHandler(fmt: Base.DataFormat) -> bool: pass
 
     ##
-    # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance with the specified index.
+    # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the Pharm.PharmacophoreOutputHandler implementation instance to unregister.
     # 
-    # \throw Base.IndexError if <em>idx</em> is out of bounds.
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
     def unregisterOutputHandler(idx: int) -> None: pass
