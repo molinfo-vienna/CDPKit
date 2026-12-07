@@ -1,0 +1,1217 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Chem package ---
+#
+Chem.MoleculeReaderBase § Base.DataReader
+DataReader § MoleculeReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.Molecule
+of a given type § of type Chem.Molecule
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+DataType& obj § mol: Molecule
+ , the method read(std::size_t idx, mol: Molecule) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(mol: Molecule) § read()
+
+Chem.MoleculeReaderBase.read(mol,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § mol
+molect § Molecule object
+
+Chem.MoleculeReaderBase.read(idx,mol,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § mol
+molect § Molecule object
+
+# ---
+
+Chem.MolecularGraphReaderBase § Base.DataReader
+DataReader § MolecularGraphReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
+of a given type § of type Chem.MolecularGraph
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+DataType& obj § mol: MolecularGraph
+ , the method read(std::size_t idx, molgraph: MolecularGraph) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(molgraph: MolecularGraph) § read()
+
+Chem.MolecularGraphReaderBase.read(molgraph,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § molgraph
+molgraphect § MolecularGraph object
+
+Chem.MolecularGraphReaderBase.read(idx,molgraph,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § molgraph
+molgraphect § MolecularGraph object
+
+# ---
+
+Chem.MoleculeWriterBase § Base.DataWriter
+DataWriter § MoleculeWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.Molecule
+of a given type § of type Chem.Molecule
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+
+Chem.MoleculeWriterBase.write(mol) § Base.DataWriter.write(obj)
+obj § mol
+data molect § Molecule object
+
+# ---
+
+Chem.MolecularGraphWriterBase § Base.DataWriter
+DataWriter § MolecularGraphWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
+of a given type § of type Chem.MolecularGraph
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+
+Chem.MolecularGraphWriterBase.write(molgraph) § Base.DataWriter.write(obj)
+obj § molgraph
+data molgraphect § MolecularGraph object
+
+# ---
+
+Chem.ReactionReaderBase § Base.DataReader
+DataReader § ReactionReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.Reaction
+of a given type § of type Chem.Reaction
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+DataType& obj § rxn: Reaction
+ , the method read(std::size_t idx, rxn: Reaction) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(rxn: Reaction) § read()
+
+Chem.ReactionReaderBase.read(rxn,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § rxn
+rxnect § Reaction object
+
+Chem.ReactionReaderBase.read(idx,rxn,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § rxn
+rxnect § Reaction object
+
+Chem.ReactionWriterBase § Base.DataWriter
+DataWriter § ReactionWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Chem.Reaction
+of a given type § of type Chem.Reaction
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+
+Chem.ReactionWriterBase.write(rxn) § Base.DataWriter.write(obj)
+obj § rxn
+data rxnect § Reaction object
+
+# ---
+
+Chem.MoleculeIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+Chem.MoleculeIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.MoleculeInputHandler
+
+# ---
+
+Chem.MoleculeIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+Chem.MoleculeIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+
+# ---
+
+Chem.MoleculeIOManager § Base.DataIOManager
+Base.DataIOManager § Chem.MoleculeIOManager
+Base.DataInputHandler § Chem.MoleculeInputHandler
+Base.DataOutputHandler § Chem.MoleculeOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+# ---
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+Chem.MolecularGraphIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+
+# ---
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+Chem.MolecularGraphIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+
+# ---
+
+Chem.MolecularGraphIOManager § Base.DataIOManager
+Base.DataIOManager § Chem.MolecularGraphIOManager
+Base.DataInputHandler § Chem.MolecularGraphInputHandler
+Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+# ---
+
+Chem.ReactionIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+Chem.ReactionIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Chem.ReactionInputHandler
+
+# ---
+
+Chem.ReactionIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+Chem.ReactionIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+
+# ---
+
+Chem.ReactionIOManager § Base.DataIOManager
+Base.DataIOManager § Chem.ReactionIOManager
+Base.DataInputHandler § Chem.ReactionInputHandler
+Base.DataOutputHandler § Chem.ReactionOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+# ---
+
+Chem.MoleculeInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § MoleculeReaderBase
+
+Chem.MoleculeInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Chem.MoleculeReaderBase instances for reading data provided in a particular storage format
+
+Chem.MoleculeOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § MoleculeWriterBase
+
+Chem.MoleculeOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Chem.MoleculeWriterBase instances for data output in a particular storage format
+
+# ---
+
+Chem.MolecularGraphInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § MolecularGraphReaderBase
+
+Chem.MolecularGraphInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Chem.MolecularGraphReaderBase instances for reading data provided in a particular storage format
+
+Chem.MolecularGraphOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § MolecularGraphWriterBase
+
+Chem.MolecularGraphOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Chem.MolecularGraphWriterBase instances for data output in a particular storage format
+
+# ---
+
+Chem.ReactionInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § ReactionReaderBase
+
+Chem.ReactionInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Chem.ReactionReaderBase instances for reading data provided in a particular storage format
+
+Chem.ReactionOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § ReactionWriterBase
+
+Chem.ReactionOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Chem.ReactionWriterBase instances for data output in a particular storage format
+
+# ---
+
+Chem.MoleculeReader. § Util.MultiFormatDataReader.
+
+Chem.MolecularGraphWriter. § Util.MultiFormatDataWriter.
+
+Chem.ReactionReader. § Util.MultiFormatDataReader.
+
+Chem.ReactionWriter. § Util.MultiFormatDataWriter.
+
+Chem.CompoundMoleculeReader § Util.CompoundDataReader
+Composite Base.DataReader § Chem.MoleculeReaderBase implementation
+The reader shared reference § The requested reader instance
+
+Chem.CompoundReactionReader § Util.CompoundDataReader
+Composite Base.DataReader § Chem.ReactionReaderBase implementation
+The reader shared reference § The requested reader instance
+
+# ---
+
+FileCDFMoleculeReader § CDFMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCDFMoleculeReader § Util.FileDataReader
+FileDataReader § FileCDFMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFMolecularGraphWriter § CDFMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCDFMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCDFMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileMOL2GZMoleculeReader § MOL2GZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileMOL2GZMoleculeReader § Util.FileDataReader
+FileDataReader § FileMOL2GZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileMOL2GZMolecularGraphWriter § MOL2GZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileMOL2GZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileMOL2GZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileJMEMoleculeReader § JMEMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileJMEMoleculeReader § Util.FileDataReader
+FileDataReader § FileJMEMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileJMEMolecularGraphWriter § JMEMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileJMEMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileJMEMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileMOL2BZ2MoleculeReader § MOL2BZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileMOL2BZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileMOL2BZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileMOL2BZ2MolecularGraphWriter § MOL2BZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileMOL2BZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileMOL2BZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESGZMoleculeReader § SMILESGZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSMILESGZMoleculeReader § Util.FileDataReader
+FileDataReader § FileSMILESGZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESGZMolecularGraphWriter § SMILESGZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSMILESGZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESGZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSDFBZ2MoleculeReader § SDFBZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSDFBZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileSDFBZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSDFBZ2MolecularGraphWriter § SDFBZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSDFBZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSDFBZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileXYZMoleculeReader § XYZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileXYZMoleculeReader § Util.FileDataReader
+FileDataReader § FileXYZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileXYZMolecularGraphWriter § XYZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileXYZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileXYZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileINCHIMoleculeReader § INCHIMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+INCHIMoleculeReader § FileINCHIMoleculeReader
+<tt>FileINCHIMoleculeReader</tt> implements the conversion of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) to corresponding Chem.Molecule instances. The input data are read by means of a <tt>std::istream</tt> instance that was provided to the <tt>FileINCHIMoleculeReader</tt> constructor. § <tt>FileINCHIMoleculeReader</tt> implements the conversion of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) to corresponding Chem.Molecule instances by means of a wrapped <tt>INCHIMoleculeReader</tt> instance.
+For the actual decoding of the <em>InChI</em> input, <tt>FileINCHIMoleculeReader</tt> uses an appropriate function (<tt>GetStructFromINCHI()</tt> for <em>InChI</em> strings and <tt>Get_inchi_Input_FromAuxInfo()</tt> for auxiliary <em>InChI</em> information) of the <em>InChI C-API</em>. The return value of the called function provides information about the status of the performed operation (see Chem.INCHIReturnCode) and can be accessed by the method getReturnCode(). Produced error and log messages are accessible via the methods getMessage() and getLogOutput(), respectively. §
+
+Chem.FileINCHIMoleculeReader § Util.FileDataReader
+FileDataReader § FileINCHIMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileINCHIMolecularGraphWriter § INCHIMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+INCHIMolecularGraphWriter § FileINCHIMolecularGraphWriter
+<tt>FileINCHIMolecularGraphWriter</tt> implements the generation of <em>InChI</em> strings from Chem.MolecularGraph instances. The output data are written by means of a <tt>std::ostream</tt> instance that was provided to the <tt>FileINCHIMolecularGraphWriter</tt> constructor. § <tt>FileINCHIMolecularGraphWriter</tt> implements the generation of <em>InChI</em> strings (or strings with auxiliary <em>InChI</em> information) from Chem.MolecularGraph instances by means of a wrapped <tt>INCHIMolecularGraphWriter</tt> instance.
+For the generation of the <em>InChI</em> output, <tt>FileINCHIMolecularGraphWriter</tt> uses the function <tt>GetINCHI()</tt> of the <em>InChI</em> C-API. The return value of the function provides information about the status of the performed operation (see Chem.INCHIReturnCode) and can be accessed by the method getReturnCode(). Produced error and log messages are accessible via the methods getMessage() and getLogOutput(), respectively. §
+
+Chem.FileINCHIMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileINCHIMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESMoleculeReader § SMILESMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSMILESMoleculeReader § Util.FileDataReader
+FileDataReader § FileSMILESMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESMolecularGraphWriter § SMILESMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSMILESMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMARTSMoleculeReader § SMARTSMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSMARTSMoleculeReader § Util.FileDataReader
+FileDataReader § FileSMARTSMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMARTSMolecularGraphWriter § SMARTSMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSMARTSMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSMARTSMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSDFGZMoleculeReader § SDFGZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSDFGZMoleculeReader § Util.FileDataReader
+FileDataReader § FileSDFGZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSDFGZMolecularGraphWriter § SDFGZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSDFGZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSDFGZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCMLBZ2MoleculeReader § CMLBZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCMLBZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileCMLBZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCMLBZ2MolecularGraphWriter § CMLBZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCMLBZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCMLBZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileMOLMoleculeReader § MOLMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileMOLMoleculeReader § Util.FileDataReader
+FileDataReader § FileMOLMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileMOLMolecularGraphWriter § MOLMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileMOLMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileMOLMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileXYZBZ2MoleculeReader § XYZBZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileXYZBZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileXYZBZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileXYZBZ2MolecularGraphWriter § XYZBZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileXYZBZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileXYZBZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileMOL2MoleculeReader § MOL2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileMOL2MoleculeReader § Util.FileDataReader
+FileDataReader § FileMOL2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileMOL2MolecularGraphWriter § MOL2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileMOL2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileMOL2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCMLMoleculeReader § CMLMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCMLMoleculeReader § Util.FileDataReader
+FileDataReader § FileCMLMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCMLMolecularGraphWriter § CMLMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCMLMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCMLMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESBZ2MoleculeReader § SMILESBZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSMILESBZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileSMILESBZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESBZ2MolecularGraphWriter § SMILESBZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSMILESBZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESBZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCDFBZ2MoleculeReader § CDFBZ2MoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCDFBZ2MoleculeReader § Util.FileDataReader
+FileDataReader § FileCDFBZ2MoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFBZ2MolecularGraphWriter § CDFBZ2MolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCDFBZ2MolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCDFBZ2MolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileXYZGZMoleculeReader § XYZGZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileXYZGZMoleculeReader § Util.FileDataReader
+FileDataReader § FileXYZGZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileXYZGZMolecularGraphWriter § XYZGZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileXYZGZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileXYZGZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSDFMoleculeReader § SDFMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileSDFMoleculeReader § Util.FileDataReader
+FileDataReader § FileSDFMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSDFMolecularGraphWriter § SDFMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileSDFMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileSDFMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCMLGZMoleculeReader § CMLGZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCMLGZMoleculeReader § Util.FileDataReader
+FileDataReader § FileCMLGZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCMLGZMolecularGraphWriter § CMLGZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCMLGZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCMLGZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCDFGZMoleculeReader § CDFGZMoleculeReader
+Reader for molecule data § Reader for files storing molecule data
+
+Chem.FileCDFGZMoleculeReader § Util.FileDataReader
+FileDataReader § FileCDFGZMoleculeReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFGZMolecularGraphWriter § CDFGZMolecularGraphWriter
+Writer for molecular graph data § Writer for files storing molecular graph data
+
+Chem.FileCDFGZMolecularGraphWriter § Util.FileDataWriter
+FileDataWriter § FileCDFGZMolecularGraphWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCDFBZ2ReactionReader § CDFBZ2ReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileCDFBZ2ReactionReader § Util.FileDataReader
+FileDataReader § FileCDFBZ2ReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFBZ2ReactionWriter § CDFBZ2ReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileCDFBZ2ReactionWriter § Util.FileDataWriter
+FileDataWriter § FileCDFBZ2ReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESReactionReader § SMILESReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileSMILESReactionReader § Util.FileDataReader
+FileDataReader § FileSMILESReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESReactionWriter § SMILESReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileSMILESReactionWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileRDFReactionReader § RDFReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileRDFReactionReader § Util.FileDataReader
+FileDataReader § FileRDFReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileRDFReactionWriter § RDFReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileRDFReactionWriter § Util.FileDataWriter
+FileDataWriter § FileRDFReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileRDFGZReactionReader § RDFGZReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileRDFGZReactionReader § Util.FileDataReader
+FileDataReader § FileRDFGZReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileRDFGZGZReactionWriter § RDFGZGZReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileRDFGZReactionWriter § Util.FileDataWriter
+FileDataWriter § FileRDFGZReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCDFReactionReader § CDFReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileCDFReactionReader § Util.FileDataReader
+FileDataReader § FileCDFReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFReactionWriter § CDFReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileCDFReactionWriter § Util.FileDataWriter
+FileDataWriter § FileCDFReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileJMEReactionReader § JMEReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileJMEReactionReader § Util.FileDataReader
+FileDataReader § FileJMEReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileJMEReactionWriter § JMEReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileJMEReactionWriter § Util.FileDataWriter
+FileDataWriter § FileJMEReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESBZ2ReactionReader § SMILESBZ2ReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileSMILESBZ2ReactionReader § Util.FileDataReader
+FileDataReader § FileSMILESBZ2ReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESBZ2ReactionWriter § SMILESBZ2ReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileSMILESBZ2ReactionWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESBZ2ReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMARTSReactionReader § SMARTSReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileSMARTSReactionReader § Util.FileDataReader
+FileDataReader § FileSMARTSReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMARTSReactionWriter § SMARTSReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileSMARTSReactionWriter § Util.FileDataWriter
+FileDataWriter § FileSMARTSReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileCDFGZReactionReader § CDFGZReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileCDFGZReactionReader § Util.FileDataReader
+FileDataReader § FileCDFGZReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileCDFGZReactionWriter § CDFGZReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileCDFGZReactionWriter § Util.FileDataWriter
+FileDataWriter § FileCDFGZReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileRDFBZ2ReactionReader § RDFBZ2ReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileRDFBZ2ReactionReader § Util.FileDataReader
+FileDataReader § FileRDFBZ2ReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileRDFBZ2ReactionWriter § RDFBZ2ReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileRDFBZ2ReactionWriter § Util.FileDataWriter
+FileDataWriter § FileRDFBZ2ReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileSMILESGZReactionReader § SMILESGZReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileSMILESGZReactionReader § Util.FileDataReader
+FileDataReader § FileSMILESGZReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileSMILESGZReactionWriter § SMILESGZReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileSMILESGZReactionWriter § Util.FileDataWriter
+FileDataWriter § FileSMILESGZReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+FileRXNReactionReader § RXNReactionReader
+Reader for reaction data § Reader for files storing reaction data
+
+Chem.FileRXNReactionReader § Util.FileDataReader
+FileDataReader § FileRXNReactionReader
+' and forwards all read operations to a freshly constructed <em>ReaderImpl</em> wrapping the file stream' §
+<tt>std::ifstream</tt> § file stream
+
+FileRXNReactionWriter § RXNReactionWriter
+Writer for reaction data § Writer for files storing reaction data
+
+Chem.FileRXNReactionWriter § Util.FileDataWriter
+FileDataWriter § FileRXNReactionWriter
+' and forwards all write operations to a freshly constructed <em>WriterImpl</em> wrapping the file stream' §
+<tt>std::fstream</tt> § file stream
+
+# ---
+
+Chem.*List. § Util.Array.
+array § list
+
+# ---
+
+AtomTypeMatchExpression § AtomTypeMatchExpression
+' (see \__call\__() for the complete table)' §
+Chem.MatchExpression § Chem.AtomMatchExpression
+
+# ---
+
+AtomMatchExpression.__call__(query_atom,query_molgraph,target_atom,target_molgraph § MatchExpression.__call__(query_obj1,query_obj2,target_obj1,target_obj2
+primary query object § query atom
+primary target object § target atom
+secondary query object § query molecular graph
+secondary target object § target molecular graph
+obj1 § atom
+obj2 § molgraph
+
+AtomMatch § Match
+Match § AtomMatch
+object § atom
+all feasible query/target atom § all feasible query/target atom/bond
+
+# ---
+
+BondReactionCenterStatusMatchExpression § BondReactionCenterStatusMatchExpression
+' (for or valid flag combinations see \__call\__())' §
+
+# --
+
+BondMatchExpression.__call__(query_bond,query_molgraph,target_bond,target_molgraph § MatchExpression.__call__(query_obj1,query_obj2,target_obj1,target_obj2
+primary query object § query bond
+primary target object § target bond
+secondary query object § query molecular graph
+secondary target object § target molecular graph
+obj1 § bond
+obj2 § molgraph
+
+BondMatch § Match
+Match § BondMatch
+object § bond
+all feasible query/target bond § all feasible query/target atom/bond
+
+# --
+
+Atom*MatchExpression § Atom*MatchExpression
+Chem.MatchExpression § Chem.AtomMatchExpression
+
+# --
+
+Bond*MatchExpression § Bond*MatchExpression
+Chem.MatchExpression § Chem.BondMatchExpression
+
+# --
+
+MolecularGraph*MatchExpression § MolecularGraph*MatchExpression
+Chem.MatchExpression § Chem.MolecularGraphMatchExpression
+
+# --
+
+MolecularGraphMatchExpression.__call__(query_molgraph,target_molgraph § MatchExpression< ObjType, void >.__call__(query_obj,target_obj
+object § molecular graph
+obj § molgraph
+
+MolecularGraphMatch § Match
+Match § MolecularGraphMatch
+query/target object equivalence tests in molecular graph matching § query/target equivalence tests in molecular graph matching
+target objects when performing query object equivalence § target molecular graphs when performing query equivalence
+a given query/target object pairing in the context of §
+all feasible query/target object § all feasible query/target atom/bond
+As soon as a pairing is found to be invalid, the current mapping solution is rejected § As soon the current mapping solution is found to be invalid it is rejected
+
+# --
+
+ReactionMatchExpression.__call__(query_rxn,target_rxn § MatchExpression< ObjType, void >.__call__(query_obj,target_obj
+object § reaction
+obj § rxn
+
+ReactionMatch § Match
+Match § ReactionMatch
+molecular graph § reaction
+query/target object equivalence tests in reaction matching § query/target equivalence tests in reaction matching
+target objects when performing query object equivalence § target reactions when performing query equivalence
+all feasible query/target object § all feasible query/target atom/bond
+of operator is invoked immediately after a complete graph mapping solution § of operator is invoked immediately after a complete query to target mapping solution
+a given query/target object pairing in the context of §
+As soon as a pairing is found to be invalid, the current mapping solution is rejected § As soon the current mapping solution is found to be invalid it is rejected
+possible query to target graph mapping § possible query to target mapping
+pre-mapping stage of the graph matching § pre-mapping stage of the matching
+
+# --
+
+.MatchConstraintList § .MatchConstraintList
+Chem.MatchExpression implementation instances § match expression objects
+
+# --
+
+Entity3DContainer.__getitem__ § Entity3DContainer.getEntity
+
+Entity3DContainer.getSize § Entity3DContainer.getNumEntities
+
+# --
+
+AtomContainer.__getitem__ § AtomContainer.getAtom
+
+AtomContainer.getSize § AtomContainer.getNumAtoms
+
+# --
+
+BondContainer.__getitem__ § BondContainer.getBond
+
+BondContainer.getSize § BondContainer.getNumBonds
+
+# --
+
+Chem.*.AtomSequence.getSize § Chem.AtomContainer.getNumAtoms
+
+Chem.*.AtomSequence.__getitem__ § Chem.AtomContainer.getAtom
+getNumAtoms() § \c len(self)
+
+Fragment.AtomSequence.__delitem__(idx) § Fragment.removeAtom(idx)
+getNumAtoms() § \c len(self)
+
+Molecule.AtomSequence.__delitem__(idx) § Molecule.removeAtom(idx)
+getNumAtoms() § \c len(self)
+
+# --
+
+Chem.*.BondSequence.getSize § Chem.BondContainer.getNumBonds
+
+Chem.*.BondSequence.__getitem__ § Chem.BondContainer.getBond
+getNumBonds() § \c len(self)
+
+Fragment.BondSequence.__delitem__(idx) § Fragment.removeBond(idx)
+getNumBonds() § \c len(self)
+
+Molecule.BondSequence.__delitem__(idx) § Molecule.removeBond(idx)
+getNumBonds() § \c len(self)
+
+# --
+
+Chem.*.ComponentSequence.getSize() § Chem.Reaction.getNumComponents()
+total §
+
+Chem.*.ComponentSequence.__getitem__(idx) § Chem.Reaction.getComponent(idx)
+getNumComponents() § \c len(self)
+
+Chem.*.ComponentSequence.__delitem__(idx) § Chem.Reaction.removeComponent(idx)
+getNumComponents() § \c len(self)
+
+# --
+
+Chem.*.__contains__(atom) § Chem.AtomContainer.containsAtom(atom)
+
+Chem.*.__contains__(bond) § Chem.BondContainer.containsBond(bond)
+
+Chem.*Atom.getSize § Base.PropertyContainer.getNumProperties
+
+Chem.*Bond.getSize § Base.PropertyContainer.getNumProperties
+
+Chem.*Molecul*.getSize § Base.PropertyContainer.getNumProperties
+
+Chem.Fragment.getSize § Base.PropertyContainer.getNumProperties
+
+Chem.Entity3D.getSize § Base.PropertyContainer.getNumProperties
+
+# --
+
+Reaction.getSize § Reaction.getNumComponents
+
+Reaction.__getitem__(idx) § Reaction.getComponent(idx)
+
+Reaction.__delitem__(idx) § Reaction.removeComponent(idx)
+
+# --
+
+Bond.getAtom( § Bond.getAtom(
+) const § )
+
+# --
+
+Atom3DCoordinatesFunctor.__call__(atom) § Atom3DCoordinatesFunctor.__call__(atom)
+Chem.get3DCoordinates(const Atom&) § Chem.get3DCoordinates(Entity3D)
+
+# --
+
+SpatialAtomAlignment § SpatialEntityAlignment
+3D entity § atom
+3D entities § atoms
+entity § atom
+entities § atoms
+Chem.TopologicalEntityAlignment § Chem.TopologicalAtomAlignment
+param atom § param entity
+SpatialEntityAlignment § SpatialAtomAlignment
+
+SpatialEntity3DAlignment § SpatialEntityAlignment
+Chem.TopologicalEntityAlignment § Chem.TopologicalEntity3DAlignment
+SpatialEntityAlignment § SpatialEntity3DAlignment
+
+# --
+
+TopologicalAtomAlignment § TopologicalEntityAlignment
+entity § atom
+entities § atoms
+param atom § param entity
+TopologicalEntityAlignment § TopologicalAtomAlignment
+
+TopologicalEntity3DAlignment § TopologicalEntityAlignment
+TopologicalEntityAlignment § TopologicalEntity3DAlignment
+
+# --
+
+Chem.*Property.MATCH_EXP* § Chem.*Property.MATCH_EXP*
+Chem.MatchExpression<Chem.Atom, Chem.MolecularGraph> § Chem.AtomMatchExpression
+Chem.MatchExpression<Chem.Bond, Chem.MolecularGraph> § Chem.BondMatchExpression
+
+# --
+
+ControlParameterDefault.MULTI_CONF_INPUT_PROCESSOR § ControlParameterDefault.MULTI_CONF_INPUT_PROCESSOR
+MultiConfMoleculeInputProcessor() § None
+
+# --
+
+Search.getSize() § Search.getNumMappings()
+
+Search.__getitem__ § Search.getMapping
+
+Search § Search
+' or iteration using the iterator pair returned by the methods begin() and end(), respectively' §
+Chem.MatchExpression implementation instance § match expression
+
+# --
+
+ElectronSystem.getSize § AtomContainer.getNumAtoms
+
+ElectronSystem.__getitem__ § AtomContainer.getAtom
+
+# --
+
+HashCodeCalculator.__call__ § HashCodeCalculator.calculate
+
+HashCodeCalculator.setAtomHashSeed § HashCodeCalculator.setAtomHashSeed
+A HashCodeCalculator.AtomHashSeedFunction instance that wraps the target function § The new atom hash seed function
+
+HashCodeCalculator.setBondHashSeed § HashCodeCalculator.setBondHashSeed
+A HashCodeCalculator.BondHashSeedFunction instance that wraps the target function § The new bond hash seed function
+
+# --
+
+Hydrogen3DCoordinatesCalculator.setAtom3DCoordinatesFunction § Hydrogen3DCoordinatesCalculator.setAtom3DCoordinatesFunction
+Chem.get3DCoordinates(const Entity3D&) § Chem.get3DCoordinates(Entity3D)
+
+Hydrogen3DCoordinatesCalculator.setup § Hydrogen3DCoordinatesCalculator.setup
+calculate(Math.Vector3DArray& coords, bool init_coords) § calculate()
+
+# --
+
+INCHIMolecularGraphWriter § INCHIMolecularGraphWriter
+<tt>std::ostream</tt> § Base.OStream
+
+INCHIMoleculeReader § INCHIMoleculeReader
+<tt>std::istream</tt> § Base.IStream

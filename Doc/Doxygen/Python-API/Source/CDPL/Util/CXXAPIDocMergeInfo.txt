@@ -1,0 +1,36 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Util package ---
+#
+UIArray. § Array.
+
+STArray. § Array.
+
+LArray. § Array.
+
+STPairArray. § Array.
+
+DArray. § Array.
+
+SArray. § Array.
+
+BitSetArray. § Array.
+
+# ---
+
+DG2DCoordinatesGenerator. § DGCoordinatesGenerator.
+
+DG2DCoordinatesGenerator. § DGCoordinatesGeneratorBase.
+
+DG3DCoordinatesGenerator. § DGCoordinatesGenerator.
+
+DG3DCoordinatesGenerator. § DGCoordinatesGenerator< 3, T >.
+
+DG3DCoordinatesGenerator. § DGCoordinatesGeneratorBase.

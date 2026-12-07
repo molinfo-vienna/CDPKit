@@ -1,0 +1,12 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Vis package ---
+#
+.QtBackend. § .

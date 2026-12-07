@@ -85,7 +85,7 @@ def loadDocBlocks(file_name):
         line = readLine(doc_ipt)
 
         if not line:
-            break
+            return
 
         line = line.strip()
 
@@ -135,48 +135,36 @@ def loadCPPAPIDocMergeInfo(file_name):
     info_ipt = open(file_name)
     gen_repl_read = True
     key_repl_read = False
-        
+
     while True:
         line = readLine(info_ipt)
 
         if not line:
-            break
-
-        if len(line.strip()) == 0:
-            continue
+            return
 
         if gen_repl_read:
-            while True:
-                if not line:
-                    return
+            if len(line.strip()) == 0:
+                gen_repl_read = False
+                key_repl_read = True
+                continue
 
-                if len(line.strip()) == 0:
-                    break
-                    
-                CPP_API_DOC_STR_REPLACEMENTS.append(parseStringReplacement(line))
-                line = readLine(info_ipt)
-                
-            gen_repl_read = False
-            key_repl_read = True
+            CPP_API_DOC_STR_REPLACEMENTS.append(parseStringReplacement(line))
             continue
 
         if key_repl_read:
-            while True:
-                if not line:
-                    return
+            if len(line.strip()) == 0:
+                key_repl_read = False
+                continue
 
-                if len(line.strip()) == 0:
-                    break
+            entry = line.split('§')
 
-                entry = line.split('§')
+            entry[0] = entry[0].strip()
+            entry[1] = entry[1].strip()
 
-                entry[0] = entry[0].strip()
-                entry[1] = entry[1].strip()
+            CPP_API_DOC_KEY_STR_REPLACEMENTS.append(entry)
+            continue
 
-                CPP_API_DOC_KEY_STR_REPLACEMENTS.append(entry)
-                line = readLine(info_ipt)
-                
-            key_repl_read = False
+        if len(line.strip()) == 0:
             continue
         
         entry = line.split('§')
@@ -301,17 +289,25 @@ def getAPIDocBlock(key, ident = '', func_data = None, func_name = None, class_na
         for entry in CPP_API_DOC_KEY_STR_REPLACEMENTS:
             mod_orig_key = mod_orig_key.replace(entry[0], entry[1])
 
-        for entry in CPP_API_DOC_MERGE_INFO:
-            if entry[0] != entry[1]:
-                continue
+        if mod_orig_key in CPP_API_DOC_BLOCKS:
+            for entry in CPP_API_DOC_MERGE_INFO:
+                if entry[0] != entry[1]:
+                    continue
             
-            if re.search(getRegExpPattern(entry[0]), mod_orig_key) and mod_orig_key in CPP_API_DOC_BLOCKS:
+                if re.search(getRegExpPattern(entry[0]), mod_orig_key):
+                    doc_block = performGenericCPPAPIDocFixes(CPP_API_DOC_BLOCKS[mod_orig_key])
+                
+                    for str_repl in entry[2]:
+                        doc_block = doc_block.replace(str_repl[0], str_repl[1])
+
+                    break
+
+            if not doc_block:
                 doc_block = performGenericCPPAPIDocFixes(CPP_API_DOC_BLOCKS[mod_orig_key])
                 
-                for str_repl in entry[2]:
-                    doc_block = doc_block.replace(str_repl[0], str_repl[1])
-
-                break
+        if not doc_block:
+            if key in CPP_API_DOC_BLOCKS:
+                doc_block = performGenericCPPAPIDocFixes(CPP_API_DOC_BLOCKS[key])
 
         if not doc_block:
             for entry in CPP_API_DOC_MERGE_INFO:
@@ -327,12 +323,9 @@ def getAPIDocBlock(key, ident = '', func_data = None, func_name = None, class_na
                         doc_block = doc_block.replace(str_repl[0], str_repl[1])
 
                     break
-                
+
     if not doc_block:
-        if key in CPP_API_DOC_BLOCKS:
-            doc_block = performGenericCPPAPIDocFixes(CPP_API_DOC_BLOCKS[key])
-        else:
-            doc_block = getProvidedDocBlock(key, func_data, func_name, class_name, is_static, True)
+        doc_block = getProvidedDocBlock(key, func_data, func_name, class_name, is_static, True)
 
     if not doc_block:
         return None
@@ -1024,8 +1017,8 @@ def extendByModuleName(type_name):
     return type_name
 
 def genPythonAPIDocFiles():
-    if len(sys.argv) < 5:
-        print('Usage:', sys.argv[0], '[package] [output dir] [c++ API doc blocks] [c++ API doc merge info] [[predef. doc blocks file], ...] ', file=sys.stderr)
+    if len(sys.argv) < 8:
+        print('Usage:', sys.argv[0], '[package] [output dir] [c++ API doc blocks] [c++ API doc merge info 1] [c++ API doc merge info 2]  [predef. doc blocks file 1] [predef. doc blocks file 2]', file=sys.stderr)
         sys.exit(2)
    
     global CPP_API_DOC_BLOCKS
@@ -1033,11 +1026,11 @@ def genPythonAPIDocFiles():
     CPP_API_DOC_BLOCKS = pickle.load(open(sys.argv[3], 'rb'))
 
     loadCPPAPIDocMergeInfo(sys.argv[4])
-    
-    if len(sys.argv) > 5:
-        for file_name in sys.argv[5:]:
-            loadDocBlocks(file_name.strip())
-        
+    loadCPPAPIDocMergeInfo(sys.argv[5])
+
+    loadDocBlocks(sys.argv[6])
+    loadDocBlocks(sys.argv[7])
+
     __import__(sys.argv[1])
 
     module = sys.modules[sys.argv[1]]

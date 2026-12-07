@@ -1,0 +1,68 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Pharm package ---
+#
+Pharm.PharmacophoreReaderBase § Base.DataReader
+DataReader § PharmacophoreReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Pharm.Pharmacophore
+of a given type § of type Pharm.Pharmacophore
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+DataType& obj § pharm: Pharmacophore
+read(pharm: Pharmacophore) § read()
+
+Pharm.PharmacophoreReaderBase.read(pharm,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § pharm
+pharmect § Pharmacophore object
+
+Pharm.PharmacophoreReaderBase.read(idx,pharm,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § pharm
+pharmect § Pharmacophore object
+
+Pharm.FeatureContainerWriterBase § Base.DataWriter
+DataWriter § FeatureContainerWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Pharm.FeatureContainer
+of a given type § of type Pharm.FeatureContainer
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+
+Pharm.FeatureContainerWriterBase.write(cntnr) § Base.DataWriter.write(obj)
+obj § cntnr
+data cntnrect § FeatureContainer object
+
+Pharm.PharmacophoreIOManager § Base.DataIOManager
+Base.DataIOManager § Pharm.PharmacophoreIOManager
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+Pharm.FeatureContainerIOManager § Base.DataIOManager
+Base.DataIOManager § Pharm.FeatureContainerIOManager
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+Pharm.PharmacophoreInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § PharmacophoreReaderBase
+
+Pharm.PharmacophoreInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Pharm.PharmacophoreReaderBase instances for reading data provided in a particular storage format
+
+Pharm.FeatureContainerOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § FeatureContainerWriterBase
+
+Pharm.FeatureContainerOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Pharm.FeatureContainerWriterBase instances for data output in a particular storage format
+
+Pharm.PharmacophoreReader. § Util.MultiFormatDataReader.
+
+Pharm.FeatureContainerWriter. § Util.MultiFormatDataWriter.
+
+Pharm.CompoundPharmacophoreReader § Util.CompoundDataReader
+Composite Base.DataReader § Pharm.PharmacophireReaderBase implementation
+The reader shared reference § The requested reader instance

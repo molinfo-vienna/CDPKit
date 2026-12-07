@@ -1,0 +1,815 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Math package ---
+#
+# CVector typedefs
+
+Vector2F. § CVector.
+
+Vector3F. § CVector.
+
+Vector4F. § CVector.
+
+Vector2D. § CVector.
+
+Vector3D. § CVector.
+
+Vector4D. § CVector.
+
+Vector7D. § CVector.
+
+Vector2L. § CVector.
+
+Vector3L. § CVector.
+
+Vector4L. § CVector.
+
+Vector2UL. § CVector.
+
+Vector3UL. § CVector.
+
+Vector4UL. § CVector.
+
+# ScalarVector typedefs
+
+FScalarVector. § ScalarVector.
+
+DScalarVector. § ScalarVector.
+
+LScalarVector. § ScalarVector.
+
+ULScalarVector. § ScalarVector.
+
+Math.*ScalarVector.getElement § Math.ScalarVector.__call__
+
+# ZeroVector typedefs
+
+FZeroVector. § ZeroVector.
+
+DZeroVector. § ZeroVector.
+
+LZeroVector. § ZeroVector.
+
+ULZeroVector. § ZeroVector.
+
+Math.*ZeroVector.getElement § Math.ZeroVector.__call__
+
+# UnitVector typedefs
+
+FUnitVector. § UnitVector.
+
+DUnitVector. § UnitVector.
+
+LUnitVector. § UnitVector.
+
+ULUnitVector. § UnitVector.
+
+Math.*UnitVector.getElement § Math.UnitVector.__call__
+
+# SparseVector typedefs
+
+SparseFVector. § SparseVector.
+
+SparseDVector. § SparseVector.
+
+SparseLVector. § SparseVector.
+
+SparseULVector. § SparseVector.
+
+Math.Sparse*Vector.getElement § Math.SparseVector.__call__
+
+# Vector typedefs
+
+FVector. § Vector.
+
+DVector. § Vector.
+
+LVector. § Vector.
+
+ULVector. § Vector.
+
+# Matrix typedefs
+
+FMatrix. § Matrix.
+
+DMatrix. § Matrix.
+
+LMatrix. § Matrix.
+
+ULMatrix. § Matrix.
+
+# CMatrix typedefs
+
+Matrix2F. § CMatrix.
+
+Matrix3F. § CMatrix.
+
+Matrix4F. § CMatrix.
+
+Matrix2D. § CMatrix.
+
+Matrix3D. § CMatrix.
+
+Matrix4D. § CMatrix.
+
+Matrix2L. § CMatrix.
+
+Matrix3L. § CMatrix.
+
+Matrix4L. § CMatrix.
+
+Matrix2UL. § CMatrix.
+
+Matrix3UL. § CMatrix.
+
+Matrix4UL. § CMatrix.
+
+# SparseMatrix typedefs
+
+SparseFMatrix. § SparseMatrix.
+
+SparseDMatrix. § SparseMatrix.
+
+SparseLMatrix. § SparseMatrix.
+
+SparseULMatrix. § SparseMatrix.
+
+Sparse*Matrix.__getitem__(ij) § SparseMatrix.__call__(i,j)
+
+Sparse*Matrix.getElement(i,j) § SparseMatrix.__call__(i,j)
+
+# ZeroMatrix typedefs
+
+FZeroMatrix. § ZeroMatrix.
+
+DZeroMatrix. § ZeroMatrix.
+
+LZeroMatrix. § ZeroMatrix.
+
+ULZeroMatrix. § ZeroMatrix.
+
+Math.*ZeroMatrix.__getitem__(ij) § Math.ZeroMatrix.__call__(i,j)
+
+Math.*ZeroMatrix.getElement(i,j) § Math.ZeroMatrix.__call__(i,j)
+
+# ScalarMatrix typedefs
+
+FScalarMatrix. § ScalarMatrix.
+
+DScalarMatrix. § ScalarMatrix.
+
+LScalarMatrix. § ScalarMatrix.
+
+ULScalarMatrix. § ScalarMatrix.
+
+Math.*ScalarMatrix.__getitem__(ij) § Math.ScalarMatrix.__call__(i,j)
+
+Math.*ScalarMatrix.getElement(i,j) § Math.ScalarMatrix.__call__(i,j)
+
+# IdentityMatrix typedefs
+
+FIdentityMatrix. § IdentityMatrix.
+
+DIdentityMatrix. § IdentityMatrix.
+
+LIdentityMatrix. § IdentityMatrix.
+
+ULIdentityMatrix. § IdentityMatrix.
+
+Math.*IdentityMatrix.__getitem__(ij) § Math.IdentityMatrix.__call__(i,j)
+
+Math.*IdentityMatrix.getElement(i,j) § Math.IdentityMatrix.__call__(i,j)
+
+# ScalingMatrix typedefs
+
+FScalingMatrix. § ScalingMatrix.
+
+DScalingMatrix. § ScalingMatrix.
+
+LScalingMatrix. § ScalingMatrix.
+
+ULScalingMatrix. § ScalingMatrix.
+
+Math.*ScalingMatrix.__getitem__(ij) § Math.ScalingMatrix.__call__(i,j)
+
+Math.*ScalingMatrix.getElement(i,j) § Math.ScalingMatrix.__call__(i,j)
+
+# RotationMatrix typedefs
+
+FRotationMatrix. § RotationMatrix.
+
+DRotationMatrix. § RotationMatrix.
+
+LRotationMatrix. § RotationMatrix.
+
+ULRotationMatrix. § RotationMatrix.
+
+Math.*RotationMatrix.__getitem__(ij) § Math.RotationMatrix.__call__(i,j)
+
+Math.*RotationMatrix.getElement(i,j) § Math.RotationMatrix.__call__(i,j)
+
+# TranslationMatrix typedefs
+
+FTranslationMatrix. § TranslationMatrix.
+
+DTranslationMatrix. § TranslationMatrix.
+
+LTranslationMatrix. § TranslationMatrix.
+
+ULTranslationMatrix. § TranslationMatrix.
+
+Math.*TranslationMatrix.__getitem__(ij) § Math.TranslationMatrix.__call__(i,j)
+
+Math.*TranslationMatrix.getElement(i,j) § Math.TranslationMatrix.__call__(i,j)
+
+# Quaternion typedefs
+
+FQuaternion. § Quaternion.
+
+DQuaternion. § Quaternion.
+
+LQuaternion. § Quaternion.
+
+ULQuaternion. § Quaternion.
+
+# RealQuaternion typedefs
+
+FRealQuaternion. § RealQuaternion.
+
+DRealQuaternion. § RealQuaternion.
+
+LRealQuaternion. § RealQuaternion.
+
+ULRealQuaternion. § RealQuaternion.
+
+# Grid typedefs
+
+FGrid. § Grid.
+
+DGrid. § Grid.
+
+# ZeroGrid typedefs
+
+FZeroGrid. § ZeroGrid.
+
+DZeroGrid. § ZeroGrid.
+
+Math.*ZeroGrid.__getitem__(i) § Math.ZeroGrid.__call__(i)
+
+Math.*ZeroGrid.__getitem__(ijk) § Math.ZeroGrid.__call__(i,j,k)
+
+Math.*ZeroGrid.getElement(i) § Math.ZeroGrid.__call__(i)
+
+Math.*ZeroGrid.getElement(i,j,k) § Math.ZeroGrid.__call__(i,j,k)
+
+# ScalarGrid typedefs
+
+FScalarGrid. § ScalarGrid.
+
+DScalarGrid. § ScalarGrid.
+
+Math.*ScalarGrid.__getitem__(i) § Math.ScalarGrid.__call__(i)
+
+Math.*ScalarGrid.__getitem__(ijk) § Math.ScalarGrid.__call__(i,j,k)
+
+Math.*ScalarGrid.getElement(i) § Math.ScalarGrid.__call__(i)
+
+Math.*ScalarGrid.getElement(i,j,k) § Math.ScalarGrid.__call__(i,j,k)
+
+# RegularSpatialGrid typedefs
+
+FRegularSpatialGrid. § RegularSpatialGrid.
+
+DRegularSpatialGrid. § RegularSpatialGrid.
+
+# VectorArray typedefs
+
+Vector2FArray. § VectorArray.
+
+Math.Vector2FArray. § Util.Array.
+
+Vector3FArray. § VectorArray.
+
+Math.Vector3FArray. § Util.Array.
+
+Vector2DArray. § VectorArray.
+
+Math.Vector2DArray. § Util.Array.
+
+Vector3DArray. § VectorArray.
+
+Math.Vector3DArray. § Util.Array.
+
+Vector2LArray. § VectorArray.
+
+Math.Vector2LArray. § Util.Array.
+
+Vector3LArray. § VectorArray.
+
+Math.Vector3LArray. § Util.Array.
+
+Vector2ULArray. § VectorArray.
+
+Math.Vector2ULArray. § Util.Array.
+
+Vector3ULArray. § VectorArray.
+
+Math.Vector3ULArray. § Util.Array.
+
+# Misc. fixes
+
+Math.*MLR § Math.MLR
+
+Math.*KabschAlgorithm § Math.KabschAlgorithm
+points() § points
+
+Math.*AlignmentCalculator § Math.VectorArrayAlignmentCalculator
+Convenience wrapper around Math.KabschAlgorithm § Kabsch algorithm [\ref KABA] implementation
+Math.VectorArray § vector array
+
+Math.*BFGSMinimizer.Status § Math.BFGSMinimizer.Status
+brief Status § brief %Status
+
+Math.*BFGSMinimizer § Math.BFGSMinimizer
+
+# ---
+
+Range.getIndex § Range.__call__
+
+Range.__getitem__ § Range.__call__
+
+# ---
+
+Slice.getIndex § Slice.__call__
+
+Slice.__getitem__ § Slice.__call__
+
+# ---
+
+Math.*Grid.__getitem__(i) § Math.Grid.__call__(i)
+
+Math.*Grid.__getitem__(ijk) § Math.Grid.__call__(i,j,k)
+
+Math.*Grid.getElement(i) § Math.Grid.__call__(i)
+
+Math.*Grid.getElement(i,j,k) § Math.Grid.__call__(i,j,k)
+
+Math.*Grid.__iadd__(g) § Math.Grid.__iadd__(c)
+grid container § grid
+<em>c</em> § <em>g</em>
+param c § param g
+
+Math.*Grid.__isub__(g) § Math.Grid.__isub__(c)
+grid container § grid
+<em>c</em> § <em>g</em>
+param c § param g
+
+# ---
+
+Math.*GridExpression. § Math.Grid.
+grid ( § expression (
+Assigns the grid expression § Assigns the contents of the grid expression
+' (via a temporary to handle aliasing)' §
+
+Math.*GridExpression.getElement(i,j,k) § Math.Grid.__call__(i,j,k)
+
+Math.*GridExpression.__getitem__(ijk) § Math.Grid.__call__(i,j,k)
+
+Math.*GridExpression.swap(e) § Math.Grid.swap(g)
+grid § grid expression
+<em>g</em> § <em>e</em>
+param g § param e
+
+# ---
+
+Math.*Matrix.__getitem__(ij) § Math.Matrix.__call__(i,j)
+
+Math.*Matrix.getElement(i,j) § Math.Matrix.__call__(i,j)
+
+Math.*Matrix.__iadd__(m) § Math.Matrix.__iadd__(c)
+matrix container § matrix
+<em>c</em> § <em>m</em>
+param c § param m
+
+Math.*Matrix.__isub__(m) § Math.Matrix.__isub__(c)
+matrix container § matrix
+<em>c</em> § <em>m</em>
+param c § param m
+
+Math.*Matrix.getSize() § Math.Matrix.getSize1()
+
+# ---
+
+Math.*MatrixExpression. § Math.Matrix.
+matrix ( § expression (
+Assigns the matrix expression § Assigns the contents of the matrix expression
+' (via a temporary to handle aliasing)' §
+
+Math.*MatrixExpression.getElement(i,j) § Math.Matrix.__call__(i,j)
+
+Math.*MatrixExpression.__getitem__(ij) § Math.Matrix.__call__(i,j)
+
+Math.*MatrixExpression.getSize() § Math.Matrix.getSize1()
+
+Math.*MatrixExpression.swap(e) § Math.Matrix.swap(m)
+matrix § matrix expression
+<em>m</em> § <em>e</em>
+param m § param e
+
+# ---
+
+Math.*Vector.getElement(i) § Math.Vector.__getitem__(i)
+
+Math.*Vector.__iadd__(v) § Math.Vector.__iadd__(c)
+vector container § vector
+<em>c</em> § <em>v</em>
+param c § param v
+
+Math.*Vector.__isub__(v) § Math.Vector.__isub__(c)
+vector container § vector
+<em>c</em> § <em>v</em>
+param c § param v
+
+# ---
+
+Math.*VectorExpression. § Math.Vector.
+vector ( § expression (
+Assigns the vector expression § Assigns the contents of the vector expression
+' (via a temporary to handle aliasing)' §
+
+Math.*VectorExpression.getElement(i) § Math.Vector.__getitem__(i)
+
+Math.*VectorExpression.swap(e) § Math.Vector.swap(v)
+vector § vector expression
+<em>v</em> § <em>e</em>
+param v § param e
+
+# ---
+
+Math.*RealQuaternion.set(r) § Math.RealQuaternion.operator=(t)
+<em>t</em> § <em>r</em>
+param t § param r
+
+Math.*Quaternion.__iadd__(q) § Math.Quaternion.__iadd__(e)
+quaternion expression § quaternion
+<em>e</em> § <em>q</em>
+param e § param q
+
+Math.*Quaternion.__isub__(q) § Math.Quaternion.__isub__(e)
+quaternion expression § quaternion
+<em>e</em> § <em>q</em>
+param e § param q
+
+Math.*Quaternion.__imul__(q) § Math.Quaternion.__imul__(e)
+quaternion expression § quaternion
+<em>e</em> § <em>q</em>
+param e § param q
+
+Math.*Quaternion.__idiv__(q) § Math.Quaternion.__idiv__(e)
+quaternion expression § quaternion
+<em>e</em> § <em>q</em>
+param e § param q
+
+# ---
+
+Math.*QuaternionExpression. § Math.Quaternion.
+quaternion ( § expression (
+Assigns the quaternion expression § Assigns the contents of the quaternion expression
+' (via a temporary to handle aliasing)' §
+
+Math.*QuaternionExpression.swap(e) § Math.Quaternion.swap(q)
+quaternion § quaternion expression
+<em>q</em> § <em>e</em>
+param q § param e
+
+# ---
+
+Math.*MatrixColumn § Math.MatrixColumn
+
+Math.*MatrixColumn.getElement § Math.MatrixColumn.__getitem__
+
+Math.*MatrixColumn.__iadd__(c) § Math.MatrixColumn.__iadd__(e)
+vector expression § matrix column
+<em>e</em> § <em>c</em>
+param e § param c
+
+Math.*MatrixColumn.__isub__(c) § Math.MatrixColumn.__isub__(e)
+vector expression § matrix column
+<em>e</em> § <em>c</em>
+param e § param c
+
+# ---
+
+Math.*MatrixRow § Math.MatrixRow
+
+Math.*MatrixRow.getElement § Math.MatrixRow.__getitem__
+
+Math.*MatrixRow.__iadd__(r) § Math.MatrixRow.__iadd__(e)
+vector expression § matrix row
+<em>e</em> § <em>r</em>
+param e § param r
+
+Math.*MatrixRow.__isub__(r) § Math.MatrixRow.__isub__(e)
+vector expression § matrix row
+<em>e</em> § <em>r</em>
+param e § param r
+
+# ---
+
+Math.*MatrixRange § Math.MatrixRange
+
+Math.*MatrixRange.__getitem__(ij) § Math.MatrixRange.__call__(i,j)
+
+Math.*MatrixRange.getElement(i,j) § Math.MatrixRange.__call__(i,j)
+
+Math.*MatrixRange.getSize() § Math.MatrixRange.getSize1()
+
+Math.*MatrixRange.__iadd__(r) § Math.MatrixRange.__iadd__(e)
+matrix range § range
+matrix expression § matrix range
+<em>e</em> § <em>r</em>
+param e § param r
+
+Math.*MatrixRange.__isub__(r) § Math.MatrixRange.__isub__(e)
+matrix range § range
+matrix expression § matrix range
+<em>e</em> § <em>r</em>
+param e § param r
+
+# ---
+
+Math.*MatrixTranspose § Math.MatrixTranspose
+A mutable reference to <tt>m § The wrapped matrix value <tt>m
+
+Math.*MatrixTranspose.__getitem__(ij) § Math.MatrixTranspose.__call__(i,j)
+A mutable reference to <tt>m § The wrapped matrix value <tt>m
+
+Math.*MatrixTranspose.getElement(i,j) § Math.MatrixTranspose.__call__(i,j)
+A mutable reference to <tt>m § The wrapped matrix value <tt>m
+
+Math.*MatrixTranspose.getSize() § Math.MatrixTranspose.getSize1()
+
+Math.*MatrixTranspose.__iadd__(mt) § Math.MatrixTranspose.__iadd__(e)
+matrix transpose § transpose
+matrix expression § matrix transpose
+<em>e</em> § <em>mt</em>
+param e § param mt
+
+Math.*MatrixTranspose.__isub__(mt) § Math.MatrixTranspose.__isub__(e)
+matrix transpose § transpose
+matrix expression § matrix transpose
+<em>e</em> § <em>mt</em>
+param e § param mt
+
+# ---
+
+Math.*MatrixSlice § Math.MatrixSlice
+
+Math.*MatrixSlice.__getitem__(ij) § Math.MatrixSlice.__call__(i,j)
+
+Math.*MatrixSlice.getElement(i,j) § Math.MatrixSlice.__call__(i,j)
+
+Math.*MatrixSlice.getSize() § Math.MatrixSlice.getSize1()
+
+Math.*MatrixSlice.__iadd__(s) § Math.MatrixSlice.__iadd__(e)
+matrix slice § slice
+matrix expression § matrix slice
+<em>e</em> § <em>s</em>
+param e § param s
+
+Math.*MatrixSlice.__isub__(s) § Math.MatrixSlice.__isub__(e)
+matrix slice § slice
+matrix expression § matrix slice
+<em>e</em> § <em>s</em>
+param e § param s
+
+# ---
+
+Math.*VectorRange § Math.VectorRange
+
+Math.*VectorRange.getElement(i) § Math.VectorRange.__getitem__(i)
+
+Math.*VectorRange.__iadd__(r) § Math.VectorRange.__iadd__(e)
+vector expression § vector range
+<em>e</em> § <em>r</em>
+param e § param r
+
+Math.*VectorRange.__isub__(r) § Math.VectorRange.__isub__(e)
+vector expression § vector range
+<em>e</em> § <em>r</em>
+param e § param r
+
+# ---
+
+Math.*VectorSlice § Math.VectorSlice
+
+Math.*VectorSlice.getElement(i) § Math.VectorSlice.__getitem__(i)
+
+Math.*VectorSlice.__iadd__(s) § Math.VectorSlice.__iadd__(e)
+vector expression § vector slice
+<em>e</em> § <em>s</em>
+param e § param s
+
+Math.*VectorSlice.__isub__(s) § Math.VectorSlice.__isub__(e)
+vector expression § vector slice
+<em>e</em> § <em>s</em>
+param e § param s
+
+# ---
+
+Math.*HomogenousCoordsAdapter § Math.HomogenousCoordsAdapter
+vector <em>V</em> § vector
+
+Math.*HomogenousCoordsAdapter.getElement(i) § Math.HomogenousCoordsAdapter.__getitem__(i)
+
+Math.*HomogenousCoordsAdapter.__iadd__(va) § Math.HomogenousCoordsAdapter.__iadd__(e)
+vector expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+Math.*HomogenousCoordsAdapter.__isub__(va) § Math.HomogenousCoordsAdapter.__isub__(e)
+vector expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+# ---
+
+Math.*QuaternionVectorAdapter § Math.QuaternionVectorAdapter
+
+Math.*QuaternionVectorAdapter.getElement(i) § Math.QuaternionVectorAdapter.__call__(i)
+
+Math.*QuaternionVectorAdapter.__iadd__(qa) § Math.QuaternionVectorAdapter.__iadd__(e)
+vector expression § quaternion adapter
+<em>e</em> § <em>qa</em>
+param e § param qa
+
+Math.*QuaternionVectorAdapter.__isub__(qa) § Math.QuaternionVectorAdapter.__isub__(e)
+vector expression § quaternion adapter
+<em>e</em> § <em>qa</em>
+param e § param qa
+
+# ---
+
+Math.*VectorQuaternionAdapter § Math.VectorQuaternionAdapter
+
+Math.*VectorQuaternionAdapter.__iadd__(va) § Math.VectorQuaternionAdapter.__iadd__(e)
+quaternion expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+Math.*VectorQuaternionAdapter.__isub__(va) § Math.VectorQuaternionAdapter.__isub__(e)
+quaternion expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+Math.*VectorQuaternionAdapter.__imul__(va) § Math.VectorQuaternionAdapter.__imul__(e)
+quaternion expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+Math.*VectorQuaternionAdapter.__idiv__(va) § Math.VectorQuaternionAdapter.__idiv__(e)
+quaternion expression § vector adapter
+<em>e</em> § <em>va</em>
+param e § param va
+
+# ---
+
+Math.UnitUpper § Math.UnitUpper
+unit-upper § <em>unit-upper</em>
+Math.TriangularAdapter § triangular matrix adapters
+
+Math.Upper § Math.Upper
+upper § <em>upper</em>
+Math.TriangularAdapter § triangular matrix adapters
+
+Math.UnitLower § Math.UnitLower
+unit-lower § <em>unit-lower</em>
+Math.TriangularAdapter § triangular matrix adapters
+
+Math.Lower § Math.Lower
+lower § <em>lower</em>
+Math.TriangularAdapter § triangular matrix adapters
+
+# ---
+
+Math.*UnitUpperTriangular*MatrixAdapter. § Math.TriangularAdapter.
+the triangular § the <em>unit-upper</em> triangular
+
+Math.*UnitUpperTriangular*MatrixAdapter § Math.TriangularAdapter
+the triangular § the <em>upper</em> triangular
+selected by the policy <em>Tri</em> (Math.Lower, Math.UnitLower, Math.Upper or Math.UnitUpper) § with the diagonal elements set to one
+
+Math.*UnitUpperTriangular*MatrixAdapter.__getitem__(ij) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>unit-upper</em> triangular
+
+Math.*UnitUpperTriangular*MatrixAdapter.getElement(i,j) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>unit-upper</em> triangular
+
+Math.*UpperTriangular*MatrixAdapter § Math.TriangularAdapter
+the triangular § the <em>upper</em> triangular
+' selected by the policy <em>Tri</em> (Math.Lower, Math.UnitLower, Math.Upper or Math.UnitUpper)' § 
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*UpperTriangular*MatrixAdapter.__getitem__(ij) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>upper</em> triangular
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*UpperTriangular*MatrixAdapter.getElement(i,j) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>upper</em> triangular
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*UnitLowerTriangular*MatrixAdapter. § Math.TriangularAdapter.
+the triangular § the <em>unit-lower</em> triangular
+
+Math.*UnitLowerTriangular*MatrixAdapter § Math.TriangularAdapter
+the triangular § the <em>lower</em> triangular
+selected by the policy <em>Tri</em> (Math.Lower, Math.UnitLower, Math.Upper or Math.UnitUpper) § with the diagonal elements set to one
+
+Math.*UnitLowerTriangular*MatrixAdapter.__getitem__(ij) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>unit-lower</em> triangular
+
+Math.*UnitLowerTriangular*MatrixAdapter.getElement(i,j) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>unit-lower</em> triangular
+
+Math.*LowerTriangular*MatrixAdapter § Math.TriangularAdapter
+the triangular § the <em>lower</em> triangular
+' selected by the policy <em>Tri</em> (Math.Lower, Math.UnitLower, Math.Upper or Math.UnitUpper)' § 
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*LowerTriangular*MatrixAdapter.__getitem__(ij) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>lower</em> triangular
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*LowerTriangular*MatrixAdapter.getElement(i,j) § Math.TriangularAdapter.__call__(i,j)
+the triangular § the <em>lower</em> triangular
+(off-policy entries return the appropriate fill value: zero or one) § (off-policy entries return the fill value zero)
+
+Math.*Triangular*MatrixAdapter.getSize() § Math.TriangularAdapter.getSize1()
+
+# ---
+
+Math.column § Math.column
+A Math.MatrixColumn proxy § A proxy object
+
+Math.row § Math.row
+A Math.MatrixRow proxy § A proxy object
+
+Math.range § Math.range
+A Math.MatrixRange proxy § A proxy object
+A Math.VectorRange proxy § A proxy object
+
+Math.slice § Math.slice
+A Math.MatrixSlice proxy § A proxy object
+A Math.VectorSlice proxy § A proxy object
+
+Math.homog § Math.homog
+A Math.HomogenousCoordsAdapter instance § An adapter object
+
+Math.trans § Math.trans
+A Math.MatrixTranspose instance § A matrix wrapper object
+
+Math.triang(ce,type) § Math.triang(ce)
+<em>Tri</em> § <em>type</em>
+\return § \param type The triangular-view selection policy\n\return
+A Math.TriangularAdapter instance § An adapter object
+
+Math.vec § Math.vec
+A Math.QuaternionVectorAdapter instance § An adapter object
+Math.CVector § vector
+
+Math.quat § Math.quat
+Math.RealQuaternion § real quaternion
+Math.Quaternion § quaternion
+A Math.VectorQuaternionAdapter instance § An adapter object
+
+# ---
+
+luDecompose(e,pv) § luDecompose(e,pv,num_row_swaps)
+\param num_row_swaps The output count of executed row swaps. §
+
+# ---
+
+Math.svDecompose § Math.svDecompose
+w(). § w.
+a(). § a.
+v(). § v.
+
+Math.svSubstitute § Math.svSubstitute
+w(). § w.
+b(). § b.
+v(). § v.
+u(). § u.
+x(). § x.
+
+# ---
+
+Math.prod § Math.prod
+' (named-function form of operator*)' §
+A reference to <em>c § The output container <em>c

@@ -37,8 +37,8 @@ foreach(ITEM ${SOURCE_DIR_CONTENTS})
     string(REPLACE "/" "." PACKAGE "${ITEM}")
     execute_process(COMMAND "@PYTHON_EXECUTABLE@" "@CMAKE_CURRENT_SOURCE_DIR@/GenDocSourceFiles.py"
       "${PACKAGE}" "@DOC_FILE_SOURCE_DIR@/${ITEM}" "@CMAKE_CURRENT_BINARY_DIR@/cxx_api_doc.db"
-      "@DOC_FILE_SOURCE_DIR@/CXXAPIDocMergeInfo.txt" "@DOC_FILE_SOURCE_DIR@/${ITEM}/DocBlocks.txt"
-      "@DOC_FILE_SOURCE_DIR@/DocBlocks.txt"
+      "@DOC_FILE_SOURCE_DIR@/${ITEM}/CXXAPIDocMergeInfo.txt" "@DOC_FILE_SOURCE_DIR@/CXXAPIDocMergeInfo.txt"
+      "@DOC_FILE_SOURCE_DIR@/${ITEM}/DocBlocks.txt" "@DOC_FILE_SOURCE_DIR@/DocBlocks.txt"
       )
   endif()
 endforeach(ITEM)

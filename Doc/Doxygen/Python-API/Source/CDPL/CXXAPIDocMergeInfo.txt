@@ -1,0 +1,21 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL package ---
+#
+CDPL.VERSION § CDPL_VERSION
+
+CDPL.__version__ § CDPL_VERSION_STRING
+
+CDPL.COMPILER § CDPL_COMPILER
+
+CDPL.BUILD § CDPL_BUILD
+
+CDPL.HAVE § HAVE
+Defined § True

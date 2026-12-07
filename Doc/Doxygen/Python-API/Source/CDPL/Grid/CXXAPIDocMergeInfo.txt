@@ -1,0 +1,122 @@
+#
+# --- General doc block string replacements ---
+#
+
+#
+# --- General method name replacements ---
+#
+
+#
+# --- CDPL.Grid package ---
+#
+Grid.DRegularGridReaderBase § Base.DataReader
+DataReader § DRegularGridReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGrid
+of a given type § of type Grid.DRegularGrid
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+DataType& obj § grid: DRegularGrid
+read(grid: DRegularGrid) § read()
+
+Grid.DRegularGridReaderBase.read(grid,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § grid
+gridect § DRegularGrid object
+
+Grid.DRegularGridReaderBase.read(idx,grid,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § grid
+gridect § DRegularGrid object
+
+Grid.DRegularGridWriterBase § Base.DataWriter
+DataWriter § DRegularGridWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGrid
+of a given type § of type Grid.DRegularGrid
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+
+Grid.DRegularGridWriterBase.write(grid) § Base.DataWriter.write(obj)
+obj § grid
+data gridect § DRegularGrid object
+
+Grid.DRegularGridSetReaderBase § Base.DataReader
+DataReader § DRegularGridSetReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGridSet
+of a given type § of type Grid.DRegularGridSet
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+DataType& obj § grid_set: DRegularGridSet
+read(grid_set: DRegularGridSet) § read()
+
+Grid.DRegularGridSetReaderBase.read(grid_set,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § grid_set
+grid_setect § DRegularGridSet object
+
+Grid.DRegularGridSetReaderBase.read(idx,grid_set,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § grid_set
+grid_setect § DRegularGridSet object
+
+Grid.DRegularGridSetWriterBase § Base.DataWriter
+DataWriter § DRegularGridSetWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGridSet
+of a given type § of type Grid.DRegularGridSet
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+
+Grid.DRegularGridSetWriterBase.write(grid_set) § Base.DataWriter.write(obj)
+obj § grid_set
+data grid_setect § DRegularGridSet object
+
+Grid.DRegularGridIOManager § Base.DataIOManager
+Base.DataIOManager § Grid.DRegularGridIOManager
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+Grid.DRegularGridSetIOManager § Base.DataIOManager
+Base.DataIOManager § Grid.DRegularGridSetIOManager
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+
+Grid.DRegularGridInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § DRegularGridReaderBase
+
+Grid.DRegularGridInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Grid.DRegularGridReaderBase instances for reading data provided in a particular storage format
+
+Grid.DRegularGridOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § DRegularGridWriterBase
+
+Grid.DRegularGridOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Grid.DRegularGridWriterBase instances for data output in a particular storage format
+
+Grid.DRegularGridSetInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § DRegularGridSetReaderBase
+
+Grid.DRegularGridSetInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Grid.DRegularGridSetReaderBase instances for reading data provided in a particular storage format
+
+Grid.DRegularGridSetOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § DRegularGridSetWriterBase
+
+Grid.DRegularGridSetOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Grid.DRegularGridSetWriterBase instances for data output in a particular storage format
+
+Grid.DRegularGridReader. § Util.MultiFormatDataReader.
+
+Grid.DRegularGridWriter. § Util.MultiFormatDataWriter.
+
+Grid.CompoundDRegularGridReader § Util.CompoundDataReader
+
+Grid.DRegularGridSetReader. § Util.MultiFormatDataReader.
+
+Grid.DRegularGridSetWriter. § Util.MultiFormatDataWriter.
+
+Grid.CompoundDRegularGridSetReader § Util.CompoundDataReader
+
+Grid.DRegular § Math.RegularSpatial
+
+DRegular § Regular
+
+Grid.FRegular § Math.RegularSpatial
+
+FRegular § Regular
+
+DSpatial § Spatial
+
+FSpatial § Spatial
