@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Pharm.PharmacophireReaderBase implementation that aggregates several underlying readers and presents their records as one contiguous record stream.
+# \brief Pharm.PharmacophoreReaderBase implementation that aggregates several underlying readers and presents their records as one contiguous record stream.
 # 
 class CompoundPharmacophoreReader(PharmacophoreReaderBase):
 

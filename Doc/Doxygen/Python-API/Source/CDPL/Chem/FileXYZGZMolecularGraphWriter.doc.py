@@ -29,7 +29,7 @@ class FileXYZGZMolecularGraphWriter(MolecularGraphWriterBase):
     ##
     # \brief Constructs a <tt>FileXYZGZMolecularGraphWriter</tt> instance that opens the file <em>file_name</em> in the given mode.
     # 
-    # \param file_name The path of the output file to open.
+    # \param file_name The output file path.
     # \param mode The open mode of the underlying file stream.
     # 
     # \throw Base.IOError if the file could not be opened.

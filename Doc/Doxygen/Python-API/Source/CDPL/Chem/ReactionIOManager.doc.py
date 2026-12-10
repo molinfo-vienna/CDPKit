@@ -22,20 +22,20 @@
 ##
 # \brief Singleton class that serves as a global registry for Chem.ReactionInputHandler and Chem.ReactionOutputHandler implementation instances.
 # 
-# <tt>DataIOManager</tt> provides static methods for the registration and lookup of Chem.ReactionInputHandler and Chem.ReactionOutputHandler implementation instances that handle different input and output storage formats.
+# <tt>ReactionIOManager</tt> provides static methods for the registration and lookup of Chem.ReactionInputHandler and Chem.ReactionOutputHandler implementation instances that handle different input and output storage formats.
 # 
-# Input and output handlers are registered by the methods registerInputHandler() and registerOutputHandler(). These methods expect a reference to an instance of the respective handler implementation as an argument (please note that the registered instance <em>must not be destroyed</em> as long as it is accessible via the <tt>DataIOManager</tt> interface!).
+# Input and output handlers are registered by the methods registerInputHandler() and registerOutputHandler() which expect  an instance of the respective handler implementation as an argument (please note that the registered instance <em>must not be destroyed</em> as long as it is accessible via the <tt>ReactionIOManager</tt> interface!).
 # 
-# For the removal of registered handlers the unregisterInputHandler() and unregisterOutputHandler() family of overloaded methods is provided. These methods accept the registered handler instance, the handler index, the handled data format or an iterator pointing to the handler as an argument.
+# For the removal of registered handlers the unregisterInputHandler() and unregisterOutputHandler() family of overloaded methods is provided which accept the registered handler instance, the handler index or the handled data format as an argument.
 # 
 # Registered input handlers can be queried by the methods getInputHandlerByFormat(), getInputHandlerByName(), getInputHandlerByFileExtension() and getInputHandlerByMimeType(), which allow to find a suitable handler for a given data format, data format name, file extension or mime-type. For the registered output handlers similar methods are provided.
 # 
-# I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished.
+# 
 # 
 class ReactionIOManager(Boost.Python.instance):
 
     ##
-    # \brief Sequence of registered Chem.ReactionInputHandler implementation instances.
+    # \brief Mutable sequence of registered Chem.ReactionInputHandler implementation instances.
     # 
     class InputHandlerSequence(Boost.Python.instance):
 
@@ -52,21 +52,21 @@ class ReactionIOManager(Boost.Python.instance):
         def __getitem__(idx: int) -> ReactionInputHandler: pass
 
         ##
-        # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format.
+        # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the specified data format.
         # 
         # \param fmt Specifies the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
         # 
-        # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # \return The Chem.ReactionInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
         # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> ReactionInputHandler: pass
 
         ##
-        # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name.
+        # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the data format with the specified name.
         # 
         # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
         # 
-        # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # \return The Chem.ReactionInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
         # 
         # \note The matching of the name is not case-sensitive.
         # 
@@ -114,7 +114,7 @@ class ReactionIOManager(Boost.Python.instance):
         def __len__(: ) -> int: pass
 
     ##
-    # \brief Sequence of registered Chem.ReactionOutputHandler implementation instances.
+    # \brief Mutable sequence of registered Chem.ReactionOutputHandler implementation instances.
     # 
     class OutputHandlerSequence(Boost.Python.instance):
 
@@ -131,21 +131,21 @@ class ReactionIOManager(Boost.Python.instance):
         def __getitem__(idx: int) -> ReactionOutputHandler: pass
 
         ##
-        # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format.
+        # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the specified data format.
         # 
         # \param fmt Specifies the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
         # 
-        # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # \return The Chem.ReactionOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
         # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> ReactionOutputHandler: pass
 
         ##
-        # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name.
+        # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name.
         # 
         # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
         # 
-        # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # \return The Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
         # 
         # \note The matching of the name is not case-sensitive.
         # 
@@ -193,23 +193,23 @@ class ReactionIOManager(Boost.Python.instance):
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
-    inputHandlers = _HIDDEN_VALUE_
+    # \brief The sequence of registered Chem.ReactionInputHandler implementation instances.
+    # 
+    inputHandlers = <CDPL.Chem.InputHandlerSequence object>
 
     ##
-    # \brief 
-    #
+    # \brief The number of registered Chem.ReactionInputHandler implementation instances.
+    # 
     numInputHandlers = 12
 
     ##
-    # \brief 
-    #
-    outputHandlers = _HIDDEN_VALUE_
+    # \brief The sequence of registered Chem.ReactionOutputHandler implementation instances.
+    # 
+    outputHandlers = <CDPL.Chem.OutputHandlerSequence object>
 
     ##
-    # \brief 
-    #
+    # \brief The number of registered Chem.ReactionOutputHandler implementation instances.
+    # 
     numOutputHandlers = 12
 
     ##
@@ -233,21 +233,21 @@ class ReactionIOManager(Boost.Python.instance):
     def getInputHandler(idx: int) -> ReactionInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format.
+    # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the specified data format.
     # 
     # \param fmt Specifies the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+    # \return The Chem.ReactionInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
     # 
     @staticmethod
     def getInputHandlerByFormat(fmt: Base.DataFormat) -> ReactionInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name.
+    # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the data format with the specified name.
     # 
     # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the name is not case-sensitive.
     # 
@@ -255,11 +255,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getInputHandlerByName(name: str) -> ReactionInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified file extension.
+    # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the data format with the specified file extension.
     # 
     # \param file_ext Specifies the file extension of the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionInputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -267,11 +267,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getInputHandlerByFileExtension(file_ext: str) -> ReactionInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
+    # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
     # 
     # \param file_name Specifies the file name for which to search for a data format that matches its extension.
     # 
-    # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -279,11 +279,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getInputHandlerByFileName(file_name: str) -> ReactionInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified mime-type.
+    # \brief Returns the Chem.ReactionInputHandler implementation instance registered for the data format with the specified mime-type.
     # 
     # \param mime_type Specifies the mime-type of the data format that is associated with the requested Chem.ReactionInputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionInputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionInputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the mime-type is not case-sensitive.
     # 
@@ -330,6 +330,10 @@ class ReactionIOManager(Boost.Python.instance):
     @staticmethod
     def getNumInputHandlers(: ) -> int: pass
 
+    ##
+    # \brief Returns the sequence of registered Chem.ReactionInputHandler implementation instances.
+    # \return The sequence of registered Chem.ReactionInputHandler implementation instances.
+    # 
     @staticmethod
     def getInputHandlers(: ) -> InputHandlerSequence: pass
 
@@ -354,21 +358,21 @@ class ReactionIOManager(Boost.Python.instance):
     def getOutputHandler(idx: int) -> ReactionOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format.
+    # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the specified data format.
     # 
     # \param fmt Specifies the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+    # \return The Chem.ReactionOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
     # 
     @staticmethod
     def getOutputHandlerByFormat(fmt: Base.DataFormat) -> ReactionOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name.
+    # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name.
     # 
     # \param name Specifies the name of the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the name is not case-sensitive.
     # 
@@ -376,11 +380,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getOutputHandlerByName(name: str) -> ReactionOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified file extension.
+    # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the data format with the specified file extension.
     # 
     # \param file_ext Specifies the file extension of the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionOutputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -388,11 +392,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getOutputHandlerByFileExtension(file_ext: str) -> ReactionOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
+    # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
     # 
     # \param file_name Specifies the file name for which to search for a data format that matches its extension.
     # 
-    # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -400,11 +404,11 @@ class ReactionIOManager(Boost.Python.instance):
     def getOutputHandlerByFileName(file_name: str) -> ReactionOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified mime-type.
+    # \brief Returns the Chem.ReactionOutputHandler implementation instance registered for the data format with the specified mime-type.
     # 
     # \param mime_type Specifies the mime-type of the data format that is associated with the requested Chem.ReactionOutputHandler implementation instance.
     # 
-    # \return A reference to a Chem.ReactionOutputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
+    # \return The Chem.ReactionOutputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the mime-type is not case-sensitive.
     # 
@@ -451,5 +455,9 @@ class ReactionIOManager(Boost.Python.instance):
     @staticmethod
     def getNumOutputHandlers(: ) -> int: pass
 
+    ##
+    # \brief Returns the sequence of registered Chem.ReactionOutputHandler implementation instances.
+    # \return The sequence of registered Chem.ReactionOutputHandler implementation instances.
+    # 
     @staticmethod
     def getOutputHandlers(: ) -> OutputHandlerSequence: pass

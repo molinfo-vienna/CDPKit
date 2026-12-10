@@ -20,8 +20,14 @@
 #
 
 ##
-# \brief 
-#
+# \brief Interface for writing data objects of type Vis.Object3D to an arbitrary data sink.
+# 
+# <tt>Object3DWriterBase</tt> is the common interface of classes which write objects of type Vis.Object3D to some data sink (e.g. a file) that expects the data to be encoded in a particular storage format.
+# 
+# From the <tt>Object3DWriterBase</tt> interface point of view, the data sink is continuous output stream in which the data objects are written as data records. For the output of a given data object the method write() has to be called with the object passed as an argument.
+# 
+# If the write() operation fails, the writer instance is set into an error state that can be queried by the special methods \__bool\__() and \__nonzero\__(). Additionally, a <tt>Object3DWriterBase</tt> implementation may decide to throw an exception of type Base.IOError to report the error condition.
+# 
 class Object3DWriterBase(Base.DataIOBase):
 
     ##
@@ -29,8 +35,22 @@ class Object3DWriterBase(Base.DataIOBase):
     # 
     def __init__() -> None: pass
 
-    def write(cntnr: Object3D) -> Object3DWriterBase: pass
+    ##
+    # \brief Writes the data object <em>obj</em>.
+    # 
+    # \param obj The data object to write.
+    # 
+    # \return \a self. 
+    # 
+    # \throw Base.IOError if an I/O error occurred.
+    # 
+    def write(obj: Object3D) -> Object3DWriterBase: pass
 
+    ##
+    # \brief Writes format dependent data (if required) to mark the end of output.
+    # 
+    # \throw Base.IOError if an I/O error occurred.
+    # 
     def close() -> None: pass
 
     ##

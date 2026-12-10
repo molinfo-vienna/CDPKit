@@ -224,20 +224,20 @@ class Reaction(Base.PropertyContainer):
     def assign(rxn: Reaction) -> Reaction: pass
 
     ##
-    # \brief Returns the list of reactant components.
-    # \return The list of reactants.
+    # \brief Returns the sequence of reactant components.
+    # \return The sequence of reactant components.
     # 
     def getReactants() -> ComponentSequence: pass
 
     ##
-    # \brief Returns the list of agent components.
-    # \return The list of agents.
+    # \brief Returns the sequence of agent components.
+    # \return The sequence of agent components.
     # 
     def getAgents() -> ComponentSequence: pass
 
     ##
-    # \brief Returns the list of product components.
-    # \return The list of products.
+    # \brief Returns the sequence of product components.
+    # \return The sequence of product components.
     # 
     def getProducts() -> ComponentSequence: pass
 

@@ -34,6 +34,6 @@ class PSDMoleculeReader(Chem.MoleculeReaderBase):
     ##
     # \brief Constructs a <tt>PSDMoleculeReader</tt> instance that will read the molecule data from the input file <em>file_name</em>.
     # 
-    # \param file_name The input file to read from.
+    # \param file_name The input file path.
     # 
     def __init__(file_name: str) -> None: pass

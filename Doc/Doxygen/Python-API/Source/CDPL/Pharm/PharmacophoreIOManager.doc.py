@@ -22,88 +22,194 @@
 ##
 # \brief Singleton class that serves as a global registry for Pharm.PharmacophoreInputHandler and Pharm.PharmacophoreOutputHandler implementation instances.
 # 
-# <tt>DataIOManager</tt> provides static methods for the registration and lookup of Pharm.PharmacophoreInputHandler and Pharm.PharmacophoreOutputHandler implementation instances that handle different input and output storage formats.
+# <tt>PharmacophoreIOManager</tt> provides static methods for the registration and lookup of Pharm.PharmacophoreInputHandler and Pharm.PharmacophoreOutputHandler implementation instances that handle different input and output storage formats.
 # 
-# Input and output handlers are registered by the methods registerInputHandler() and registerOutputHandler(). These methods expect a reference to an instance of the respective handler implementation as an argument (please note that the registered instance <em>must not be destroyed</em> as long as it is accessible via the <tt>DataIOManager</tt> interface!).
+# Input and output handlers are registered by the methods registerInputHandler() and registerOutputHandler() which expect  an instance of the respective handler implementation as an argument (please note that the registered instance <em>must not be destroyed</em> as long as it is accessible via the <tt>PharmacophoreIOManager</tt> interface!).
 # 
-# For the removal of registered handlers the unregisterInputHandler() and unregisterOutputHandler() family of overloaded methods is provided. These methods accept the registered handler instance, the handler index, the handled data format or an iterator pointing to the handler as an argument.
+# For the removal of registered handlers the unregisterInputHandler() and unregisterOutputHandler() family of overloaded methods is provided which accept the registered handler instance, the handler index or the handled data format as an argument.
 # 
 # Registered input handlers can be queried by the methods getInputHandlerByFormat(), getInputHandlerByName(), getInputHandlerByFileExtension() and getInputHandlerByMimeType(), which allow to find a suitable handler for a given data format, data format name, file extension or mime-type. For the registered output handlers similar methods are provided.
 # 
-# I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished.
+# 
 # 
 class PharmacophoreIOManager(Boost.Python.instance):
 
     ##
-    # \brief 
-    #
+    # \brief Mutable sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+    # 
     class InputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Pharm.PharmacophoreInputHandler implementation instance to return.
+        # 
+        # \return The Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __getitem__(idx: int) -> PharmacophoreInputHandler: pass
 
+        ##
+        # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
+        # 
+        # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
         def __getitem__(fmt: Base.DataFormat) -> PharmacophoreInputHandler: pass
 
+        ##
+        # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
+        # 
+        # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
         def __getitem__(name: str) -> PharmacophoreInputHandler: pass
 
+        ##
+        # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Pharm.PharmacophoreInputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Pharm.PharmacophoreInputHandler implementation instance.
+        # 
+        # \param handler The Pharm.PharmacophoreInputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(handler: PharmacophoreInputHandler) -> bool: pass
 
+        ##
+        # \brief Returns the number of registered Pharm.PharmacophoreInputHandler implementation instances.
+        # 
+        # \return The number of registered Pharm.PharmacophoreInputHandler implementation instances.
+        # 
         @staticmethod
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
+    # \brief Mutable sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+    # 
     class OutputHandlerSequence(Boost.Python.instance):
 
+        ##
+        # \brief Returns the registered Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Pharm.PharmacophoreOutputHandler implementation instance to return.
+        # 
+        # \return The Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>. 
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
-        def __getitem__(idx: int) -> object: pass
+        def __getitem__(idx: int) -> PharmacophoreOutputHandler: pass
 
+        ##
+        # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format.
+        # 
+        # \param fmt Specifies the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
+        # 
+        # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+        # 
         @staticmethod
-        def __getitem__(fmt: Base.DataFormat) -> object: pass
+        def __getitem__(fmt: Base.DataFormat) -> PharmacophoreOutputHandler: pass
 
+        ##
+        # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name.
+        # 
+        # \param name Specifies the name of the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
+        # 
+        # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+        # 
+        # \note The matching of the name is not case-sensitive.
+        # 
         @staticmethod
-        def __getitem__(name: str) -> object: pass
+        def __getitem__(name: str) -> PharmacophoreOutputHandler: pass
 
+        ##
+        # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>.
+        # 
+        # \param idx The zero-based index of the Pharm.PharmacophoreOutputHandler implementation instance to unregister.
+        # 
+        # \throw Base.IndexError if <em>idx</em> is not in the range [0, \c len(self)).
+        # 
         @staticmethod
         def __delitem__(idx: int) -> None: pass
 
+        ##
+        # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance for the specified data format.
+        # 
+        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # 
+        # \param fmt Specifies the data format that is associated with the handler instance to unregister.
+        # 
+        # \return <tt>True</tt> if a handler instance for the specified data format was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
         def __delitem__(fmt: Base.DataFormat) -> bool: pass
 
+        ##
+        # \brief Unregisters the specified Pharm.PharmacophoreOutputHandler implementation instance.
+        # 
+        # \param handler The Pharm.PharmacophoreOutputHandler implementation instance to unregister.
+        # 
+        # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
+        # 
         @staticmethod
-        def __delitem__(handler: object) -> bool: pass
+        def __delitem__(handler: PharmacophoreOutputHandler) -> bool: pass
 
+        ##
+        # \brief Returns the number of registered Pharm.PharmacophoreOutputHandler implementation instances.
+        # 
+        # \return The number of registered Pharm.PharmacophoreOutputHandler implementation instances.
+        # 
         @staticmethod
         def __len__(: ) -> int: pass
 
     ##
-    # \brief 
-    #
-    inputHandlers = _HIDDEN_VALUE_
+    # \brief The sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+    # 
+    inputHandlers = <CDPL.Pharm.InputHandlerSequence object>
 
     ##
-    # \brief 
-    #
+    # \brief The number of registered Pharm.PharmacophoreInputHandler implementation instances.
+    # 
     numInputHandlers = 5
 
     ##
-    # \brief 
-    #
-    outputHandlers = _HIDDEN_VALUE_
+    # \brief The sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+    # 
+    outputHandlers = <CDPL.Pharm.OutputHandlerSequence object>
 
     ##
-    # \brief 
-    #
+    # \brief The number of registered Pharm.PharmacophoreOutputHandler implementation instances.
+    # 
     numOutputHandlers = 0
 
     ##
@@ -127,21 +233,21 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def getInputHandler(idx: int) -> PharmacophoreInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format.
+    # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format.
     # 
     # \param fmt Specifies the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+    # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
     # 
     @staticmethod
     def getInputHandlerByFormat(fmt: Base.DataFormat) -> PharmacophoreInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name.
+    # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name.
     # 
     # \param name Specifies the name of the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the name is not case-sensitive.
     # 
@@ -149,11 +255,11 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def getInputHandlerByName(name: str) -> PharmacophoreInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified file extension.
+    # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified file extension.
     # 
     # \param file_ext Specifies the file extension of the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -161,11 +267,11 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def getInputHandlerByFileExtension(file_ext: str) -> PharmacophoreInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
+    # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
     # 
     # \param file_name Specifies the file name for which to search for a data format that matches its extension.
     # 
-    # \return A reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
@@ -173,11 +279,11 @@ class PharmacophoreIOManager(Boost.Python.instance):
     def getInputHandlerByFileName(file_name: str) -> PharmacophoreInputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified mime-type.
+    # \brief Returns the Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified mime-type.
     # 
     # \param mime_type Specifies the mime-type of the data format that is associated with the requested Pharm.PharmacophoreInputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreInputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the mime-type is not case-sensitive.
     # 
@@ -224,6 +330,10 @@ class PharmacophoreIOManager(Boost.Python.instance):
     @staticmethod
     def getNumInputHandlers(: ) -> int: pass
 
+    ##
+    # \brief Returns the sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+    # \return The sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+    # 
     @staticmethod
     def getInputHandlers(: ) -> InputHandlerSequence: pass
 
@@ -233,7 +343,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
     # \param handler The Pharm.PharmacophoreOutputHandler implementation instance to register.
     # 
     @staticmethod
-    def registerOutputHandler(handler: object) -> None: pass
+    def registerOutputHandler(handler: PharmacophoreOutputHandler) -> None: pass
 
     ##
     # \brief Returns the registered Pharm.PharmacophoreOutputHandler implementation instance at index <em>idx</em>.
@@ -245,65 +355,65 @@ class PharmacophoreIOManager(Boost.Python.instance):
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumOutputHandlers()).
     # 
     @staticmethod
-    def getOutputHandler(idx: int) -> object: pass
+    def getOutputHandler(idx: int) -> PharmacophoreOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format.
+    # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format.
     # 
     # \param fmt Specifies the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the specified data format, or <tt>None</tt> if not available.
     # 
     @staticmethod
-    def getOutputHandlerByFormat(fmt: Base.DataFormat) -> object: pass
+    def getOutputHandlerByFormat(fmt: Base.DataFormat) -> PharmacophoreOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name.
+    # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name.
     # 
     # \param name Specifies the name of the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified name, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the name is not case-sensitive.
     # 
     @staticmethod
-    def getOutputHandlerByName(name: str) -> object: pass
+    def getOutputHandlerByName(name: str) -> PharmacophoreOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified file extension.
+    # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified file extension.
     # 
     # \param file_ext Specifies the file extension of the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified file extension, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
     @staticmethod
-    def getOutputHandlerByFileExtension(file_ext: str) -> object: pass
+    def getOutputHandlerByFileExtension(file_ext: str) -> PharmacophoreOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
+    # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>.
     # 
     # \param file_name Specifies the file name for which to search for a data format that matches its extension.
     # 
-    # \return A reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the data format matching the extension of <em>file_name</em>, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the file extension is not case-sensitive.
     # 
     @staticmethod
-    def getOutputHandlerByFileName(file_name: str) -> object: pass
+    def getOutputHandlerByFileName(file_name: str) -> PharmacophoreOutputHandler: pass
 
     ##
-    # \brief Returns a reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified mime-type.
+    # \brief Returns the Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified mime-type.
     # 
     # \param mime_type Specifies the mime-type of the data format that is associated with the requested Pharm.PharmacophoreOutputHandler implementation instance.
     # 
-    # \return A reference to a Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
+    # \return The Pharm.PharmacophoreOutputHandler implementation instance registered for the data format with the specified mime-type, or <tt>None</tt> if not available. 
     # 
     # \note The matching of the mime-type is not case-sensitive.
     # 
     @staticmethod
-    def getOutputHandlerByMimeType(mime_type: str) -> object: pass
+    def getOutputHandlerByMimeType(mime_type: str) -> PharmacophoreOutputHandler: pass
 
     ##
     # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance for the specified data format.
@@ -335,7 +445,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
     # \return <tt>True</tt> if the handler instance was found and has been unregistered, and <tt>False</tt> otherwise.
     # 
     @staticmethod
-    def unregisterOutputHandler(handler: object) -> bool: pass
+    def unregisterOutputHandler(handler: PharmacophoreOutputHandler) -> bool: pass
 
     ##
     # \brief Returns the number of registered Pharm.PharmacophoreOutputHandler implementation instances.
@@ -345,5 +455,9 @@ class PharmacophoreIOManager(Boost.Python.instance):
     @staticmethod
     def getNumOutputHandlers(: ) -> int: pass
 
+    ##
+    # \brief Returns the sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+    # \return The sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+    # 
     @staticmethod
     def getOutputHandlers(: ) -> OutputHandlerSequence: pass

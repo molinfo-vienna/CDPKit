@@ -71,14 +71,14 @@ class PropertyContainer(Boost.Python.instance):
     def getPropertyOrDefault(key: LookupKey, def_val: Any) -> Any: pass
 
     ##
-    # \brief Returns a list containing the keys of the current property entries.
-    # \return A list containing the requested property keys.
+    # \brief Returns a list containing the keys of the property entries.
+    # \return A list containing the property keys.
     # 
     def getPropertyKeys() -> list: pass
 
     ##
-    # \brief Returns a list containing the values of the current property entries.
-    # \return A list containing the requested property values.
+    # \brief Returns a list containing the values of the property entries.
+    # \return A list containing the property values.
     # 
     def getPropertyValues() -> list: pass
 

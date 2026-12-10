@@ -42,6 +42,7 @@ void CDPLPythonPharm::exportPharmacophoreReader()
     using namespace CDPL;
 
     CDPLPythonBase::DataReaderExport<Pharm::Pharmacophore>("PharmacophoreReaderBase", "pharm");
+    CDPLPythonBase::DataReaderExport<Pharm::FeatureContainer>("FeatureContainerReaderBase", "cntnr");
     CDPLPythonUtil::CompoundDataReaderExport<Pharm::Pharmacophore>("CompoundPharmacophoreReader");
     CDPLPythonUtil::MultiFormatDataReaderExport<Pharm::Pharmacophore>("PharmacophoreReader");
 }

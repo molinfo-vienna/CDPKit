@@ -1,6 +1,8 @@
 #
 # --- General doc block string replacements ---
 #
+a pointer to a § the
+A pointer to a § The
 
 #
 # --- General method name replacements ---
@@ -25,6 +27,8 @@ Grid.DRegularGridReaderBase.read(idx,grid,overwrite) § Base.DataReader.read(idx
 obj § grid
 gridect § DRegularGrid object
 
+# ---
+
 Grid.DRegularGridWriterBase § Base.DataWriter
 DataWriter § DRegularGridWriterBase
 a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGrid
@@ -34,6 +38,8 @@ operators operator const void*() and bool operator!() § special methods __bool_
 Grid.DRegularGridWriterBase.write(grid) § Base.DataWriter.write(obj)
 obj § grid
 data gridect § DRegularGrid object
+
+# ---
 
 Grid.DRegularGridSetReaderBase § Base.DataReader
 DataReader § DRegularGridSetReaderBase
@@ -51,6 +57,8 @@ Grid.DRegularGridSetReaderBase.read(idx,grid_set,overwrite) § Base.DataReader.r
 obj § grid_set
 grid_setect § DRegularGridSet object
 
+# ---
+
 Grid.DRegularGridSetWriterBase § Base.DataWriter
 DataWriter § DRegularGridSetWriterBase
 a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGridSet
@@ -61,17 +69,133 @@ Grid.DRegularGridSetWriterBase.write(grid_set) § Base.DataWriter.write(obj)
 obj § grid_set
 data grid_setect § DRegularGridSet object
 
+# ---
+
+Grid.DRegularGridIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+Grid.DRegularGridIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Grid.DRegularGridInputHandler
+
+# ---
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+Grid.DRegularGridIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Grid.DRegularGridOutputHandler
+
+# ---
+
 Grid.DRegularGridIOManager § Base.DataIOManager
 Base.DataIOManager § Grid.DRegularGridIOManager
 Base.DataInputHandler § Grid.DRegularGridInputHandler
 Base.DataOutputHandler § Grid.DRegularGridOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § DRegularGridIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
+
+# ---
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+Grid.DRegularGridSetIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Grid.DRegularGridSetInputHandler
+
+# ---
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+Grid.DRegularGridSetIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
+
+# ---
 
 Grid.DRegularGridSetIOManager § Base.DataIOManager
 Base.DataIOManager § Grid.DRegularGridSetIOManager
 Base.DataInputHandler § Grid.DRegularGridSetInputHandler
 Base.DataOutputHandler § Grid.DRegularGridSetOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § DRegularGridSetIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
+
+# ---
 
 Grid.DRegularGridInputHandler.create § Base.DataInputHandler.create
 Base.DataReader § DRegularGridReaderBase
@@ -85,6 +209,8 @@ Base.DataWriter § DRegularGridWriterBase
 Grid.DRegularGridOutputHandler § Base.DataOutputHandler
 Base.DataWriter instances handling a particular object type and storage format § Grid.DRegularGridWriterBase instances for data output in a particular storage format
 
+# ---
+
 Grid.DRegularGridSetInputHandler.create § Base.DataInputHandler.create
 Base.DataReader § DRegularGridSetReaderBase
 
@@ -97,17 +223,31 @@ Base.DataWriter § DRegularGridSetWriterBase
 Grid.DRegularGridSetOutputHandler § Base.DataOutputHandler
 Base.DataWriter instances handling a particular object type and storage format § Grid.DRegularGridSetWriterBase instances for data output in a particular storage format
 
+# ---
+
 Grid.DRegularGridReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § DRegularGridReader
 
 Grid.DRegularGridWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § DRegularGridWriter
 
 Grid.CompoundDRegularGridReader § Util.CompoundDataReader
+Composite Base.DataReader § Grid.DRegularGridReaderBase implementation
+The reader shared reference § The requested reader instance
+
+# ---
 
 Grid.DRegularGridSetReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § DRegularGridSetReader
 
 Grid.DRegularGridSetWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § DRegularGridSetWriter
 
 Grid.CompoundDRegularGridSetReader § Util.CompoundDataReader
+Composite Base.DataReader § Grid.DRegularGridSetReaderBase implementation
+The reader shared reference § The requested reader instance
+
+# ---
 
 Grid.DRegular § Math.RegularSpatial
 

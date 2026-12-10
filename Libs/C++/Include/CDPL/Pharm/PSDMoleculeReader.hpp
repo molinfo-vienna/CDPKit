@@ -66,7 +66,7 @@ namespace CDPL
             /**
              * \brief Constructs a \c %PSDMoleculeReader instance that will read the molecule data from the input
              *        file \a file_name.
-             * \param file_name The input file to read from.
+             * \param file_name The input file path.
              */
             PSDMoleculeReader(const std::string& file_name);
 

@@ -155,17 +155,17 @@ class FragmentConformerGeneratorSettings(Boost.Python.instance):
     ##
     # \brief A static instance providing configuration parameter default values.
     # 
-    DEFAULT = _HIDDEN_VALUE_
+    DEFAULT = <CDPL.ConfGen.FragmentConformerGeneratorSettings object>
 
     ##
     # \brief A static instance preconfigured for fast (less thorough) conformer generation.
     # 
-    FAST = _HIDDEN_VALUE_
+    FAST = <CDPL.ConfGen.FragmentConformerGeneratorSettings object>
 
     ##
     # \brief A static instance preconfigured for thorough (slower) conformer generation.
     # 
-    THOROUGH = _HIDDEN_VALUE_
+    THOROUGH = <CDPL.ConfGen.FragmentConformerGeneratorSettings object>
 
     ##
     # \brief Constructs the <tt>%</tt> FragmentConformerGeneratorSettings instance with default configuration parameter values.

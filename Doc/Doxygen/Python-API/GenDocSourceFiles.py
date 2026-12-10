@@ -264,7 +264,7 @@ def getProvidedDocBlock(key, func_data, func_name, class_name, is_static, allow_
 def performGenericCPPAPIDocFixes(doc_block):
     for entry in CPP_API_DOC_STR_REPLACEMENTS:
         doc_block = doc_block.replace(entry[0], entry[1])
-
+            
     return doc_block
 
 def getRegExpPattern(ptn):
@@ -603,7 +603,7 @@ def getValueString(obj, is_prop = True):
     value = str(value)
 
     if value.startswith('<'):
-        return '_HIDDEN_VALUE_'
+        return stripExtModuleName(value[:value.find(' at 0x')] + '>')
 
     return value.replace(sys.argv[1] + '.', '').replace('=true', '=True').replace('=false', '=False')
 
@@ -627,12 +627,6 @@ def printStaticProperty(property_obj, property_name, out_file, ident, scope, cla
     doc_block = getAPIDocBlock(scope + property_name, ident, class_name=class_name)
     value_str = getValueString(property_obj)
 
-    if value_str == '_HIDDEN_VALUE_':
-        db_entry = getDocBlockEntry(scope + property_name + '.value', True)
-
-        if db_entry:
-            value_str = db_entry[1].strip()
-        
     if doc_block:
         out_file.write(doc_block)
     else:

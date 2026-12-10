@@ -34,6 +34,6 @@ class PSDPharmacophoreReader(PharmacophoreReaderBase):
     ##
     # \brief Constructs a <tt>PSDPharmacophoreReader</tt> instance that will read the pharmacophore data from the input file <em>file_name</em>.
     # 
-    # \param file_name The input file to read from.
+    # \param file_name The input file path.
     # 
     def __init__(file_name: str) -> None: pass

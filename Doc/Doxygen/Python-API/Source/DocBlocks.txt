@@ -450,32 +450,6 @@ Mapping.items() % Histogram.items() % Mapping.getEntries() % Histogram.getEntrie
 \return A list containing the current entries as <em>(key, value)</em> pairs.
 $$$$
 
-# ---
-
-MoleculeIOManager.InputHandlerSequence^
-\brief Sequence of registered Chem.MoleculeInputHandler implementation instances.
-$$$$
-
-MoleculeIOManager.OutputHandlerSequence^
-\brief Sequence of registered Chem.MoleculeOutputHandler implementation instances.
-$$$$
-
-MolecularGraphIOManager.InputHandlerSequence^
-\brief Sequence of registered Chem.MolecularGraphInputHandler implementation instances.
-$$$$
-
-MolecularGraphIOManager.OutputHandlerSequence^
-\brief Sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
-$$$$
-
-ReactionIOManager.InputHandlerSequence^
-\brief Sequence of registered Chem.ReactionInputHandler implementation instances.
-$$$$
-
-ReactionIOManager.OutputHandlerSequence^
-\brief Sequence of registered Chem.ReactionOutputHandler implementation instances.
-$$$$
-
 #
 # --- Unresolved property getter/setter functions ---
 #

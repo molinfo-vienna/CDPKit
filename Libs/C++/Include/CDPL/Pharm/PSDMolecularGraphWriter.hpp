@@ -66,7 +66,7 @@ namespace CDPL
             /**
              * \brief Constructs a \c %PSDMolecularGraphWriter instance that will write the molecular graph data to the output
              *        file \a file_name.
-             * \param file_name The output file to write to.
+             * \param file_name The output file path.
              */
             PSDMolecularGraphWriter(const std::string& file_name);
 

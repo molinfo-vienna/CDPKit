@@ -67,7 +67,7 @@ namespace CDPL
 
             /**
              * \brief Creates a Pharm::PSDMolecularGraphWriter that writes to the file \a file_name.
-             * \param file_name The output file to write to.
+             * \param file_name The output file path.
              * \param mode The open mode of the underlying file stream.
              * \return A shared pointer to the constructed writer.
              */

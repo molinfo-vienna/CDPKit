@@ -1,6 +1,8 @@
 #
 # --- General doc block string replacements ---
 #
+a pointer to a § the
+A pointer to a § The
 
 #
 # --- General method name replacements ---
@@ -10,3 +12,109 @@
 # --- CDPL.Vis package ---
 #
 .QtBackend. § .
+
+.CairoBackend. § .
+
+# ---
+
+Vis.Object3DReaderBase § Base.DataReader
+DataReader § Object3DReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Vis.Object3D
+of a given type § of type Vis.Object3D
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+DataType& obj § obj: Object3D
+ , the method read(std::size_t idx, obj: Object3D) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(obj: Object3D) § read()
+
+# ---
+
+Vis.Object3DWriterBase § Base.DataWriter
+DataWriter § Object3DWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Vis.Object3D
+of a given type § of type Vis.Object3D
+operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
+
+# ---
+
+Vis.Object3DIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+Vis.Object3DIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Vis.Object3DInputHandler
+
+# ---
+
+Vis.Object3DIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+Vis.Object3DIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+
+# ---
+
+Vis.Object3DIOManager § Base.DataIOManager
+Base.DataIOManager § Vis.Object3DIOManager
+Base.DataInputHandler § Vis.Object3DInputHandler
+Base.DataOutputHandler § Vis.Object3DOutputHandler
+formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § Object3DIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
+
+# ---
+
+Vis.Object3DInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § Object3DReaderBase
+
+Vis.Object3DInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Vis.Object3DReaderBase instances for reading data provided in a particular storage format
+
+Vis.Object3DOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § Object3DWriterBase
+
+Vis.Object3DOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Vis.Object3DWriterBase instances for data output in a particular storage format
+
+# ---
+
+Vis.Object3DReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § Object3DReader
+
+Vis.Object3DWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § Object3DWriter

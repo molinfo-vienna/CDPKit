@@ -171,4 +171,4 @@ class ControlParameterDefault(Boost.Python.instance):
     # 
     # \since 1.2
     # 
-    MMCIF_OUTPUT_DATA_POSTPROC_FUNCTION = _HIDDEN_VALUE_
+    MMCIF_OUTPUT_DATA_POSTPROC_FUNCTION = <CDPL.Biomol.MMCIFDataProcessingFunction object>

@@ -40,6 +40,6 @@ void CDPLPythonVis::exportObject3DWriter()
 {
     using namespace CDPL;
 
-    CDPLPythonBase::DataWriterExport<Vis::Object3D>("Object3DWriterBase", "cntnr");
+    CDPLPythonBase::DataWriterExport<Vis::Object3D>("Object3DWriterBase", "obj");
     CDPLPythonUtil::MultiFormatDataWriterExport<Vis::Object3D>("Object3DWriter");
 }

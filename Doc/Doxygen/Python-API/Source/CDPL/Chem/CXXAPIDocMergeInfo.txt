@@ -1,6 +1,8 @@
 #
 # --- General doc block string replacements ---
 #
+a pointer to a § the
+A pointer to a § The
 
 #
 # --- General method name replacements ---
@@ -155,6 +157,11 @@ Base.DataIOManager § Chem.MoleculeIOManager
 Base.DataInputHandler § Chem.MoleculeInputHandler
 Base.DataOutputHandler § Chem.MoleculeOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § MoleculeIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
 
 # ---
 
@@ -213,6 +220,11 @@ Base.DataIOManager § Chem.MolecularGraphIOManager
 Base.DataInputHandler § Chem.MolecularGraphInputHandler
 Base.DataOutputHandler § Chem.MolecularGraphOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § MolecularGraphIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
 
 # ---
 
@@ -271,6 +283,11 @@ Base.DataIOManager § Chem.ReactionIOManager
 Base.DataInputHandler § Chem.ReactionInputHandler
 Base.DataOutputHandler § Chem.ReactionOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § ReactionIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
 
 # ---
 
@@ -317,12 +334,16 @@ Base.DataWriter instances handling a particular object type and storage format �
 # ---
 
 Chem.MoleculeReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § MoleculeReader
 
 Chem.MolecularGraphWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § MolecularGraphWriter
 
 Chem.ReactionReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § ReactionReader
 
 Chem.ReactionWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § ReactionWriter
 
 Chem.CompoundMoleculeReader § Util.CompoundDataReader
 Composite Base.DataReader § Chem.MoleculeReaderBase implementation

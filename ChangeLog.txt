@@ -1,6 +1,15 @@
 master:
 
- - Added up to now missing Python API class Chem.FileRXNReactionReader
+ - Added Python API class Vis.Object3DIOManager
+ - Added Python API class Pharm.PharmacophoreWriterBase
+ - Added Python API class Pharm.FeatureContainerReaderBase
+ - Added Python API class Pharm.PharmacophoreOutputHandler
+ - Added Python API class Pharm.FeatureContainerInputHandler
+ - Added Python API class Chem.MoleculeWriterBase
+ - Added Python API class Chem.MolecularGraphReaderBase
+ - Added Python API class Chem.MoleculeOutputHandler
+ - Added Python API class Chem.MolecularGraphInputHandler
+ - Added Python API class Chem.FileRXNReactionReader
  - Fixed Math::herm() function for matrix expressions that just returned the complex conjugate and not the transpose of it
  - MDL data reading code now sets the unpaired electron count of atoms based on radical type information (if present)
  - SMILES generation code now regards existing implicit hydrogen count atom property values. Before they were calculated on-the-fly which

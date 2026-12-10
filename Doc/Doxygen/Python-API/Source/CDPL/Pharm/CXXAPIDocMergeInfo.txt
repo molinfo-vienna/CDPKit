@@ -1,6 +1,8 @@
 #
 # --- General doc block string replacements ---
 #
+a pointer to a § the
+A pointer to a § The
 
 #
 # --- General method name replacements ---
@@ -25,6 +27,38 @@ Pharm.PharmacophoreReaderBase.read(idx,pharm,overwrite) § Base.DataReader.read(
 obj § pharm
 pharmect § Pharmacophore object
 
+# ---
+
+Pharm.PharmacophoreWriterBase § Base.DataWriter
+DataWriter § PharmacophoreWriterBase
+a given type (specified by the template parameter <em>T</em>) § type Pharm.Pharmacophore
+of a given type § of type Pharm.Pharmacophore
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+
+Pharm.PharmacophoreWriterBase.write(pharm) § Base.DataWriter.write(obj)
+obj § pharm
+data pharmect § Pharmacophore object
+
+# ---
+
+Pharm.FeatureContainerReaderBase § Base.DataReader
+DataReader § FeatureContainerReaderBase
+a given type (specified by the template parameter <em>T</em>) § type Pharm.FeatureContainer
+of a given type § of type Pharm.FeatureContainer
+operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
+DataType& obj § cntnr: FeatureContainer
+read(cntnr: FeatureContainer) § read()
+
+Pharm.FeatureContainerReaderBase.read(cntnr,overwrite) § Base.DataReader.read(obj,overwrite)
+obj § cntnr
+cntnrect § FeatureContainer object
+
+Pharm.FeatureContainerReaderBase.read(idx,cntnr,overwrite) § Base.DataReader.read(idx,obj,overwrite)
+obj § cntnr
+cntnrect § FeatureContainer object
+
+# ---
+
 Pharm.FeatureContainerWriterBase § Base.DataWriter
 DataWriter § FeatureContainerWriterBase
 a given type (specified by the template parameter <em>T</em>) § type Pharm.FeatureContainer
@@ -35,17 +69,133 @@ Pharm.FeatureContainerWriterBase.write(cntnr) § Base.DataWriter.write(obj)
 obj § cntnr
 data cntnrect § FeatureContainer object
 
+# ---
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+Pharm.PharmacophoreIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Pharm.PharmacophoreInputHandler
+
+# ---
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+Pharm.PharmacophoreIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
+
+# ---
+
 Pharm.PharmacophoreIOManager § Base.DataIOManager
 Base.DataIOManager § Pharm.PharmacophoreIOManager
 Base.DataInputHandler § Pharm.PharmacophoreInputHandler
 Base.DataOutputHandler § Pharm.PharmacophoreOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § PharmacophoreIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
+
+# ---
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.getSize § Base.DataIOManager.getNumInputHandlers
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getInputHandlerByFormat(fmt)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__getitem__(name) § Base.DataIOManager.getInputHandlerByName(name)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterInputHandler(idx)
+getNumInputHandlers() § \c len(self)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterInputHandler(fmt)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+Pharm.FeatureContainerIOManager.InputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterInputHandler(handler)
+Base.DataInputHandler § Pharm.FeatureContainerInputHandler
+
+# ---
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.getSize § Base.DataIOManager.getNumOutputHandlers
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__getitem__(idx) § Base.DataIOManager.getOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__getitem__(fmt) § Base.DataIOManager.getOutputHandlerByFormat(fmt)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__getitem__(name) § Base.DataIOManager.getOutputHandlerByName(name)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__delitem__(idx) § Base.DataIOManager.unregisterOutputHandler(idx)
+getNumOutputHandlers() § \c len(self)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__delitem__(fmt) § Base.DataIOManager.unregisterOutputHandler(fmt)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+Pharm.FeatureContainerIOManager.OutputHandlerSequence.__delitem__(handler) § Base.DataIOManager.unregisterOutputHandler(handler)
+Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
+
+# ---
 
 Pharm.FeatureContainerIOManager § Base.DataIOManager
 Base.DataIOManager § Pharm.FeatureContainerIOManager
 Base.DataInputHandler § Pharm.FeatureContainerInputHandler
 Base.DataOutputHandler § Pharm.FeatureContainerOutputHandler
 formats for a specific object type (specified by the template parameter <em>T</em>) § formats
+DataIOManager § FeatureContainerIOManager
+a reference to §
+. These methods § ' which'
+, the handled data format or an iterator pointing to the handler § ' or the handled data format'
+I/O handlers for data formats and object types supported by the <em>%CDPL</em> are registered in the static library initialization code. These built-in handlers are accessible by the linking client code as soon as the library initialization has finished. §
+
+# ---
 
 Pharm.PharmacophoreInputHandler.create § Base.DataInputHandler.create
 Base.DataReader § PharmacophoreReaderBase
@@ -53,16 +203,34 @@ Base.DataReader § PharmacophoreReaderBase
 Pharm.PharmacophoreInputHandler § Base.DataInputHandler
 Base.DataReader instances handling a particular object type and storage format § Pharm.PharmacophoreReaderBase instances for reading data provided in a particular storage format
 
+Pharm.PharmacophoreOutputHandler.create § Base.DataOutputHandler.create
+Base.DataWriter § PharmacophoreWriterBase
+
+Pharm.PharmacophoreOutputHandler § Base.DataOutputHandler
+Base.DataWriter instances handling a particular object type and storage format § Pharm.PharmacophoreWriterBase instances for data output in a particular storage format
+
+# ---
+
+Pharm.FeatureContainerInputHandler.create § Base.DataInputHandler.create
+Base.DataReader § FeatureContainerReaderBase
+
+Pharm.FeatureContainerInputHandler § Base.DataInputHandler
+Base.DataReader instances handling a particular object type and storage format § Pharm.FeatureContainerReaderBase instances for reading data provided in a particular storage format
+
 Pharm.FeatureContainerOutputHandler.create § Base.DataOutputHandler.create
 Base.DataWriter § FeatureContainerWriterBase
 
 Pharm.FeatureContainerOutputHandler § Base.DataOutputHandler
 Base.DataWriter instances handling a particular object type and storage format § Pharm.FeatureContainerWriterBase instances for data output in a particular storage format
 
+# ---
+
 Pharm.PharmacophoreReader. § Util.MultiFormatDataReader.
+MultiFormatDataReader § PharmacophoreReader
 
 Pharm.FeatureContainerWriter. § Util.MultiFormatDataWriter.
+MultiFormatDataWriter § FeatureContainerWriter
 
 Pharm.CompoundPharmacophoreReader § Util.CompoundDataReader
-Composite Base.DataReader § Pharm.PharmacophireReaderBase implementation
+Composite Base.DataReader § Pharm.PharmacophoreReaderBase implementation
 The reader shared reference § The requested reader instance

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Composite Base.DataReader that aggregates several underlying readers and presents their records as one contiguous record stream.
+# \brief Grid.DRegularGridSetReaderBase implementation that aggregates several underlying readers and presents their records as one contiguous record stream.
 # 
 class CompoundDRegularGridSetReader(DRegularGridSetReaderBase):
 
@@ -62,7 +62,7 @@ class CompoundDRegularGridSetReader(DRegularGridSetReaderBase):
     # 
     # \param idx The zero-based reader index.
     # 
-    # \return The reader shared reference. 
+    # \return The requested reader instance. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumReaders()).
     # 

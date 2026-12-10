@@ -63,7 +63,7 @@ namespace CDPL
 
             /**
              * \brief Creates a Pharm::PSDPharmacophoreReader that reads from the file \a file_name.
-             * \param file_name The input file to read from.
+             * \param file_name The input file path.
              * \param mode The open mode of the underlying file stream.
              * \return A shared pointer to the constructed reader.
              */

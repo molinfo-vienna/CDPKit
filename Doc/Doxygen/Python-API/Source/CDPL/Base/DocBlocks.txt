@@ -139,8 +139,8 @@ DataFormat.__init__(name,descr,mime_type,multi_rec)
 $$$$
 
 DataFormat.getFileExtensions()
-\brief Returns the sequence of all registered file extensions.
-\return The sequence of all registered file extensions.
+\brief Returns the sequence of registered file extensions.
+\return The sequence of registered file extensions.
 $$$$
 
 # ---
@@ -158,20 +158,20 @@ DataFormat.FileExtensionSequence.__getitem__(idx)
 \brief Returns the file extension at index \a idx.
 \param idx The zero-based index of the file extension.
 \return The file extension at index \a idx.
-\throw Base.IndexError if \a idx is not in the range[0, __len__()).
+\throw Base.IndexError if \a idx is not in the range[0, \c len(self)).
 $$$$
 
 DataFormat.FileExtensionSequence.__delitem__(idx)
 \brief Deletes the file extension at index \a idx.
 \param idx The zero-based index of the file extension.
-\throw Base.IndexError if \a idx is not in the range[0, __len__()).
+\throw Base.IndexError if \a idx is not in the range[0, \c len(self)).
 $$$$
 
 DataFormat.FileExtensionSequence.__setitem__(idx,file_ext)
 \brief Changes the file extension at index \a idx to \a file_ext.
 \param idx The zero-based index of the file extension.
 \param file_ext The new file extension.
-\throw Base.IndexError if \a idx is not in the range[0, __len__()).
+\throw Base.IndexError if \a idx is not in the range[0, \c len(self)).
 $$$$
 
 # ---
@@ -186,25 +186,25 @@ $$$$
 # ---
 
 ControlParameterContainer.getParameterKeys()
-\brief Returns a list containing the keys of the current control-parameter entries.
-\return A list containing the requested control-parameter keys.
+\brief Returns a list containing the keys of the control-parameter entries.
+\return A list containing the control-parameter keys.
 $$$$
 
 ControlParameterContainer.getParameterValues()
-\brief Returns a list containing the values of the current control-parameter entries.
-\return A list containing the requested control-parameter values.
+\brief Returns a list containing the values of the control-parameter entries.
+\return A list containing the control-parameter values.
 $$$$
 
 # ---
 
 PropertyContainer.getPropertyKeys()
-\brief Returns a list containing the keys of the current property entries.
-\return A list containing the requested property keys.
+\brief Returns a list containing the keys of the property entries.
+\return A list containing the property keys.
 $$$$
 
 PropertyContainer.getPropertyValues()
-\brief Returns a list containing the values of the current property entries.
-\return A list containing the requested property values.
+\brief Returns a list containing the values of the property entries.
+\return A list containing the property values.
 $$$$
 
 #

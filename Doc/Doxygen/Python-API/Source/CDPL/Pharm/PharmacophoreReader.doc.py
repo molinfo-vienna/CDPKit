@@ -25,9 +25,9 @@
 class PharmacophoreReader(PharmacophoreReaderBase):
 
     ##
-    # \brief Constructs a reader for the file <em>file_name</em> with format detected from its extension.
+    # \brief Constructs a <tt>PharmacophoreReader</tt> instance for the file <em>file_name</em> deducing the input format from its name.
     # 
-    # \param file_name The path of the input file.
+    # \param file_name The input file path.
     # \param mode The flags specifying the file open mode.
     # 
     # \throw Base.IOError if no input handler for the file extension is registered.
@@ -35,9 +35,9 @@ class PharmacophoreReader(PharmacophoreReaderBase):
     def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a reader for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>PharmacophoreReader</tt> instance for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
     # 
-    # \param file_name The path of the input file.
+    # \param file_name The input file path.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
     # \param mode The flags specifying the file open mode.
     # 
@@ -46,9 +46,9 @@ class PharmacophoreReader(PharmacophoreReaderBase):
     def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a reader for the file <em>file_name</em> using the format described by <em>fmt</em>.
+    # \brief Constructs a <tt>PharmacophoreReader</tt> instance for the file <em>file_name</em> using the format described by <em>fmt</em>.
     # 
-    # \param file_name The path of the input file.
+    # \param file_name The input file path.
     # \param fmt The Base.DataFormat instance describing the format.
     # \param mode The flags specifying the file open mode.
     # 
@@ -57,7 +57,7 @@ class PharmacophoreReader(PharmacophoreReaderBase):
     def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a reader for the input stream <em>is</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>PharmacophoreReader</tt> instance for the input stream <em>is</em> using the format identified by the string <em>fmt_str</em>.
     # 
     # \param is The input stream providing the data.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
@@ -67,7 +67,7 @@ class PharmacophoreReader(PharmacophoreReaderBase):
     def __init__(is: Base.IStream, fmt_str: str) -> None: pass
 
     ##
-    # \brief Constructs a reader for the input stream <em>is</em> using the format described by <em>fmt</em>.
+    # \brief Constructs a <tt>PharmacophoreReader</tt> instance for the input stream <em>is</em> using the format described by <em>fmt</em>.
     # 
     # \param is The input stream providing the data.
     # \param fmt The Base.DataFormat instance describing the format.
@@ -77,9 +77,9 @@ class PharmacophoreReader(PharmacophoreReaderBase):
     def __init__(is: Base.IStream, fmt: Base.DataFormat) -> None: pass
 
     ##
-    # \brief Returns the data format the wrapped reader was instantiated for.
+    # \brief Returns the input data format descriptor.
     # 
-    # \return The data format.
+    # \return The data format descriptor.
     # 
     def getDataFormat() -> Base.DataFormat: pass
 

@@ -22,7 +22,7 @@
  */
 
 
-#include "CDPL/Pharm/FeatureContainer.hpp"
+#include "CDPL/Pharm/Pharmacophore.hpp"
 
 #include "Base/DataWriterExport.hpp"
 #include "Util/MultiFormatDataWriterExport.hpp"
@@ -41,5 +41,6 @@ void CDPLPythonPharm::exportFeatureContainerWriter()
     using namespace CDPL;
 
     CDPLPythonBase::DataWriterExport<Pharm::FeatureContainer>("FeatureContainerWriterBase", "cntnr");
+    CDPLPythonBase::DataWriterExport<Pharm::Pharmacophore>("PharmacophoreWriterBase", "pharm");
     CDPLPythonUtil::MultiFormatDataWriterExport<Pharm::FeatureContainer>("FeatureContainerWriter");
 }

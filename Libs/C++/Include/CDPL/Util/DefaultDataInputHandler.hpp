@@ -79,7 +79,7 @@ namespace CDPL
 
             /**
              * \brief Creates a reader that reads from the file \a file_name (opened in mode \a mode).
-             * \param file_name The path of the input file.
+             * \param file_name The input file path.
              * \param mode The open mode of the underlying file stream.
              * \return A shared pointer to a freshly constructed Util::FileDataReader wrapping a \a ReaderImpl.
              */

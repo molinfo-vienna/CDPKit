@@ -44,8 +44,11 @@ namespace CDPL
     {
 
         /**
-         * \brief Base::DataWriter front-end that automatically selects a concrete handler from Base::DataIOManager
-         *        based on the output file name or an explicitly supplied format identifier.
+         * \brief Base::DataWriter implementation that auto-dispatches to a format-specific writer registered with Base::DataIOManager.
+         *
+         * The format is detected from the file extension or explicitly provided as a string or
+         * Base::DataFormat instance. The writer exposes the standard Base::DataWriter interface and forwards
+         * all operations to the underlying format-specific writer instance
          *
          * \tparam DataType The data type to write.
          */
@@ -60,8 +63,8 @@ namespace CDPL
             typedef std::shared_ptr<MultiFormatDataWriter> SharedPointer;
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter that opens \a file_name and deduces the output format from its name.
-             * \param file_name The output-file name.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name deducing the output format from its name.
+             * \param file_name The output file path.
              * \param mode The open mode of the underlying file stream.
              * \throw Base::IOError if no matching output handler was found.
              */
@@ -70,9 +73,9 @@ namespace CDPL
                                   std::ios_base::trunc | std::ios_base::binary);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter that opens \a file_name and uses the output handler matching the file-extension/format name \a fmt_str.
-             * \param file_name The output-file name.
-             * \param fmt_str A file-extension or format name resolvable via Base::DataIOManager.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format identified by the string \a fmt_str.
+             * \param file_name The output file path.
+             * \param fmt_str The format identifier (e.g. the file extension associated with the format).
              * \param mode The open mode of the underlying file stream.
              * \throw Base::IOError if no matching output handler was found.
              */
@@ -81,9 +84,9 @@ namespace CDPL
                                   std::ios_base::trunc | std::ios_base::binary);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter that opens \a file_name and uses the output handler matching the Base::DataFormat \a fmt.
-             * \param file_name The output-file name.
-             * \param fmt The output format identifier.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format described by \a fmt.
+             * \param file_name The output file path.
+             * \param fmt The Base::DataFormat instance describing the format.
              * \param mode The open mode of the underlying file stream.
              * \throw Base::IOError if no matching output handler was found.
              */
@@ -92,17 +95,17 @@ namespace CDPL
                                   std::ios_base::trunc | std::ios_base::binary);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter that wraps \a ios and uses the output handler matching the file-extension/format name \a fmt_str.
+             * \brief Constructs a \c %MultiFormatDataWriter instance that wraps \a ios using the format identified by the string \a fmt_str.
              * \param ios The output stream to wrap.
-             * \param fmt_str A file-extension or format name resolvable via Base::DataIOManager.
+             * \param fmt_str The format identifier (e.g. the file extension associated with the format).
              * \throw Base::IOError if no matching output handler was found.
              */
             MultiFormatDataWriter(std::iostream& ios, const std::string& fmt_str);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter that wraps \a ios and uses the output handler matching the Base::DataFormat \a fmt.
+             * \brief Constructs a \c %MultiFormatDataWriter instance that wraps \a ios using the format described by \a fmt.
              * \param ios The output stream to wrap.
-             * \param fmt The output format identifier.
+             * \param fmt The Base::DataFormat instance describing the format.
              * \throw Base::IOError if no matching output handler was found.
              */
             MultiFormatDataWriter(std::iostream& ios, const Base::DataFormat& fmt);
@@ -112,8 +115,8 @@ namespace CDPL
             MultiFormatDataWriter& operator=(const MultiFormatDataWriter&) = delete;
 
             /**
-             * \brief Returns the data format actually used by the wrapped output handler.
-             * \return A \c const reference to the resolved Base::DataFormat.
+             * \brief Returns the output data format descriptor.
+             * \return The data format descriptor.
              */
             const Base::DataFormat& getDataFormat() const;
 

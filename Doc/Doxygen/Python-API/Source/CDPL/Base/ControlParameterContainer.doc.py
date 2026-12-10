@@ -219,14 +219,14 @@ class ControlParameterContainer(Boost.Python.instance):
     def setParent(cntnr: ControlParameterContainer) -> None: pass
 
     ##
-    # \brief Returns a list containing the keys of the current control-parameter entries.
-    # \return A list containing the requested control-parameter keys.
+    # \brief Returns a list containing the keys of the control-parameter entries.
+    # \return A list containing the control-parameter keys.
     # 
     def getParameterKeys() -> list: pass
 
     ##
-    # \brief Returns a list containing the values of the current control-parameter entries.
-    # \return A list containing the requested control-parameter values.
+    # \brief Returns a list containing the values of the control-parameter entries.
+    # \return A list containing the control-parameter values.
     # 
     def getParameterValues() -> list: pass
 

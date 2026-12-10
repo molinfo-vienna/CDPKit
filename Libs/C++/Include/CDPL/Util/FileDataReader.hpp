@@ -58,7 +58,7 @@ namespace CDPL
             /**
              * \brief Constructs a \c %FileDataReader instance that opens the file \a file_name in the given mode and
              *        forwards all read operations to a freshly constructed \a ReaderImpl wrapping the file stream.
-             * \param file_name The path of the input file to open.
+             * \param file_name The input file path.
              * \param mode The open mode of the underlying \c std::ifstream.
              * \throw Base::IOError if the file could not be opened.
              */

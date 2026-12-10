@@ -20,8 +20,8 @@
 #
 
 ##
-# \brief 
-#
+# \brief Factory interface providing methods for the creation of Vis.Object3DWriterBase instances for data output in a particular storage format.
+# 
 class Object3DOutputHandler(Boost.Python.instance):
 
     ##
@@ -41,10 +41,30 @@ class Object3DOutputHandler(Boost.Python.instance):
     # 
     def getObjectID() -> int: pass
 
+    ##
+    # \brief Returns a Base.DataFormat instance that provides information about the handled output data format.
+    # 
+    # \return A Base.DataFormat instance that provides information about the handled data format.
+    # 
     def getDataFormat() -> Base.DataFormat: pass
 
+    ##
+    # \brief Creates a Object3DWriterBase instance that will write the data to the output stream <em>os</em>.
+    # 
+    # \param os The output stream to write to.
+    # 
+    # \return The created Object3DWriterBase instance.
+    # 
     def createWriter(os: Base.OStream) -> Object3DWriterBase: pass
 
+    ##
+    # \brief Creates a Object3DWriterBase instance that will write the data to the file specified by <em>file_name</em>.
+    # 
+    # \param file_name The full path of the file to write to.
+    # \param mode Flags specifying the file open mode.
+    # 
+    # \return The created Object3DWriterBase instance.
+    # 
     def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> Object3DWriterBase: pass
 
     objectID = property(getObjectID)

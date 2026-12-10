@@ -44,13 +44,13 @@ namespace CDPL
     {
 
         /**
-         * \brief Reader that auto-dispatches to a format-specific reader registered with Base::DataIOManager.
+         * \brief Base::DataReader implementation that auto-dispatches to a format-specific reader registered with Base::DataIOManager.
          *
          * The format is detected from the file extension or explicitly provided as a string or
-         * Base::DataFormat. The reader exposes the standard Base::DataReader interface and forwards
+         * Base::DataFormat instance. The reader exposes the standard Base::DataReader interface and forwards
          * all operations to the underlying format-specific reader instance.
          *
-         * \tparam DataType The data record type produced by the reader.
+         * \tparam DataType The data type to read.
          */
         template <typename DataType>
         class MultiFormatDataReader : public Base::DataReader<DataType>
@@ -63,8 +63,8 @@ namespace CDPL
             typedef std::shared_ptr<MultiFormatDataReader> SharedPointer;
 
             /**
-             * \brief Constructs a reader for the file \a file_name with format detected from its extension.
-             * \param file_name The path of the input file.
+             * \brief Constructs a \c %MultiFormatDataReader instance for the file \a file_name deducing the input format from its name.
+             * \param file_name The input file path.
              * \param mode The flags specifying the file open mode.
              * \throw Base::IOError if no input handler for the file extension is registered.
              */
@@ -72,8 +72,8 @@ namespace CDPL
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::binary);
 
             /**
-             * \brief Constructs a reader for the file \a file_name using the format identified by the string \a fmt_str.
-             * \param file_name The path of the input file.
+             * \brief Constructs a \c %MultiFormatDataReader instance for the file \a file_name using the format identified by the string \a fmt_str.
+             * \param file_name The input file path.
              * \param fmt_str The format identifier (e.g. the file extension associated with the format).
              * \param mode The flags specifying the file open mode.
              * \throw Base::IOError if no input handler for \a fmt is registered.
@@ -82,8 +82,8 @@ namespace CDPL
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::binary);
 
             /**
-             * \brief Constructs a reader for the file \a file_name using the format described by \a fmt.
-             * \param file_name The path of the input file.
+             * \brief Constructs a \c %MultiFormatDataReader instance for the file \a file_name using the format described by \a fmt.
+             * \param file_name The input file path.
              * \param fmt The Base::DataFormat instance describing the format.
              * \param mode The flags specifying the file open mode.
              * \throw Base::IOError if no input handler for \a fmt is registered.
@@ -92,7 +92,7 @@ namespace CDPL
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::binary);
 
             /**
-             * \brief Constructs a reader for the input stream \a is using the format identified by the string \a fmt_str.
+             * \brief Constructs a \c %MultiFormatDataReader instance for the input stream \a is using the format identified by the string \a fmt_str.
              * \param is The input stream providing the data.
              * \param fmt_str The format identifier (e.g. the file extension associated with the format).
              * \throw Base::IOError if no input handler for \a fmt is registered.
@@ -100,7 +100,7 @@ namespace CDPL
             MultiFormatDataReader(std::istream& is, const std::string& fmt_str);
 
             /**
-             * \brief Constructs a reader for the input stream \a is using the format described by \a fmt.
+             * \brief Constructs a \c %MultiFormatDataReader instance for the input stream \a is using the format described by \a fmt.
              * \param is The input stream providing the data.
              * \param fmt The Base::DataFormat instance describing the format.
              * \throw Base::IOError if no input handler for \a fmt is registered.
@@ -112,8 +112,8 @@ namespace CDPL
             MultiFormatDataReader& operator=(const MultiFormatDataReader&) = delete;
 
             /**
-             * \brief Returns the data format the wrapped reader was instantiated for.
-             * \return The data format.
+             * \brief Returns the input data format descriptor.
+             * \return The data format descriptor.
              */
             const Base::DataFormat& getDataFormat() const;
 

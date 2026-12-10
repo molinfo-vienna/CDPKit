@@ -25,18 +25,18 @@ $$$$
 # --
 
 Reaction.getAgents()
-\brief Returns the list of agent components.
-\return The list of agents.
+\brief Returns the sequence of agent components.
+\return The sequence of agent components.
 $$$$
 
 Reaction.getReactants()
-\brief Returns the list of reactant components.
-\return The list of reactants.
+\brief Returns the sequence of reactant components.
+\return The sequence of reactant components.
 $$$$
 
 Reaction.getProducts()
-\brief Returns the list of product components.
-\return The list of products.
+\brief Returns the sequence of product components.
+\return The sequence of product components.
 $$$$
 
 # --
@@ -101,6 +101,114 @@ $$$$
 PatternBasedTautomerizationRule.BondOrderChange.setOrderChange(value)
 \brief Sets the bond order delta to apply to the matched bond.
 \param value The bond order delta to apply to the matched bond (positive = increase, negative = decrease).
+$$$$
+
+# ---
+
+MoleculeIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Chem.MoleculeInputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Chem.MoleculeOutputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.getInputHandlers
+\brief Returns the sequence of registered Chem.MoleculeInputHandler implementation instances.
+\return The sequence of registered Chem.MoleculeInputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.getOutputHandlers
+\brief Returns the sequence of registered Chem.MoleculeOutputHandler implementation instances.
+\return The sequence of registered Chem.MoleculeOutputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.inputHandlers
+\brief The sequence of registered Chem.MoleculeInputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.outputHandlers
+\brief The sequence of registered Chem.MoleculeOutputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.numInputHandlers
+\brief The number of registered Chem.MoleculeInputHandler implementation instances.
+$$$$
+
+MoleculeIOManager.numOutputHandlers
+\brief The number of registered Chem.MoleculeOutputHandler implementation instances.
+$$$$
+
+# ---
+
+MolecularGraphIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Chem.MolecularGraphInputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.getInputHandlers
+\brief Returns the sequence of registered Chem.MolecularGraphInputHandler implementation instances.
+\return The sequence of registered Chem.MolecularGraphInputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.getOutputHandlers
+\brief Returns the sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
+\return The sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.inputHandlers
+\brief The sequence of registered Chem.MolecularGraphInputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.outputHandlers
+\brief The sequence of registered Chem.MolecularGraphOutputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.numInputHandlers
+\brief The number of registered Chem.MolecularGraphInputHandler implementation instances.
+$$$$
+
+MolecularGraphIOManager.numOutputHandlers
+\brief The number of registered Chem.MolecularGraphOutputHandler implementation instances.
+$$$$
+
+# ---
+
+ReactionIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Chem.ReactionInputHandler implementation instances.
+$$$$
+
+ReactionIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Chem.ReactionOutputHandler implementation instances.
+$$$$
+
+ReactionIOManager.getInputHandlers
+\brief Returns the sequence of registered Chem.ReactionInputHandler implementation instances.
+\return The sequence of registered Chem.ReactionInputHandler implementation instances.
+$$$$
+
+ReactionIOManager.getOutputHandlers
+\brief Returns the sequence of registered Chem.ReactionOutputHandler implementation instances.
+\return The sequence of registered Chem.ReactionOutputHandler implementation instances.
+$$$$
+
+ReactionIOManager.inputHandlers
+\brief The sequence of registered Chem.ReactionInputHandler implementation instances.
+$$$$
+
+ReactionIOManager.outputHandlers
+\brief The sequence of registered Chem.ReactionOutputHandler implementation instances.
+$$$$
+
+ReactionIOManager.numInputHandlers
+\brief The number of registered Chem.ReactionInputHandler implementation instances.
+$$$$
+
+ReactionIOManager.numOutputHandlers
+\brief The number of registered Chem.ReactionOutputHandler implementation instances.
 $$$$
 
 #

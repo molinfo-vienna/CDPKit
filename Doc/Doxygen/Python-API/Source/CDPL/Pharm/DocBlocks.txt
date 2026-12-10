@@ -1,3 +1,73 @@
+PharmacophoreIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.getInputHandlers
+\brief Returns the sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+\return The sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.getOutputHandlers
+\brief Returns the sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+\return The sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.inputHandlers
+\brief The sequence of registered Pharm.PharmacophoreInputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.outputHandlers
+\brief The sequence of registered Pharm.PharmacophoreOutputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.numInputHandlers
+\brief The number of registered Pharm.PharmacophoreInputHandler implementation instances.
+$$$$
+
+PharmacophoreIOManager.numOutputHandlers
+\brief The number of registered Pharm.PharmacophoreOutputHandler implementation instances.
+$$$$
+
+# ---
+
+FeatureContainerIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Pharm.FeatureContainerInputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Pharm.FeatureContainerOutputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.getInputHandlers
+\brief Returns the sequence of registered Pharm.FeatureContainerInputHandler implementation instances.
+\return The sequence of registered Pharm.FeatureContainerInputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.getOutputHandlers
+\brief Returns the sequence of registered Pharm.FeatureContainerOutputHandler implementation instances.
+\return The sequence of registered Pharm.FeatureContainerOutputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.inputHandlers
+\brief The sequence of registered Pharm.FeatureContainerInputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.outputHandlers
+\brief The sequence of registered Pharm.FeatureContainerOutputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.numInputHandlers
+\brief The number of registered Pharm.FeatureContainerInputHandler implementation instances.
+$$$$
+
+FeatureContainerIOManager.numOutputHandlers
+\brief The number of registered Pharm.FeatureContainerOutputHandler implementation instances.
+$$$$
+
 #
 # --- Unresolved property getter/setter functions ---
 #

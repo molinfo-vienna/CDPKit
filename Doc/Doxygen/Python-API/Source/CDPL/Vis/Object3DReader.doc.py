@@ -27,42 +27,62 @@
 class Object3DReader(Object3DReaderBase):
 
     ##
-    # \brief Contructs the \c Object3DReader instance.
-    # \param file_name 
-    # \param mode 
+    # \brief Constructs a <tt>Object3DReader</tt> instance for the file <em>file_name</em> deducing the input format from its name.
+    # 
+    # \param file_name The input file path.
+    # \param mode The flags specifying the file open mode.
+    # 
+    # \throw Base.IOError if no input handler for the file extension is registered.
     # 
     def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Contructs the \c Object3DReader instance.
-    # \param file_name 
-    # \param fmt_str 
-    # \param mode 
+    # \brief Constructs a <tt>Object3DReader</tt> instance for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
+    # 
+    # \param file_name The input file path.
+    # \param fmt_str The format identifier (e.g. the file extension associated with the format).
+    # \param mode The flags specifying the file open mode.
+    # 
+    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
     def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Contructs the \c Object3DReader instance.
-    # \param file_name 
-    # \param fmt 
-    # \param mode 
+    # \brief Constructs a <tt>Object3DReader</tt> instance for the file <em>file_name</em> using the format described by <em>fmt</em>.
+    # 
+    # \param file_name The input file path.
+    # \param fmt The Base.DataFormat instance describing the format.
+    # \param mode The flags specifying the file open mode.
+    # 
+    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
     def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Contructs the \c Object3DReader instance.
-    # \param is 
-    # \param fmt_str 
+    # \brief Constructs a <tt>Object3DReader</tt> instance for the input stream <em>is</em> using the format identified by the string <em>fmt_str</em>.
+    # 
+    # \param is The input stream providing the data.
+    # \param fmt_str The format identifier (e.g. the file extension associated with the format).
+    # 
+    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
     def __init__(is: Base.IStream, fmt_str: str) -> None: pass
 
     ##
-    # \brief Contructs the \c Object3DReader instance.
-    # \param is 
-    # \param fmt 
+    # \brief Constructs a <tt>Object3DReader</tt> instance for the input stream <em>is</em> using the format described by <em>fmt</em>.
+    # 
+    # \param is The input stream providing the data.
+    # \param fmt The Base.DataFormat instance describing the format.
+    # 
+    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
     def __init__(is: Base.IStream, fmt: Base.DataFormat) -> None: pass
 
+    ##
+    # \brief Returns the input data format descriptor.
+    # 
+    # \return The data format descriptor.
+    # 
     def getDataFormat() -> Base.DataFormat: pass
 
     dataFormat = property(getDataFormat)

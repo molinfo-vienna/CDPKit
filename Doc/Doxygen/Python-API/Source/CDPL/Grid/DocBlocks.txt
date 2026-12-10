@@ -1,1 +1,69 @@
- 
+DRegularGridIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Grid.DRegularGridInputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Grid.DRegularGridOutputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.getInputHandlers
+\brief Returns the sequence of registered Grid.DRegularGridInputHandler implementation instances.
+\return The sequence of registered Grid.DRegularGridInputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.getOutputHandlers
+\brief Returns the sequence of registered Grid.DRegularGridOutputHandler implementation instances.
+\return The sequence of registered Grid.DRegularGridOutputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.inputHandlers
+\brief The sequence of registered Grid.DRegularGridInputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.outputHandlers
+\brief The sequence of registered Grid.DRegularGridOutputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.numInputHandlers
+\brief The number of registered Grid.DRegularGridInputHandler implementation instances.
+$$$$
+
+DRegularGridIOManager.numOutputHandlers
+\brief The number of registered Grid.DRegularGridOutputHandler implementation instances.
+$$$$
+
+# ---
+
+DRegularGridSetIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Grid.DRegularGridSetInputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Grid.DRegularGridSetOutputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.getInputHandlers
+\brief Returns the sequence of registered Grid.DRegularGridSetInputHandler implementation instances.
+\return The sequence of registered Grid.DRegularGridSetInputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.getOutputHandlers
+\brief Returns the sequence of registered Grid.DRegularGridSetOutputHandler implementation instances.
+\return The sequence of registered Grid.DRegularGridSetOutputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.inputHandlers
+\brief The sequence of registered Grid.DRegularGridSetInputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.outputHandlers
+\brief The sequence of registered Grid.DRegularGridSetOutputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.numInputHandlers
+\brief The number of registered Grid.DRegularGridSetInputHandler implementation instances.
+$$$$
+
+DRegularGridSetIOManager.numOutputHandlers
+\brief The number of registered Grid.DRegularGridSetOutputHandler implementation instances.
+$$$$

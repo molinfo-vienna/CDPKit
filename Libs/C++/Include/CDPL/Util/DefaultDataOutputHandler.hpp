@@ -79,7 +79,7 @@ namespace CDPL
 
             /**
              * \brief Creates a writer that writes to the file \a file_name (opened in mode \a mode).
-             * \param file_name The path of the output file.
+             * \param file_name The output file path.
              * \param mode The open mode of the underlying file stream.
              * \return A shared pointer to a freshly constructed Util::FileDataWriter wrapping a \a WriterImpl.
              */

@@ -99,7 +99,7 @@ class ScreeningSettings(Boost.Python.instance):
     ##
     # \brief A static instance with default-initialized values.
     # 
-    DEFAULT = _HIDDEN_VALUE_
+    DEFAULT = <CDPL.Shape.ScreeningSettings object>
 
     ##
     # \brief Sentinel value (NaN) used to disable the score cutoff.

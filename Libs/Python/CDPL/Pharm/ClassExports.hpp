@@ -43,7 +43,9 @@ namespace CDPLPythonPharm
 
     void exportPharmacophoreReader();
     void exportFeatureContainerWriter();
+    void exportPharmacophoreOutputHandler();
     void exportPharmacophoreInputHandler();
+    void exportFeatureContainerInputHandler();
     void exportFeatureContainerOutputHandler();
     void exportPharmacophoreIOManager();
     void exportFeatureContainerIOManager();

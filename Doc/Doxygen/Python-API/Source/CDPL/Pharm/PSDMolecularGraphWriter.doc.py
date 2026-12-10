@@ -33,6 +33,6 @@ class PSDMolecularGraphWriter(Chem.MolecularGraphWriterBase):
     ##
     # \brief Constructs a <tt>PSDMolecularGraphWriter</tt> instance that will write the molecular graph data to the output file <em>file_name</em>.
     # 
-    # \param file_name The output file to write to.
+    # \param file_name The output file path.
     # 
     def __init__(file_name: str) -> None: pass

@@ -78,6 +78,7 @@ BOOST_PYTHON_MODULE(_vis)
     exportFeatureContainerObject3DFactory();
     exportObject3DReader();
     exportObject3DWriter();
+    exportObject3DIOManager();
     exportObject3DInputHandler();
     exportObject3DOutputHandler();
     exportSTLObject3DWriter();

@@ -27,37 +27,37 @@ class ConformerGeneratorSettings(Boost.Python.instance):
     ##
     # \brief Instance providing configuration parameter default values.
     # 
-    DEFAULT = _HIDDEN_VALUE_
+    DEFAULT = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a small, diversity-optimized conformer ensemble.
     # 
-    SMALL_SET_DIVERSE = _HIDDEN_VALUE_
+    SMALL_SET_DIVERSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a medium-sized, diversity-optimized conformer ensemble.
     # 
-    MEDIUM_SET_DIVERSE = _HIDDEN_VALUE_
+    MEDIUM_SET_DIVERSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a large, diversity-optimized conformer ensemble.
     # 
-    LARGE_SET_DIVERSE = _HIDDEN_VALUE_
+    LARGE_SET_DIVERSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a small, dense conformer ensemble (tight RMSD threshold).
     # 
-    SMALL_SET_DENSE = _HIDDEN_VALUE_
+    SMALL_SET_DENSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a medium-sized, dense conformer ensemble (tight RMSD threshold).
     # 
-    MEDIUM_SET_DENSE = _HIDDEN_VALUE_
+    MEDIUM_SET_DENSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Preset producing a large, dense conformer ensemble (tight RMSD threshold).
     # 
-    LARGE_SET_DENSE = _HIDDEN_VALUE_
+    LARGE_SET_DENSE = <CDPL.ConfGen.ConformerGeneratorSettings object>
 
     ##
     # \brief Constructs the <tt>ConformerGeneratorSettings</tt> instance with default configuration parameter values.

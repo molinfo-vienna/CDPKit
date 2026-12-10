@@ -25,9 +25,9 @@
 class DRegularGridSetWriter(DRegularGridSetWriterBase):
 
     ##
-    # \brief Constructs a <tt>MultiFormatDataWriter</tt> that opens <em>file_name</em> and deduces the output format from its name.
+    # \brief Constructs a <tt>DRegularGridSetWriter</tt> instance for the file <em>file_name</em> deducing the output format from its name.
     # 
-    # \param file_name The output-file name.
+    # \param file_name The output file path.
     # \param mode The open mode of the underlying file stream.
     # 
     # \throw Base.IOError if no matching output handler was found.
@@ -35,10 +35,10 @@ class DRegularGridSetWriter(DRegularGridSetWriterBase):
     def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>MultiFormatDataWriter</tt> that opens <em>file_name</em> and uses the output handler matching the file-extension/format name <em>fmt_str</em>.
+    # \brief Constructs a <tt>DRegularGridSetWriter</tt> instance for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
     # 
-    # \param file_name The output-file name.
-    # \param fmt_str A file-extension or format name resolvable via Base.DataIOManager.
+    # \param file_name The output file path.
+    # \param fmt_str The format identifier (e.g. the file extension associated with the format).
     # \param mode The open mode of the underlying file stream.
     # 
     # \throw Base.IOError if no matching output handler was found.
@@ -46,10 +46,10 @@ class DRegularGridSetWriter(DRegularGridSetWriterBase):
     def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>MultiFormatDataWriter</tt> that opens <em>file_name</em> and uses the output handler matching the Base.DataFormat <em>fmt</em>.
+    # \brief Constructs a <tt>DRegularGridSetWriter</tt> instance for the file <em>file_name</em> using the format described by <em>fmt</em>.
     # 
-    # \param file_name The output-file name.
-    # \param fmt The output format identifier.
+    # \param file_name The output file path.
+    # \param fmt The Base.DataFormat instance describing the format.
     # \param mode The open mode of the underlying file stream.
     # 
     # \throw Base.IOError if no matching output handler was found.
@@ -57,29 +57,29 @@ class DRegularGridSetWriter(DRegularGridSetWriterBase):
     def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>MultiFormatDataWriter</tt> that wraps <em>ios</em> and uses the output handler matching the file-extension/format name <em>fmt_str</em>.
+    # \brief Constructs a <tt>DRegularGridSetWriter</tt> instance that wraps <em>ios</em> using the format identified by the string <em>fmt_str</em>.
     # 
     # \param ios The output stream to wrap.
-    # \param fmt_str A file-extension or format name resolvable via Base.DataIOManager.
+    # \param fmt_str The format identifier (e.g. the file extension associated with the format).
     # 
     # \throw Base.IOError if no matching output handler was found.
     # 
     def __init__(ios: Base.IOStream, fmt_str: str) -> None: pass
 
     ##
-    # \brief Constructs a <tt>MultiFormatDataWriter</tt> that wraps <em>ios</em> and uses the output handler matching the Base.DataFormat <em>fmt</em>.
+    # \brief Constructs a <tt>DRegularGridSetWriter</tt> instance that wraps <em>ios</em> using the format described by <em>fmt</em>.
     # 
     # \param ios The output stream to wrap.
-    # \param fmt The output format identifier.
+    # \param fmt The Base.DataFormat instance describing the format.
     # 
     # \throw Base.IOError if no matching output handler was found.
     # 
     def __init__(ios: Base.IOStream, fmt: Base.DataFormat) -> None: pass
 
     ##
-    # \brief Returns the data format actually used by the wrapped output handler.
+    # \brief Returns the output data format descriptor.
     # 
-    # \return The resolved Base.DataFormat.
+    # \return The data format descriptor.
     # 
     def getDataFormat() -> Base.DataFormat: pass
 

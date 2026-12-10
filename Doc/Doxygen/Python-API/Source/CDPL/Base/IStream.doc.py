@@ -27,7 +27,7 @@ class IStream(Boost.Python.instance):
     ##
     # \brief The standard input stream of the current process.
     # 
-    STD_IN = _HIDDEN_VALUE_
+    STD_IN = <CDPL.Base.IStream object>
 
     ##
     # \brief Returns the numeric identifier (ID) of the wrapped C++ class instance.

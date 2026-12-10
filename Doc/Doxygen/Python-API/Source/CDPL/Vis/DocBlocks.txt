@@ -1,3 +1,37 @@
+Object3DIOManager.InputHandlerSequence^
+\brief Mutable sequence of registered Vis.Object3DInputHandler implementation instances.
+$$$$
+
+Object3DIOManager.OutputHandlerSequence^
+\brief Mutable sequence of registered Vis.Object3DOutputHandler implementation instances.
+$$$$
+
+Object3DIOManager.getInputHandlers
+\brief Returns the sequence of registered Vis.Object3DInputHandler implementation instances.
+\return The sequence of registered Vis.Object3DInputHandler implementation instances.
+$$$$
+
+Object3DIOManager.getOutputHandlers
+\brief Returns the sequence of registered Vis.Object3DOutputHandler implementation instances.
+\return The sequence of registered Vis.Object3DOutputHandler implementation instances.
+$$$$
+
+Object3DIOManager.inputHandlers
+\brief The sequence of registered Vis.Object3DInputHandler implementation instances.
+$$$$
+
+Object3DIOManager.outputHandlers
+\brief The sequence of registered Vis.Object3DOutputHandler implementation instances.
+$$$$
+
+Object3DIOManager.numInputHandlers
+\brief The number of registered Vis.Object3DInputHandler implementation instances.
+$$$$
+
+Object3DIOManager.numOutputHandlers
+\brief The number of registered Vis.Object3DOutputHandler implementation instances.
+$$$$
+
 #
 # --- Unresolved property getter/setter functions ---
 #

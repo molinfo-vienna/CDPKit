@@ -45,7 +45,9 @@ set(pharm_MOD_SRCS
     PharmacophoreIOManagerExport.cpp 
     PharmacophoreReaderExport.cpp 
     FeatureContainerWriterExport.cpp 
-    PharmacophoreInputHandlerExport.cpp 
+    PharmacophoreInputHandlerExport.cpp
+    PharmacophoreOutputHandlerExport.cpp
+    FeatureContainerInputHandlerExport.cpp 
     FeatureContainerOutputHandlerExport.cpp 
  
     CDFPharmacophoreInputHandlerExport.cpp 

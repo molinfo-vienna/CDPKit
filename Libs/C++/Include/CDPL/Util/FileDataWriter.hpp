@@ -58,7 +58,7 @@ namespace CDPL
             /**
              * \brief Constructs a \c %FileDataWriter instance that opens the file \a file_name in the given mode and
              *        forwards all write operations to a freshly constructed \a WriterImpl wrapping the file stream.
-             * \param file_name The path of the output file to open.
+             * \param file_name The output file path.
              * \param mode The open mode of the underlying \c std::fstream.
              * \throw Base::IOError if the file could not be opened.
              */

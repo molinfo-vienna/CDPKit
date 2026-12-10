@@ -27,7 +27,7 @@ class StructureGeneratorSettings(Boost.Python.instance):
     ##
     # \brief A static instance providing configuration parameter default values.
     # 
-    DEFAULT = _HIDDEN_VALUE_
+    DEFAULT = <CDPL.ConfGen.StructureGeneratorSettings object>
 
     ##
     # \brief Constructs the <tt>StructureGeneratorSettings</tt> instance with default configuration parameter values.

@@ -47,7 +47,9 @@ BOOST_PYTHON_MODULE(_pharm)
 
     exportPharmacophoreReader();
     exportFeatureContainerWriter();
+    exportPharmacophoreOutputHandler();
     exportPharmacophoreInputHandler();
+    exportFeatureContainerInputHandler();
     exportFeatureContainerOutputHandler();
     exportPharmacophoreIOManager();
     exportFeatureContainerIOManager();
