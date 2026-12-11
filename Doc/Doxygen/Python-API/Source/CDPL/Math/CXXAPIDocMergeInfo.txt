@@ -1,6 +1,19 @@
 #
 # --- General doc block string replacements ---
 #
+a mutable proxy reference to the § the
+A mutable proxy reference to the § The
+A mutable proxy reference (creates a stored entry on first assignment). § The stored value, or the zero element if no entry exists.
+' (via its stored closure)' §
+as an expression template node § as an expression object
+An expression template node § An expression object
+A reference to the component. § The value of the component.
+A mutable reference to the component. § The value of the component.
+A reference to the underlying element § The value of the element
+A mutable reference to the underlying element § The value of the element
+A <tt>const</tt> reference to <em>C § The value of <em>C
+A mutable reference to <em>C § The value of <em>C
+A reference to the wrapped matrix closure § The wrapped matrix
 
 #
 # --- General method name replacements ---

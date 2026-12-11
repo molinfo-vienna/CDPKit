@@ -26,9 +26,9 @@
 # 
 # From the <tt>MolecularGraphReaderBase</tt> interface point of view, the data source is organized as an array of logical data records. Each record is addressed by a zero-based sequential record index and contains the data for exactly <em>one</em> data object. The total number of available data records (which is equal to the maximum record index plus <em>1</em>) can be queried by the method getNumRecords().
 # 
-# Similar to low-level file I/O, data records may either be read in a sequential or in a random access manner. For sequential access the method read(mol: MolecularGraph) is provided which will read the data record at the 'current' record index (similar to a file reference). The current record index is accessible by the method getRecordIndex() and can be modified using the method setRecordIndex() (similar to a seek operation).
+# Similar to low-level file I/O, data records may either be read in a sequential or in a random access manner. For sequential access the method read() is provided which will read the data record at the 'current' record index (similar to a file reference). The current record index is accessible by the method getRecordIndex() and can be modified using the method setRecordIndex() (similar to a seek operation).
 # 
-# For reading data records in a random access manner, the method read(std::size_t idx, mol: MolecularGraph) is available. In contrast to the former read() method, this method expects the index of the record to read as the first argument.
+# For reading data records in a random access manner a special read() method version is provided that expects the index of the record to read as the first argument.
 # 
 # If a read() (or skip()) operation was successful, the current record index is updated to point to the record immediately following the just read (or skipped) data record. If an operation fails, the reader instance is set into an error state that can be queried by the special methods \__bool\__() and \__nonzero\__(). Additionally, a <tt>MolecularGraphReaderBase</tt> implementation may decide to throw an exception of type Base.IOError to report the error condition.
 # 
@@ -42,7 +42,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     ##
     # \brief Reads the data record at the current record index and stores the read data in <em>molgraph</em>.
     # 
-    # If the read operation was successful, the record index is incremented by <em>1</em>.
+    # If the read operation was successful the record index is incremented by <em>1</em>.
     # 
     # \param molgraph The MolecularGraph object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>molgraph</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
@@ -56,7 +56,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     ##
     # \brief Reads the data record at index <em>idx</em> and stores the read data in <em>molgraph</em>.
     # 
-    # If the read operation was successful, the record index is set to <em>idx + 1</em>.
+    # If the read operation was successful the record index is set to <em>idx + 1</em>.
     # 
     # \param idx The zero-based index of the data record to read.
     # \param molgraph The MolecularGraph object storing the read data.
@@ -71,7 +71,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     ##
     # \brief Skips the data record at the current record index.
     # 
-    # If the operation was successful, the record index is incremented by <em>1</em>.
+    # If the operation was successful the record index is incremented by <em>1</em>.
     # 
     # \return \a self. 
     # 
@@ -125,7 +125,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     # 
     # This special method allows to write expressions like: 
     # \code
-    # if not reader: ... 
+    # if reader: ... 
     # if reader.read(...): ...
     # \endcode
     # 

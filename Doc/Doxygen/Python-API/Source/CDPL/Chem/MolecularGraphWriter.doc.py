@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for molecule data in any supported format.
+# \brief Writer for Chem.MolecularGraph data in any supported format.
 # 
 class MolecularGraphWriter(MolecularGraphWriterBase):
 

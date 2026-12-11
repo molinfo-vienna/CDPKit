@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for molecule data in any supported format.
+# \brief Reader for Chem.Molecule data in any supported format.
 # 
 class MoleculeReader(MoleculeReaderBase):
 

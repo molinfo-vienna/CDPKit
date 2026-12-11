@@ -11,6 +11,11 @@ A pointer to a § The
 #
 # --- CDPL.Chem package ---
 #
+Chem.Molecule.remove § Chem.Molecule.remove
+<tt>this != &molgraph</tt> § \c self is not identical with \a molgraph
+
+# ---
+
 Chem.MoleculeReaderBase § Base.DataReader
 DataReader § MoleculeReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.Molecule
@@ -35,7 +40,7 @@ DataReader § MolecularGraphReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
 of a given type § of type Chem.MolecularGraph
 operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
-DataType& obj § mol: MolecularGraph
+DataType& obj § molgraph: MolecularGraph
  , the method read(std::size_t idx, molgraph: MolecularGraph) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
 read(molgraph: MolecularGraph) § read()
 

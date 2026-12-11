@@ -41,45 +41,49 @@ namespace CDPL
     {
 
         /**
-         * \brief RAII helper that deletes a file when the \c %FileRemover instance goes out of scope (unless released
-         *        beforehand). Useful for guaranteeing the cleanup of temporary files.
+         * \brief Helper that removes a file when the \c %FileRemover instance goes out of scope (unless released
+         *        beforehand).
+         *
+         * Useful for guaranteeing the cleanup of temporary files.
          */
         class CDPL_UTIL_API FileRemover
         {
 
           public:
             /**
-             * \brief Constructs a \c %FileRemover guarding the file at \a path.
-             * \param path The file-system path of the file to remove on destruction.
+             * \brief Constructs a \c %FileRemover instance for the file at \a path.
+             * \param path The path to the file.
              */
             FileRemover(const std::string& path):
                 path(path) {}
 
             /**
-             * \brief Destructor. Removes the file at the currently held path unless release() has been called.
+             * \brief Destructor.
+             *
+             * Removes the file at the currently set path unless release() has been called.
              */
             ~FileRemover();
 
             /**
-             * \brief Returns the file-system path currently guarded by the \c %FileRemover.
-             * \return A \c const reference to the file-system path.
+             * \brief Returns the currently set file path.
+             * \return The currently set file path.
              */
             const std::string& getPath() const;
 
             /**
-             * \brief Replaces the currently held path with \a new_path and removes the previously held file immediately.
-             * \param new_path The new file-system path to guard.
+             * \brief Replaces the currently set file path with \a new_path and removes the previous file immediately.
+             * \param new_path The new file path.
              */
             void reset(const std::string& new_path);
 
             /**
-             * \brief Releases the \c %FileRemover from its current path so that the file will not be removed on destruction.
+             * \brief Releases the file at the currently set path so that the file will not be removed on destruction.
              */
             void release();
 
             /**
-             * \brief Move-style assignment: takes over the path held by \a rhs and releases \a rhs.
-             * \param rhs The \c %FileRemover to take over from.
+             * \brief Takes over the file path held by \a rhs and releases \a rhs.
+             * \param rhs The \c %FileRemover instance to move.
              * \return A reference to itself.
              */
             FileRemover& operator=(FileRemover& rhs);

@@ -27,7 +27,7 @@
 class Molecule(MolecularGraph):
 
     ##
-    # \brief Sequence of Chem.Atom objects.
+    # \brief Mutable sequence of Chem.Atom objects.
     # 
     class AtomSequence(Boost.Python.instance):
 
@@ -70,7 +70,7 @@ class Molecule(MolecularGraph):
         def __contains__(atom: Atom) -> bool: pass
 
     ##
-    # \brief Sequence of Chem.Bond objects.
+    # \brief Mutable sequence of Chem.Bond objects.
     # 
     class BondSequence(Boost.Python.instance):
 
@@ -218,7 +218,7 @@ class Molecule(MolecularGraph):
     # 
     # \param molgraph The molecular graph specifying the atoms and bonds to remove.
     # 
-    # \note Does not affect any properties if <tt>this != &molgraph</tt>.
+    # \note Does not affect any properties if \c self is not identical with \a molgraph.
     # 
     def remove(molgraph: MolecularGraph) -> None: pass
 

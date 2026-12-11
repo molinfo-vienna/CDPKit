@@ -86,7 +86,7 @@ namespace CDPL
             /**
              * \brief Reads the data record at the current record index and stores the read data in \a obj.
              *
-             * If the read operation was successful, the record index is incremented by \e 1.
+             * If the read operation was successful the record index is incremented by \e 1.
              *
              * \param obj The object storing the read data.
              * \param overwrite Specifies whether any existing data in \a obj shall be replaced by the
@@ -100,7 +100,7 @@ namespace CDPL
             /**
              * \brief Reads the data record at index \a idx and stores the read data in \a obj.
              *
-             * If the read operation was successful, the record index is set to <em>idx + 1</em>.
+             * If the read operation was successful the record index is set to <em>idx + 1</em>.
              *
              * \param idx The zero-based index of the data record to read.
              * \param obj The object storing the read data.
@@ -116,7 +116,7 @@ namespace CDPL
             /**
              * \brief Skips the data record at the current record index.
              *
-             * If the operation was successful, the record index is incremented by \e 1.
+             * If the operation was successful the record index is incremented by \e 1.
              *
              * \return A reference to itself.
              * \throw Base::IOError if an I/O error occurred.

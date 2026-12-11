@@ -41,7 +41,7 @@ namespace CDPL
         class Reaction;
 
         /**
-         * \brief Reader for reaction data in any supported format.
+         * \brief Reader for Chem::Reaction data in any supported format.
          */
         typedef Util::MultiFormatDataReader<Reaction> ReactionReader;
 

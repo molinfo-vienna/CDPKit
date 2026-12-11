@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for pharmacophore data in any supported format.
+# \brief Writer for Pharm.FeatureContainer data in any supported format.
 # 
 class FeatureContainerWriter(FeatureContainerWriterBase):
 

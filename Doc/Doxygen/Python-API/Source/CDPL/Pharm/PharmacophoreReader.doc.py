@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for pharmacophore data in any supported format.
+# \brief Reader for Pharm.Pharmacophore data in any supported format.
 # 
 class PharmacophoreReader(PharmacophoreReaderBase):
 

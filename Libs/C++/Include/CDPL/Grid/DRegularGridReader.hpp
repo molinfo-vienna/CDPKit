@@ -40,7 +40,7 @@ namespace CDPL
     {
 
         /**
-         * \brief Reader for regular spatial grid data of type Grid::DRegularGrid in any supported format.
+         * \brief Reader for Grid::DRegularGrid data in any supported format.
          */
         typedef Util::MultiFormatDataReader<DRegularGrid> DRegularGridReader;
 

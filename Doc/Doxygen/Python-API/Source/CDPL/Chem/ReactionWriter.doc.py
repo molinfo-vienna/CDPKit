@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Writer for reaction data in any supported format.
+# \brief Writer for Chem.Reaction data in any supported format.
 # 
 class ReactionWriter(ReactionWriterBase):
 

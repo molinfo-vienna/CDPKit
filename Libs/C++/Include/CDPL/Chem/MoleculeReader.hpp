@@ -41,7 +41,7 @@ namespace CDPL
         class Molecule;
 
         /**
-         * \brief Reader for molecule data in any supported format.
+         * \brief Reader for Chem::Molecule data in any supported format.
          */
         typedef Util::MultiFormatDataReader<Molecule> MoleculeReader;
 

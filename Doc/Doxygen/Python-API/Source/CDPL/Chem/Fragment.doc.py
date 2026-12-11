@@ -29,7 +29,7 @@
 class Fragment(MolecularGraph):
 
     ##
-    # \brief Sequence of Chem.Atom objects.
+    # \brief Mutable sequence of Chem.Atom objects.
     # 
     class AtomSequence(Boost.Python.instance):
 
@@ -72,7 +72,7 @@ class Fragment(MolecularGraph):
         def __contains__(atom: Atom) -> bool: pass
 
     ##
-    # \brief Sequence of Chem.Bond objects.
+    # \brief Mutable sequence of Chem.Bond objects.
     # 
     class BondSequence(Boost.Python.instance):
 

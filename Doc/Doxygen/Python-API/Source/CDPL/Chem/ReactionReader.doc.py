@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Reader for reaction data in any supported format.
+# \brief Reader for Chem.Reaction data in any supported format.
 # 
 class ReactionReader(ReactionReaderBase):
 

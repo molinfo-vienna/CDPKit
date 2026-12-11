@@ -40,7 +40,7 @@ namespace CDPL
     {
 
         /**
-         * \brief Writer for regular spatial grid set data of type Grid::DRegularGridSet in any supported format.
+         * \brief Writer for Grid::DRegularGridSet data in any supported format.
          */
         typedef Util::MultiFormatDataWriter<DRegularGridSet> DRegularGridSetWriter;
 

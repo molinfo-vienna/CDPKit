@@ -42,7 +42,7 @@ class ReactionReaderBase(Base.DataIOBase):
     ##
     # \brief Reads the data record at the current record index and stores the read data in <em>rxn</em>.
     # 
-    # If the read operation was successful, the record index is incremented by <em>1</em>.
+    # If the read operation was successful the record index is incremented by <em>1</em>.
     # 
     # \param rxn The Reaction object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>rxn</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
@@ -56,7 +56,7 @@ class ReactionReaderBase(Base.DataIOBase):
     ##
     # \brief Reads the data record at index <em>idx</em> and stores the read data in <em>rxn</em>.
     # 
-    # If the read operation was successful, the record index is set to <em>idx + 1</em>.
+    # If the read operation was successful the record index is set to <em>idx + 1</em>.
     # 
     # \param idx The zero-based index of the data record to read.
     # \param rxn The Reaction object storing the read data.
@@ -71,7 +71,7 @@ class ReactionReaderBase(Base.DataIOBase):
     ##
     # \brief Skips the data record at the current record index.
     # 
-    # If the operation was successful, the record index is incremented by <em>1</em>.
+    # If the operation was successful the record index is incremented by <em>1</em>.
     # 
     # \return \a self. 
     # 
@@ -125,7 +125,7 @@ class ReactionReaderBase(Base.DataIOBase):
     # 
     # This special method allows to write expressions like: 
     # \code
-    # if not reader: ... 
+    # if reader: ... 
     # if reader.read(...): ...
     # \endcode
     # 

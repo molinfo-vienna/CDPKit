@@ -28,31 +28,18 @@ namespace § class
 A reference to itself. § \a self.
 A reference to the element. § The value of the element.
 A mutable reference to the element. § The value of the element.
-A reference to the component. § The value of the component.
-A mutable reference to the component. § The value of the component.
-A reference to the underlying element § The value of the element
-A mutable reference to the underlying element § The value of the element
-A reference to <em>C § The value of <em>C
-A mutable reference to <em>C § The value of <em>C
-A reference to the wrapped matrix closure § The wrapped matrix
 a reference to the § the
 A reference to the § The
 A smart reference to the § The
 A shared reference to the § The
 A mutable reference to the § The
 a mutable reference to the § the
-a mutable proxy reference to the § the
-A mutable proxy reference to the § The
-A mutable proxy reference (creates a stored entry on first assignment). § The stored value, or the zero element if no entry exists.
 int idx § idx: int
 Base class § %Base class
 ' Any ' § ' %Any '
 '\nAny ' § '\n%Any '
 ' Atom ' § ' %Atom '
 <em>CDPL</em> § <em>%CDPL</em>
-' (via its stored closure)' §
-as an expression template node § as an expression object
-An expression template node § An expression object
 equivalent to __getitem__(std::size_t) § equivalent to __getitem__()
 __ § \__
 __() const § __()
@@ -84,7 +71,7 @@ CDPL.*ReaderBase.__nonzero__() § CDPL.Base.DataReader.operator const void *()
 Returns a reference whose value indicates § Returns a boolean indicating
 The operator § This special method
 /* FIXME! */\n §
-if (reader) { § if not reader:
+if (reader) { § if reader:
 if (reader.read(...)) { § if reader.read(...):
 A non-<em>None</em> reference if the reader is in a good state, <tt>None</tt> otherwise § \c True if the reader is in a good state, and \c False otherwise
 \see operator!() §
@@ -106,7 +93,7 @@ CDPL.*WriterBase.__nonzero__() § CDPL.Base.DataWriter.operator const void *()
 Returns a reference whose value indicates § Returns a boolean indicating
 The operator § This special method
 /* FIXME! */\n §
-if (writer) { § if not writer:
+if (writer) { § if writer:
 if (writer.write(...)) { § if writer.write(...):
 A non-<em>None</em> reference if the writer is in a good state, <tt>None</tt> otherwise § \c True if the writer is in a good state, and \c False otherwise
 \see operator!() §

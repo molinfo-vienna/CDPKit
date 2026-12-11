@@ -1,5 +1,13 @@
+Fragment.AtomSequence^ % Molecule.AtomSequence^
+\brief Mutable sequence of Chem.Atom objects.
+$$$$
+
 AtomSequence^
 \brief Sequence of Chem.Atom objects.
+$$$$
+
+Fragment.BondSequence^ % Molecule.BondSequence^
+\brief Mutable sequence of Chem.Bond objects.
 $$$$
 
 BondSequence^

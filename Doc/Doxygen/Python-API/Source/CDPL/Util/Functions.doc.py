@@ -22,8 +22,8 @@
 ##
 # \brief Tells whether <em>path1</em> and <em>path2</em> refer to the same file (after resolving symlinks and case-insensitivity rules of the underlying file system).
 # 
-# \param path1 The first file-system path.
-# \param path2 The second file-system path.
+# \param path1 The first file path.
+# \param path2 The second file path.
 # 
 # \return <tt>True</tt> if both paths resolve to the same file, and <tt>False</tt> otherwise.
 # 
@@ -32,7 +32,7 @@ def checkIfSameFile(path1: str, path2: str) -> bool: pass
 ##
 # \brief Tells whether the file at <em>path</em> exists.
 # 
-# \param path The file-system path to test.
+# \param path The path to the file.
 # 
 # \return <tt>True</tt> if the file exists, and <tt>False</tt> otherwise.
 # 
@@ -69,6 +69,6 @@ def forEach(seq: object, func: object) -> None: pass
 # \param dir The directory in which to place the file (an empty string selects the platform's temporary directory).
 # \param ptn The Boost-filesystem-style randomization pattern for the basename (<tt>%</tt> characters are replaced with random hex digits).
 # 
-# \return The generated unique file-system path.
+# \return The generated unique temporary file path.
 # 
 def genCheckedTempFilePath(dir: str = '', ptn: str = '%%%%-%%%%-%%%%-%%%%') -> str: pass
