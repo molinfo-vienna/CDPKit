@@ -63,12 +63,12 @@ namespace CDPL
             constexpr unsigned int O_UREA = 3;
 
             /**
-             * \brief Barbituric-acid oxygen acceptor.
+             * \brief Barbituric acid oxygen acceptor.
              */
             constexpr unsigned int O_BARBITURIC_ACID = 4;
 
             /**
-             * \brief Uric-acid oxygen acceptor.
+             * \brief Uric acid oxygen acceptor.
              */
             constexpr unsigned int O_URIC_ACID = 5;
 
@@ -88,7 +88,7 @@ namespace CDPL
             constexpr unsigned int O_N_OXIDE = 8;
 
             /**
-             * \brief Carboxylic-acid oxygen acceptor.
+             * \brief Carboxylic acid oxygen acceptor.
              */
             constexpr unsigned int O_ACID = 9;
 
@@ -108,7 +108,7 @@ namespace CDPL
             constexpr unsigned int O_NITRO = 12;
 
             /**
-             * \brief Selenium-oxide oxygen acceptor.
+             * \brief Selenium oxide oxygen acceptor.
              */
             constexpr unsigned int O_SELEN_OXIDE = 13;
 
@@ -138,12 +138,12 @@ namespace CDPL
             constexpr unsigned int N_DIAMINE = 18;
 
             /**
-             * \brief Mono-/di-nitro-aniline nitrogen acceptor.
+             * \brief Mono-/di-nitro aniline nitrogen acceptor.
              */
             constexpr unsigned int N_MONO_DI_NITRO_ANILINE = 19;
 
             /**
-             * \brief Tri-nitro-aniline nitrogen acceptor.
+             * \brief Tri-nitro aniline nitrogen acceptor.
              */
             constexpr unsigned int N_TRI_NITRO_ANILINE = 20;
 

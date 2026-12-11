@@ -45,12 +45,12 @@ class HBondAcceptorAtomType(Boost.Python.instance):
     O_UREA = 3
 
     ##
-    # \brief Barbituric-acid oxygen acceptor.
+    # \brief Barbituric acid oxygen acceptor.
     # 
     O_BARBITURIC_ACID = 4
 
     ##
-    # \brief Uric-acid oxygen acceptor.
+    # \brief Uric acid oxygen acceptor.
     # 
     O_URIC_ACID = 5
 
@@ -70,7 +70,7 @@ class HBondAcceptorAtomType(Boost.Python.instance):
     O_N_OXIDE = 8
 
     ##
-    # \brief Carboxylic-acid oxygen acceptor.
+    # \brief Carboxylic acid oxygen acceptor.
     # 
     O_ACID = 9
 
@@ -90,7 +90,7 @@ class HBondAcceptorAtomType(Boost.Python.instance):
     O_NITRO = 12
 
     ##
-    # \brief Selenium-oxide oxygen acceptor.
+    # \brief Selenium oxide oxygen acceptor.
     # 
     O_SELEN_OXIDE = 13
 
@@ -120,12 +120,12 @@ class HBondAcceptorAtomType(Boost.Python.instance):
     N_DIAMINE = 18
 
     ##
-    # \brief Mono-/di-nitro-aniline nitrogen acceptor.
+    # \brief Mono-/di-nitro aniline nitrogen acceptor.
     # 
     N_MONO_DI_NITRO_ANILINE = 19
 
     ##
-    # \brief Tri-nitro-aniline nitrogen acceptor.
+    # \brief Tri-nitro aniline nitrogen acceptor.
     # 
     N_TRI_NITRO_ANILINE = 20
 

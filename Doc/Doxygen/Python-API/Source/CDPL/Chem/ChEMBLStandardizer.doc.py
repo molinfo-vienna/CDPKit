@@ -57,7 +57,7 @@ class ChEMBLStandardizer(Boost.Python.instance):
         BONDS_KEKULIZED = 8
 
         ##
-        # \brief Functional-group structure normalizations were applied.
+        # \brief Functional group structure normalizations were applied.
         # 
         STRUCTURE_NORMALIZED = 16
 

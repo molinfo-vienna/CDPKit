@@ -25,23 +25,23 @@
 class DRegularGridSetReader(DRegularGridSetReaderBase):
 
     ##
-    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the file <em>file_name</em> deducing the input format from its name.
+    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the file <em>file_name</em> using the format deduced from the file name extension.
     # 
     # \param file_name The input file path.
-    # \param mode The flags specifying the file open mode.
+    # \param mode Flags specifying the file open mode.
     # 
     # \throw Base.IOError if no input handler for the file extension is registered.
     # 
     def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the file <em>file_name</em> using the format identified by <em>fmt_str</em>.
     # 
     # \param file_name The input file path.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
-    # \param mode The flags specifying the file open mode.
+    # \param mode Flags specifying the file open mode.
     # 
-    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
+    # \throw Base.IOError if no input handler for <em>fmt_str</em> is registered.
     # 
     def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
@@ -50,26 +50,26 @@ class DRegularGridSetReader(DRegularGridSetReaderBase):
     # 
     # \param file_name The input file path.
     # \param fmt The Base.DataFormat instance describing the format.
-    # \param mode The flags specifying the file open mode.
+    # \param mode Flags specifying the file open mode.
     # 
     # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
     def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the input stream <em>is</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the input stream <em>is</em> using the format identified by <em>fmt_str</em>.
     # 
-    # \param is The input stream providing the data.
+    # \param is The input stream.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
     # 
-    # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
+    # \throw Base.IOError if no input handler for <em>fmt_str</em> is registered.
     # 
     def __init__(is: Base.IStream, fmt_str: str) -> None: pass
 
     ##
     # \brief Constructs a <tt>DRegularGridSetReader</tt> instance for the input stream <em>is</em> using the format described by <em>fmt</em>.
     # 
-    # \param is The input stream providing the data.
+    # \param is The input stream.
     # \param fmt The Base.DataFormat instance describing the format.
     # 
     # \throw Base.IOError if no input handler for <em>fmt</em> is registered.

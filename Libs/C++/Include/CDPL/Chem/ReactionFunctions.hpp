@@ -212,14 +212,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::ReactionProperty::COMPONENT_GROUPS property of the reaction \a rxn.
          * \param rxn The reaction for which to return the property value.
-         * \return The stored component-group fragment list.
+         * \return The stored component group fragment list.
          */
         CDPL_CHEM_API const FragmentList::SharedPointer& getComponentGroups(const Reaction& rxn);
 
         /**
          * \brief Sets the value of the Chem::ReactionProperty::COMPONENT_GROUPS property of the reaction \a rxn to \a comp_groups.
          * \param rxn The reaction for which to set the property value.
-         * \param comp_groups The new component-group fragment list.
+         * \param comp_groups The new component group fragment list.
          */
         CDPL_CHEM_API void setComponentGroups(Reaction& rxn, const FragmentList::SharedPointer& comp_groups);
 

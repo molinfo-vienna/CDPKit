@@ -1406,11 +1406,11 @@ def isInRingOfSize(bond: Chem.Bond, molgraph: Chem.MolecularGraph, size: int) ->
 def isInvertibleNitrogen(atom: Chem.Atom, molgraph: Chem.MolecularGraph) -> bool: pass
 
 ##
-# \brief Tells whether the chemical element associated with the atom <em>atom</em> is a main-group element.
+# \brief Tells whether the chemical element associated with the atom <em>atom</em> is a main group element.
 # 
 # \param atom The atom.
 # 
-# \return <tt>True</tt> if the element is a main-group element, and <tt>False</tt> otherwise.
+# \return <tt>True</tt> if the element is a main group element, and <tt>False</tt> otherwise.
 # 
 def isMainGroupElement(atom: Chem.Atom) -> bool: pass
 

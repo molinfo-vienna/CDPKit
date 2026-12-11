@@ -308,9 +308,9 @@ namespace CDPL
         CDPL_MOLPROP_API bool isChemicalElement(const Chem::Atom& atom);
 
         /**
-         * \brief Tells whether the chemical element associated with the atom \a atom is a main-group element.
+         * \brief Tells whether the chemical element associated with the atom \a atom is a main group element.
          * \param atom The atom.
-         * \return \c true if the element is a main-group element, and \c false otherwise.
+         * \return \c true if the element is a main group element, and \c false otherwise.
          */
         CDPL_MOLPROP_API bool isMainGroupElement(const Chem::Atom& atom);
 

@@ -195,9 +195,9 @@ namespace CDPL
 
 
         /**
-         * \brief Returns the largest component-group identifier assigned to any atom of \a cntnr.
+         * \brief Returns the largest component group identifier assigned to any atom of \a cntnr.
          * \param cntnr The atom container.
-         * \return The largest component-group identifier (zero if no atom carries a component-group identifier).
+         * \return The largest component group identifier (zero if no atom carries a component group identifier).
          */
         CDPL_CHEM_API std::size_t getMaxComponentGroupID(const AtomContainer& cntnr);
 

@@ -102,7 +102,7 @@ namespace CDPL
                 BONDS_KEKULIZED = 0x8,
 
                 /**
-                 * \brief Functional-group structure normalizations were applied.
+                 * \brief Functional group structure normalizations were applied.
                  */
                 STRUCTURE_NORMALIZED = 0x10,
 

@@ -138,6 +138,8 @@ std::size_t § int
 long § int
 unsigned int § int
 std::string § str
+std::time_t § int
+std::uint64_t § int
 
 *Parameter. § *Parameter.
 valuetype  <tt>double § valuetype  <tt>float

@@ -63,8 +63,8 @@ namespace CDPL
 
             /**
              * \brief Constructs a \c %PSDScreeningDBAccessor instance that will read data from the
-             *        database-file specified by \a name.
-             * \param name The name of the database-file.
+             *        database file specified by \a name.
+             * \param name The name of the database file.
              */
             PSDScreeningDBAccessor(const std::string& name);
 
@@ -78,19 +78,19 @@ namespace CDPL
             PSDScreeningDBAccessor& operator=(const PSDScreeningDBAccessor&) = delete;
 
             /**
-             * \brief Opens the database-file specified by \a name.
-             * \param name The name of the database-file.
+             * \brief Opens the database file specified by \a name.
+             * \param name The name of the database file.
              */
             void open(const std::string& name);
 
             /**
-             * \brief Closes the currently associated database-file (if any).
+             * \brief Closes the currently associated database file (if any).
              */
             void close();
 
             /**
-             * \brief Returns the name of the currently associated database-file.
-             * \return A \c const reference to the database-file name (or an empty string if no database is open).
+             * \brief Returns the name of the currently associated database file.
+             * \return A \c const reference to the database file name (or an empty string if no database is open).
              */
             const std::string& getDatabaseName() const;
 

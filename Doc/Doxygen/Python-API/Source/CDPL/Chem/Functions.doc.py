@@ -651,7 +651,7 @@ def getCompleteBondCount(molgraph: MolecularGraph) -> int: pass
 # \brief Sets the value of the Chem.AtomProperty.COMPONENT_GROUP_ID property of the atom <em>atom</em> to <em>id</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param id The new component-group identifier.
+# \param id The new component group identifier.
 # 
 def setComponentGroupID(atom: Atom, id: int) -> None: pass
 
@@ -669,7 +669,7 @@ def hasComponentGroupID(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored component-group identifier.
+# \return The stored component group identifier.
 # 
 def getComponentGroupID(atom: Atom) -> int: pass
 
@@ -684,7 +684,7 @@ def clearComponentGroupID(atom: Atom) -> None: pass
 # \brief Sets the value of the Chem.MolecularGraphProperty.COMPONENT_GROUPS property of the molecular graph <em>molgraph</em> to <em>comp_groups</em>.
 # 
 # \param molgraph The molecular graph for which to set the property value.
-# \param comp_groups The new component-group fragment list.
+# \param comp_groups The new component group fragment list.
 # 
 def setComponentGroups(molgraph: MolecularGraph, comp_groups: FragmentList) -> None: pass
 
@@ -702,7 +702,7 @@ def hasComponentGroups(molgraph: MolecularGraph) -> bool: pass
 # 
 # \param molgraph The molecular graph for which to return the property value.
 # 
-# \return The stored component-group fragment list.
+# \return The stored component group fragment list.
 # 
 def getComponentGroups(molgraph: MolecularGraph) -> FragmentList: pass
 
@@ -717,7 +717,7 @@ def clearComponentGroups(molgraph: MolecularGraph) -> None: pass
 # \brief Sets the value of the Chem.ReactionProperty.COMPONENT_GROUPS property of the reaction <em>rxn</em> to <em>comp_groups</em>.
 # 
 # \param rxn The reaction for which to set the property value.
-# \param comp_groups The new component-group fragment list.
+# \param comp_groups The new component group fragment list.
 # 
 def setComponentGroups(rxn: Reaction, comp_groups: FragmentList) -> None: pass
 
@@ -735,7 +735,7 @@ def hasComponentGroups(rxn: Reaction) -> bool: pass
 # 
 # \param rxn The reaction for which to return the property value.
 # 
-# \return The stored component-group fragment list.
+# \return The stored component group fragment list.
 # 
 def getComponentGroups(rxn: Reaction) -> FragmentList: pass
 
@@ -2480,11 +2480,11 @@ def getMaxAtomMappingID(cntnr: AtomContainer) -> int: pass
 def getMaxAtomMappingID(rxn: Reaction) -> int: pass
 
 ##
-# \brief Returns the largest component-group identifier assigned to any atom of <em>cntnr</em>.
+# \brief Returns the largest component group identifier assigned to any atom of <em>cntnr</em>.
 # 
 # \param cntnr The atom container.
 # 
-# \return The largest component-group identifier (zero if no atom carries a component-group identifier).
+# \return The largest component group identifier (zero if no atom carries a component group identifier).
 # 
 def getMaxComponentGroupID(cntnr: AtomContainer) -> int: pass
 

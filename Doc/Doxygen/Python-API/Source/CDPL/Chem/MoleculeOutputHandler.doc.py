@@ -51,16 +51,16 @@ class MoleculeOutputHandler(Boost.Python.instance):
     ##
     # \brief Creates a MoleculeWriterBase instance that will write the data to the output stream <em>os</em>.
     # 
-    # \param os The output stream to write to.
+    # \param os The output stream.
     # 
     # \return The created MoleculeWriterBase instance.
     # 
     def createWriter(os: Base.OStream) -> MoleculeWriterBase: pass
 
     ##
-    # \brief Creates a MoleculeWriterBase instance that will write the data to the file specified by <em>file_name</em>.
+    # \brief Creates a MoleculeWriterBase instance that will write the data to the file <em>file_name</em>.
     # 
-    # \param file_name The full path of the file to write to.
+    # \param file_name The output file path.
     # \param mode Flags specifying the file open mode.
     # 
     # \return The created MoleculeWriterBase instance.

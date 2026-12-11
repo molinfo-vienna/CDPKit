@@ -407,14 +407,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::MolecularGraphProperty::COMPONENT_GROUPS property of the molecular graph \a molgraph.
          * \param molgraph The molecular graph for which to return the property value.
-         * \return The stored component-group fragment list.
+         * \return The stored component group fragment list.
          */
         CDPL_CHEM_API const FragmentList::SharedPointer& getComponentGroups(const MolecularGraph& molgraph);
 
         /**
          * \brief Sets the value of the Chem::MolecularGraphProperty::COMPONENT_GROUPS property of the molecular graph \a molgraph to \a comp_groups.
          * \param molgraph The molecular graph for which to set the property value.
-         * \param comp_groups The new component-group fragment list.
+         * \param comp_groups The new component group fragment list.
          */
         CDPL_CHEM_API void setComponentGroups(MolecularGraph& molgraph, const FragmentList::SharedPointer& comp_groups);
 

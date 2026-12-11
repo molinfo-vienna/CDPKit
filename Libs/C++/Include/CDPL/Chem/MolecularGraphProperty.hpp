@@ -208,7 +208,7 @@ namespace CDPL
             extern CDPL_CHEM_API const Base::LookupKey MDL_REGISTRY_NUMBER;
 
             /**
-             * \brief Specifies the \e MDL connection table (CTAB) version (see namespace Chem::MDLDataFormatVersion).
+             * \brief Specifies the \e MDL CTAB version (see namespace Chem::MDLDataFormatVersion).
              *
              * \valuetype <tt>unsigned int</tt> 
              * \see [\ref CTFILE]

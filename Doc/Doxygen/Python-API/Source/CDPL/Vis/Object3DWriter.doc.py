@@ -27,23 +27,23 @@
 class Object3DWriter(Object3DWriterBase):
 
     ##
-    # \brief Constructs a <tt>Object3DWriter</tt> instance for the file <em>file_name</em> deducing the output format from its name.
+    # \brief Constructs a <tt>Object3DWriter</tt> instance for the file <em>file_name</em> using the format deduced from the file name extension.
     # 
     # \param file_name The output file path.
-    # \param mode The open mode of the underlying file stream.
+    # \param mode Flags specifying the file open mode.
     # 
-    # \throw Base.IOError if no matching output handler was found.
+    # \throw Base.IOError if no output handler for the file extension is registered.
     # 
     def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>Object3DWriter</tt> instance for the file <em>file_name</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>Object3DWriter</tt> instance for the file <em>file_name</em> using the format identified by <em>fmt_str</em>.
     # 
     # \param file_name The output file path.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
-    # \param mode The open mode of the underlying file stream.
+    # \param mode Flags specifying the file open mode.
     # 
-    # \throw Base.IOError if no matching output handler was found.
+    # \throw Base.IOError if no output handler for <em>fmt_str</em> is registered.
     # 
     def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> None: pass
 
@@ -52,31 +52,31 @@ class Object3DWriter(Object3DWriterBase):
     # 
     # \param file_name The output file path.
     # \param fmt The Base.DataFormat instance describing the format.
-    # \param mode The open mode of the underlying file stream.
+    # \param mode Flags specifying the file open mode.
     # 
-    # \throw Base.IOError if no matching output handler was found.
+    # \throw Base.IOError if no output handler for <em>fmt</em> is registered.
     # 
     def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
 
     ##
-    # \brief Constructs a <tt>Object3DWriter</tt> instance that wraps <em>ios</em> using the format identified by the string <em>fmt_str</em>.
+    # \brief Constructs a <tt>Object3DWriter</tt> instance for the output stream <em>os</em> using the format identified by <em>fmt_str</em>.
     # 
-    # \param ios The output stream to wrap.
+    # \param os The output stream.
     # \param fmt_str The format identifier (e.g. the file extension associated with the format).
     # 
-    # \throw Base.IOError if no matching output handler was found.
+    # \throw Base.IOError if no output handler for <em>fmt_str</em> is registered.
     # 
-    def __init__(ios: Base.IOStream, fmt_str: str) -> None: pass
+    def __init__(os: Base.OStream, fmt_str: str) -> None: pass
 
     ##
-    # \brief Constructs a <tt>Object3DWriter</tt> instance that wraps <em>ios</em> using the format described by <em>fmt</em>.
+    # \brief Constructs a <tt>Object3DWriter</tt> instance for the output stream <em>os</em> using the format described by <em>fmt</em>.
     # 
-    # \param ios The output stream to wrap.
+    # \param os The output stream.
     # \param fmt The Base.DataFormat instance describing the format.
     # 
-    # \throw Base.IOError if no matching output handler was found.
+    # \throw Base.IOError if no output handler for <em>fmt</em> is registered.
     # 
-    def __init__(ios: Base.IOStream, fmt: Base.DataFormat) -> None: pass
+    def __init__(os: Base.OStream, fmt: Base.DataFormat) -> None: pass
 
     ##
     # \brief Returns the output data format descriptor.

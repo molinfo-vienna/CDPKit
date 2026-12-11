@@ -51,16 +51,16 @@ class MoleculeInputHandler(Boost.Python.instance):
     ##
     # \brief Creates a MoleculeReaderBase instance that will read the data from the input stream <em>is</em>.
     # 
-    # \param is The input stream to read from.
+    # \param is The input stream.
     # 
     # \return The created MoleculeReaderBase instance.
     # 
     def createReader(is: Base.IStream) -> MoleculeReaderBase: pass
 
     ##
-    # \brief Creates a MoleculeReaderBase instance that will read the data from the file specified by <em>file_name</em>.
+    # \brief Creates a MoleculeReaderBase instance that will read the data from the file <em>file_name</em>.
     # 
-    # \param file_name The full path of the file to read from.
+    # \param file_name The input file path.
     # \param mode Flags specifying the file open mode.
     # 
     # \return The created MoleculeReaderBase instance.

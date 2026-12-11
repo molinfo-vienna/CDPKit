@@ -77,14 +77,14 @@ namespace CDPL
 
             /**
              * \brief Creates a Base::DataWriter instance that will write the data to the output stream \a os.
-             * \param os The output stream to write to.
+             * \param os The output stream.
              * \return A shared pointer to the created Base::DataWriter instance.
              */
             virtual typename WriterType::SharedPointer createWriter(std::ostream& os) const = 0;
 
             /**
-             * \brief Creates a Base::DataWriter instance that will write the data to the file specified by \a file_name.
-             * \param file_name The full path of the file to write to.
+             * \brief Creates a Base::DataWriter instance that will write the data to the file \a file_name.
+             * \param file_name The output file path.
              * \param mode Flags specifying the file open mode.
              * \return A shared pointer to the created Base::DataWriter instance.
              */

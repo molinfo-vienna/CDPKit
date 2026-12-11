@@ -41,7 +41,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies a creation/modification timestamp associated with the reaction.
     # 
-    # \valuetype  std::time_t
+    # \valuetype  int
     # 
     TIMESTAMP = CDPL.Base.LookupKey('TIMESTAMP')
 

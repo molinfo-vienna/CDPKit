@@ -1095,14 +1095,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::COMPONENT_GROUP_ID property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored component-group identifier.
+         * \return The stored component group identifier.
          */
         CDPL_CHEM_API std::size_t getComponentGroupID(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::COMPONENT_GROUP_ID property of the atom \a atom to \a id.
          * \param atom The atom for which to set the property value.
-         * \param id The new component-group identifier.
+         * \param id The new component group identifier.
          */
         CDPL_CHEM_API void setComponentGroupID(Atom& atom, std::size_t id);
 

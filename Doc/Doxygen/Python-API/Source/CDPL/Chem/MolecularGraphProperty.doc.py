@@ -41,7 +41,7 @@ class MolecularGraphProperty(Boost.Python.instance):
     ##
     # \brief Specifies a creation/modification timestamp associated with the molecular graph.
     # 
-    # \valuetype  <tt>std::time_t</tt>
+    # \valuetype  <tt>int</tt>
     # 
     TIMESTAMP = CDPL.Base.LookupKey('TIMESTAMP')
 
@@ -153,7 +153,7 @@ class MolecularGraphProperty(Boost.Python.instance):
     ##
     # \brief Specifies the 64-bit topological hash code of the molecular graph.
     # 
-    # \valuetype  <tt>std::uint64_t</tt>
+    # \valuetype  <tt>int</tt>
     # 
     HASH_CODE = CDPL.Base.LookupKey('HASH_CODE')
 
@@ -182,7 +182,7 @@ class MolecularGraphProperty(Boost.Python.instance):
     MDL_REGISTRY_NUMBER = CDPL.Base.LookupKey('MDL_REGISTRY_NUMBER')
 
     ##
-    # \brief Specifies the <em>MDL</em> connection table (CTAB) version (see class Chem.MDLDataFormatVersion).
+    # \brief Specifies the <em>MDL</em> CTAB version (see class Chem.MDLDataFormatVersion).
     # 
     # \valuetype  <tt>int</tt> 
     # \see [\ref CTFILE]

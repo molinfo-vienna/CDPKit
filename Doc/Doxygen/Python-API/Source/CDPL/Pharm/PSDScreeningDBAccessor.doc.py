@@ -30,8 +30,8 @@ class PSDScreeningDBAccessor(ScreeningDBAccessor):
     def __init__() -> None: pass
 
     ##
-    # \brief Constructs a <tt>PSDScreeningDBAccessor</tt> instance that will read data from the database-file specified by <em>name</em>.
+    # \brief Constructs a <tt>PSDScreeningDBAccessor</tt> instance that will read data from the database file specified by <em>name</em>.
     # 
-    # \param name The name of the database-file.
+    # \param name The name of the database file.
     # 
     def __init__(name: str) -> None: pass
