@@ -57,10 +57,10 @@ namespace CDPLPythonUtil
                 .def(python::init<const std::string&, const Base::DataFormat&, std::ios_base::openmode>(
                     (python::arg("self"), python::arg("file_name"), python::arg("fmt"),
                      python::arg("mode") = std::ios_base::in | std::ios_base::binary)))
-                .def(python::init<std::iostream&, const std::string&>(
-                    (python::arg("self"), python::arg("ios"), python::arg("fmt_str"))))
-                .def(python::init<std::iostream&, const Base::DataFormat&>(
-                    (python::arg("self"), python::arg("ios"), python::arg("fmt"))))
+                .def(python::init<std::ostream&, const std::string&>(
+                    (python::arg("self"), python::arg("os"), python::arg("fmt_str"))))
+                .def(python::init<std::ostream&, const Base::DataFormat&>(
+                    (python::arg("self"), python::arg("os"), python::arg("fmt"))))
                 .def("getDataFormat", &WriterType::getDataFormat, python::arg("self"),
                      python::return_internal_reference<>())
                 .add_property("dataFormat",

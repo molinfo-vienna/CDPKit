@@ -1,5 +1,6 @@
 master:
 
+ - Util::MultiFormatDataWriter can now be instantiated for a std::ostream instead of std::iostream object and is thus more flexible
  - Added Python API class Vis.Object3DIOManager
  - Added Python API class Pharm.PharmacophoreWriterBase
  - Added Python API class Pharm.FeatureContainerReaderBase

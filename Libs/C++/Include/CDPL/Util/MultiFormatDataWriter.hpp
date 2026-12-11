@@ -48,7 +48,7 @@ namespace CDPL
          *
          * The format is detected from the file extension or explicitly provided as a string or
          * Base::DataFormat instance. The writer exposes the standard Base::DataWriter interface and forwards
-         * all operations to the underlying format-specific writer instance
+         * all operations to the underlying format-specific writer instance.
          *
          * \tparam DataType The data type to write.
          */
@@ -63,21 +63,21 @@ namespace CDPL
             typedef std::shared_ptr<MultiFormatDataWriter> SharedPointer;
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name deducing the output format from its name.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format deduced from the file name extension.
              * \param file_name The output file path.
-             * \param mode The open mode of the underlying file stream.
-             * \throw Base::IOError if no matching output handler was found.
+             * \param mode Flags specifying the file open mode.
+             * \throw Base::IOError if no output handler for the file extension is registered.
              */
             MultiFormatDataWriter(const std::string& file_name,
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::out |
                                   std::ios_base::trunc | std::ios_base::binary);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format identified by the string \a fmt_str.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format identified by \a fmt_str.
              * \param file_name The output file path.
              * \param fmt_str The format identifier (e.g. the file extension associated with the format).
-             * \param mode The open mode of the underlying file stream.
-             * \throw Base::IOError if no matching output handler was found.
+             * \param mode Flags specifying the file open mode.
+             * \throw Base::IOError if no output handler for \a fmt_str is registered.
              */
             MultiFormatDataWriter(const std::string& file_name, const std::string& fmt_str,
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::out |
@@ -87,28 +87,28 @@ namespace CDPL
              * \brief Constructs a \c %MultiFormatDataWriter instance for the file \a file_name using the format described by \a fmt.
              * \param file_name The output file path.
              * \param fmt The Base::DataFormat instance describing the format.
-             * \param mode The open mode of the underlying file stream.
-             * \throw Base::IOError if no matching output handler was found.
+             * \param mode Flags specifying the file open mode.
+             * \throw Base::IOError if no output handler for \a fmt is registered.
              */
             MultiFormatDataWriter(const std::string& file_name, const Base::DataFormat& fmt,
                                   std::ios_base::openmode mode = std::ios_base::in | std::ios_base::out |
                                   std::ios_base::trunc | std::ios_base::binary);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter instance that wraps \a ios using the format identified by the string \a fmt_str.
-             * \param ios The output stream to wrap.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the output stream \a os using the format identified by \a fmt_str.
+             * \param os The output stream.
              * \param fmt_str The format identifier (e.g. the file extension associated with the format).
-             * \throw Base::IOError if no matching output handler was found.
+             * \throw Base::IOError if no output handler for \a fmt_str is registered.
              */
-            MultiFormatDataWriter(std::iostream& ios, const std::string& fmt_str);
+            MultiFormatDataWriter(std::ostream& os, const std::string& fmt_str);
 
             /**
-             * \brief Constructs a \c %MultiFormatDataWriter instance that wraps \a ios using the format described by \a fmt.
-             * \param ios The output stream to wrap.
+             * \brief Constructs a \c %MultiFormatDataWriter instance for the output stream \a os using the format described by \a fmt.
+             * \param os The output stream.
              * \param fmt The Base::DataFormat instance describing the format.
-             * \throw Base::IOError if no matching output handler was found.
+             * \throw Base::IOError if no output handler for \a fmt is registered.
              */
-            MultiFormatDataWriter(std::iostream& ios, const Base::DataFormat& fmt);
+            MultiFormatDataWriter(std::ostream& os, const Base::DataFormat& fmt);
 
             MultiFormatDataWriter(const MultiFormatDataWriter&) = delete;
 
@@ -204,21 +204,21 @@ CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(const std::st
 }
 
 template <typename DataType>
-CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(std::iostream& ios, const std::string& fmt)
+CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(std::ostream& os, const std::string& fmt)
 {
     const auto& handler = Base::DataIOManager<DataType>::getOutputHandlerByFileExtension(fmt);
 
     if (!handler)
         throw Base::IOError("MultiFormatDataWriter: could not find handler for format '" + fmt + "'");
 
-    writerPtr = handler->createWriter(ios);
+    writerPtr = handler->createWriter(os);
     dataFormat = handler->getDataFormat();
 
     init();
 }
 
 template <typename DataType>
-CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(std::iostream& ios, const Base::DataFormat& fmt):
+CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(std::ostream& os, const Base::DataFormat& fmt):
     dataFormat(fmt)
 {
     const auto& handler = Base::DataIOManager<DataType>::getOutputHandlerByFormat(fmt);
@@ -226,7 +226,7 @@ CDPL::Util::MultiFormatDataWriter<DataType>::MultiFormatDataWriter(std::iostream
     if (!handler)
         throw Base::IOError("MultiFormatDataWriter: could not find handler for format '" + fmt.getName() + "'");
 
-    writerPtr = handler->createWriter(ios);
+    writerPtr = handler->createWriter(os);
 
     init();
 }
