@@ -65,6 +65,6 @@ class Object3DInputHandler(Boost.Python.instance):
     # 
     # \return The created Object3DReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> Object3DReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> Object3DReaderBase: pass
 
     objectID = property(getObjectID)

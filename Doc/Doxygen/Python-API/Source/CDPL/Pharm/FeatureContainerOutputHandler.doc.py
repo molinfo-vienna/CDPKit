@@ -65,6 +65,6 @@ class FeatureContainerOutputHandler(Boost.Python.instance):
     # 
     # \return The created FeatureContainerWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> FeatureContainerWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> FeatureContainerWriterBase: pass
 
     objectID = property(getObjectID)

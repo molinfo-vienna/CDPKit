@@ -65,6 +65,6 @@ class MoleculeOutputHandler(Boost.Python.instance):
     # 
     # \return The created MoleculeWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> MoleculeWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> MoleculeWriterBase: pass
 
     objectID = property(getObjectID)

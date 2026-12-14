@@ -65,6 +65,6 @@ class DRegularGridOutputHandler(Boost.Python.instance):
     # 
     # \return The created DRegularGridWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> DRegularGridWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> DRegularGridWriterBase: pass
 
     objectID = property(getObjectID)

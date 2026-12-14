@@ -36,7 +36,7 @@ class StringIOStream(IOStream):
     # \param string The string to use as initial content of the string stream.
     # \param mode A combination of open mode flags (see IOStream.OpenMode) or a Python-style open mode string (e.g. 'r+').
     # 
-    def __init__(string: str = '', mode: OpenMode = IOStream.OpenMode(24)) -> None: pass
+    def __init__(string: str = '', mode: IOStream.OpenMode = IOStream.OpenMode.IN | IOStream.OpenMode.OUT) -> None: pass
 
     ##
     # \brief Reads one entire line.
@@ -141,7 +141,7 @@ class StringIOStream(IOStream):
     # \brief Returns the open mode flags that were provided as argument to the constructor.
     # \return The open mode flags that were provided as argument to the constructor (see Stream.OpenMode).
     # 
-    def getOpenModeFlags() -> OpenMode: pass
+    def getOpenModeFlags() -> IOStream.OpenMode: pass
 
     ##
     # \brief Flushes the internal buffer.

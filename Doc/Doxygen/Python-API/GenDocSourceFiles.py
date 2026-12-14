@@ -399,16 +399,18 @@ def stripExtModuleName(name):
     name = name.replace('._descr', '')
     name = name.replace('._molprop', '')
     name = name.replace('._grail', '')
+         
+    name = name.replace('OpenMode12', 'OpenMode.IN | OpenMode.BIN')
+    name = name.replace('OpenMode60', 'OpenMode.IN | OpenMode.OUT | OpenMode.TRUNC | OpenMode.BIN')
+    name = name.replace('OpenMode24', 'OpenMode.IN | OpenMode.OUT')
 
     if sys.argv[1] != 'CDPL.Base':
-        name = name.replace('CDPL.Base.OpenMode', 'Base.IOStream.OpenMode')
+        name = name.replace('OpenMode', 'Base.IOStream.OpenMode')
+        name = name.replace('CDPL.Base.Base.IOStream.OpenMode', 'Base.IOStream.OpenMode')
     else:
-        name = name.replace('CDPL.Base.OpenMode', 'IOStream.OpenMode')
+        name = name.replace('OpenMode', 'IOStream.OpenMode')
+        name = name.replace('CDPL.Base.IOStream.OpenMode', 'IOStream.OpenMode')
         
-    name = name.replace('OpenMode24', 'OpenMode(24)')
-    name = name.replace('OpenMode60', 'OpenMode(60)')
-    name = name.replace('OpenMode12', 'OpenMode(12)')
-
     if sys.argv[1] == 'CDPL.Chem':
         name = name.replace('CDPL.Chem.Type.', 'Type.')
         
@@ -994,6 +996,12 @@ def outputPackageDoc():
         out_file.write('\n')
     
 def extendByModuleName(type_name):
+    if type_name == 'OpenMode':
+        if sys.argv[1] != 'CDPL.Base':
+            return 'Base.IOStream.OpenMode'
+        else:
+            return 'IOStream.OpenMode'
+        
     ignored_types = [ 'int', 'object', 'float', 'None', 'str', 'bool', 'list', 'tuple', 'dict' ]
     ignored_modules = [ 'typing.re', 'typing', 're', 'ast', '_ast' ]
 
@@ -1004,7 +1012,7 @@ def extendByModuleName(type_name):
         if module != None:
             if module.__name__ in ignored_modules:
                 continue;
-
+            
             if type_name in module.__dict__.keys():
                 return cleanModuleName(module.__name__) +  type_name
 

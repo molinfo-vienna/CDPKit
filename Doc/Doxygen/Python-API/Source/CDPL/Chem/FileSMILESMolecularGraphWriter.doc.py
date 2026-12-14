@@ -32,4 +32,4 @@ class FileSMILESMolecularGraphWriter(MolecularGraphWriterBase):
     # 
     # \throw Base.IOError if the file could not be opened.
     # 
-    def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> None: pass
+    def __init__(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> None: pass

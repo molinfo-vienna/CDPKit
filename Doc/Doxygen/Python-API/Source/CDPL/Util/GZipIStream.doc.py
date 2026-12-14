@@ -138,7 +138,7 @@ class GZipIStream(Base.IStream):
     # \brief Returns the open mode flags that were provided as argument to the constructor.
     # \return The open mode flags that were provided as argument to the constructor (see Stream.OpenMode).
     # 
-    def getOpenModeFlags() -> OpenMode: pass
+    def getOpenModeFlags() -> Base.IOStream.OpenMode: pass
 
     ##
     # \brief Closes the stream.

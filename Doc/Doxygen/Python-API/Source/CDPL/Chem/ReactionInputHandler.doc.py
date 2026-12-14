@@ -65,6 +65,6 @@ class ReactionInputHandler(Boost.Python.instance):
     # 
     # \return The created ReactionReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> ReactionReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> ReactionReaderBase: pass
 
     objectID = property(getObjectID)

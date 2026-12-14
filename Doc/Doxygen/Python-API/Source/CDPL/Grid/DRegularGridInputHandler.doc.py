@@ -65,6 +65,6 @@ class DRegularGridInputHandler(Boost.Python.instance):
     # 
     # \return The created DRegularGridReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> DRegularGridReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> DRegularGridReaderBase: pass
 
     objectID = property(getObjectID)

@@ -65,6 +65,6 @@ class ReactionOutputHandler(Boost.Python.instance):
     # 
     # \return The created ReactionWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> ReactionWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> ReactionWriterBase: pass
 
     objectID = property(getObjectID)

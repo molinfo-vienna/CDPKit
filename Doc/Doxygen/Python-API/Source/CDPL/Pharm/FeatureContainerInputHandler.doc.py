@@ -65,6 +65,6 @@ class FeatureContainerInputHandler(Boost.Python.instance):
     # 
     # \return The created FeatureContainerReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> FeatureContainerReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> FeatureContainerReaderBase: pass
 
     objectID = property(getObjectID)

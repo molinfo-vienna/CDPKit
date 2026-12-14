@@ -34,7 +34,7 @@ class Object3DReader(Object3DReaderBase):
     # 
     # \throw Base.IOError if no input handler for the file extension is registered.
     # 
-    def __init__(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
+    def __init__(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> None: pass
 
     ##
     # \brief Constructs a <tt>Object3DReader</tt> instance for the file <em>file_name</em> using the format identified by <em>fmt_str</em>.
@@ -45,7 +45,7 @@ class Object3DReader(Object3DReaderBase):
     # 
     # \throw Base.IOError if no input handler for <em>fmt_str</em> is registered.
     # 
-    def __init__(file_name: str, fmt_str: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
+    def __init__(file_name: str, fmt_str: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> None: pass
 
     ##
     # \brief Constructs a <tt>Object3DReader</tt> instance for the file <em>file_name</em> using the format described by <em>fmt</em>.
@@ -56,7 +56,7 @@ class Object3DReader(Object3DReaderBase):
     # 
     # \throw Base.IOError if no input handler for <em>fmt</em> is registered.
     # 
-    def __init__(file_name: str, fmt: Base.DataFormat, mode: OpenMode = Base.IOStream.OpenMode(12)) -> None: pass
+    def __init__(file_name: str, fmt: Base.DataFormat, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> None: pass
 
     ##
     # \brief Constructs a <tt>Object3DReader</tt> instance for the input stream <em>is</em> using the format identified by <em>fmt_str</em>.

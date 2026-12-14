@@ -65,6 +65,6 @@ class Object3DOutputHandler(Boost.Python.instance):
     # 
     # \return The created Object3DWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> Object3DWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> Object3DWriterBase: pass
 
     objectID = property(getObjectID)

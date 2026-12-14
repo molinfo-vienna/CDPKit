@@ -65,6 +65,6 @@ class PharmacophoreInputHandler(Boost.Python.instance):
     # 
     # \return The created PharmacophoreReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> PharmacophoreReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> PharmacophoreReaderBase: pass
 
     objectID = property(getObjectID)

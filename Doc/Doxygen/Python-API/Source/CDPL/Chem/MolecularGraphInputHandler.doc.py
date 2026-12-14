@@ -65,6 +65,6 @@ class MolecularGraphInputHandler(Boost.Python.instance):
     # 
     # \return The created MolecularGraphReaderBase instance.
     # 
-    def createReader(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(12)) -> MolecularGraphReaderBase: pass
+    def createReader(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.BIN) -> MolecularGraphReaderBase: pass
 
     objectID = property(getObjectID)

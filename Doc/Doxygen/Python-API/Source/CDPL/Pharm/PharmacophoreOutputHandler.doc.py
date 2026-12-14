@@ -65,6 +65,6 @@ class PharmacophoreOutputHandler(Boost.Python.instance):
     # 
     # \return The created PharmacophoreWriterBase instance.
     # 
-    def createWriter(file_name: str, mode: OpenMode = Base.IOStream.OpenMode(60)) -> PharmacophoreWriterBase: pass
+    def createWriter(file_name: str, mode: Base.IOStream.OpenMode = Base.IOStream.OpenMode.IN | Base.IOStream.OpenMode.OUT | Base.IOStream.OpenMode.TRUNC | Base.IOStream.OpenMode.BIN) -> PharmacophoreWriterBase: pass
 
     objectID = property(getObjectID)

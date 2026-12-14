@@ -36,7 +36,7 @@ class FileIOStream(IOStream):
     # \param file_name The path to the file to open.
     # \param mode A combination of file open mode flags (see IOStream.OpenMode) or a Python-style open mode string (e.g. 'r+').
     # 
-    def __init__(file_name: str, mode: OpenMode = IOStream.OpenMode.IN) -> None: pass
+    def __init__(file_name: str, mode: IOStream.OpenMode = IOStream.OpenMode.IN) -> None: pass
 
     ##
     # \brief Reads one entire line.
@@ -141,7 +141,7 @@ class FileIOStream(IOStream):
     # \brief Returns the open mode flags that were provided as argument to the constructor.
     # \return The open mode flags that were provided as argument to the constructor (see Stream.OpenMode).
     # 
-    def getOpenModeFlags() -> OpenMode: pass
+    def getOpenModeFlags() -> IOStream.OpenMode: pass
 
     ##
     # \brief Flushes the internal buffer.

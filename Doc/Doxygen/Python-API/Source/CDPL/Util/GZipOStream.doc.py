@@ -86,7 +86,7 @@ class GZipOStream(Base.OStream):
     # \brief Returns the open mode flags that were provided as argument to the constructor.
     # \return The open mode flags that were provided as argument to the constructor (see Stream.OpenMode).
     # 
-    def getOpenModeFlags() -> OpenMode: pass
+    def getOpenModeFlags() -> Base.IOStream.OpenMode: pass
 
     ##
     # \brief Returns a boolean that indicates whether a space character needs to be printed before another value when using the print statement.
