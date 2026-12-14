@@ -129,7 +129,7 @@ void CDPLPythonChem::exportPatternBasedTautomerizationRule()
         .add_property("orderChange", &Chem::PatternBasedTautomerizationRule::BondOrderChange::orderChange);
  
     cl
-        .def(python::init<unsigned int>((python::arg("self"), python::arg("id"))))
+        .def(python::init<unsigned int>((python::arg("self"), python::arg("rule_id"))))
         .def(python::init<const Chem::PatternBasedTautomerizationRule&>((python::arg("self"), python::arg("rule"))))
         .def("addTransformationPattern", &addTransformationPattern, (python::arg("self"), python::arg("molgraph"), python::arg("bond_chgs")))
         .def("addExcludePattern", &Chem::PatternBasedTautomerizationRule::addExcludePattern, (python::arg("self"), python::arg("molgraph")))

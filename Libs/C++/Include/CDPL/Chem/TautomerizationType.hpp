@@ -73,7 +73,7 @@ namespace CDPL
             constexpr unsigned int KETENE_YNOL           = 5;
 
             /**
-             * \brief Identifier for the nitro ⇄ aci tautomerization rule.
+             * \brief Identifier for the nitro ⇄ aci-nitro tautomerization rule.
              */
             constexpr unsigned int NITRO_ACI             = 6;
 

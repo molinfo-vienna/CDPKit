@@ -22,12 +22,12 @@
 ##
 # \brief Substructure search pattern-based implementation of the Chem.TautomerizationRule interface.
 # 
-# The rule is configured with a set of <em>transformation patterns</em> describing the source substructure together with per-atom pair bond order changes that apply when the pattern matches plus optional <em>exclude patterns</em> (substructures that, when present, suppress the application of the rule). The setup() / generate() pair from the base class then enumerates the tautomers reachable from the parent molecular graph by applying the configured transformations.
+# The rule is configured with a set of transformation patterns describing the source substructure together with per-atom pair bond order changes that apply when the pattern matches plus optional exclude patterns (substructures that, when present, suppress the application of the rule). The setup() / generate() pair from the base class then enumerates the tautomers reachable from the parent molecular graph by applying the configured transformations.
 # 
 class PatternBasedTautomerizationRule(TautomerizationRule):
 
     ##
-    # \brief Encodes a single bond order change between two pattern atoms that gets applied when the parent transformation pattern matches.
+    # \brief Encodes an order change of the bond between two pattern atoms that gets applied when the parent transformation pattern matches.
     # 
     class BondOrderChange(Boost.Python.instance):
 
@@ -62,26 +62,26 @@ class PatternBasedTautomerizationRule(TautomerizationRule):
         def getObjectID() -> int: pass
 
         ##
-        # \brief Returns the pattern atom mapping ID of the first atom of the bond whose order changes.
-        # \return The pattern atom mapping ID of the first atom of the bond.
+        # \brief Returns the pattern atom mapping identifier of the first atom of the bond whose order changes.
+        # \return The pattern atom mapping identifier of the first atom of the bond.
         # 
         def getAtom1ID() -> int: pass
 
         ##
-        # \brief Sets the pattern atom mapping ID of the first atom of the bond whose order changes.
-        # \param id The pattern atom mapping ID of the first atom of the bond.
+        # \brief Sets the pattern atom mapping identifier of the first atom of the bond whose order changes.
+        # \param id The pattern atom mapping identifier of the first atom of the bond.
         # 
         def setAtom1ID(id: int) -> None: pass
 
         ##
-        # \brief Returns the pattern atom mapping ID of the second atom of the bond whose order changes.
-        # \return The pattern atom mapping ID of the second atom of the bond.
+        # \brief Returns the pattern atom mapping identifier of the second atom of the bond whose order changes.
+        # \return The pattern atom mapping identifier of the second atom of the bond.
         # 
         def getAtom2ID() -> int: pass
 
         ##
-        # \brief Sets the pattern atom mapping ID of the second atom of the bond whose order changes.
-        # \param id The pattern atom mapping ID of the second atom of the bond.
+        # \brief Sets the pattern atom mapping identifier of the second atom of the bond whose order changes.
+        # \param id The pattern atom mapping identifier of the second atom of the bond.
         # 
         def setAtom2ID(id: int) -> None: pass
 
@@ -106,10 +106,13 @@ class PatternBasedTautomerizationRule(TautomerizationRule):
         orderChange = property(getOrderChange)
 
     ##
-    # \brief Contructs the \c PatternBasedTautomerizationRule instance.
-    # \param id 
+    # \brief Constructs the <tt>PatternBasedTautomerizationRule</tt> instance with the given rule identifier.
     # 
-    def __init__(id: int) -> None: pass
+    # \param rule_id The rule identifier
+    # 
+    # \see getID()
+    # 
+    def __init__(rule_id: int) -> None: pass
 
     ##
     # \brief Constructs a <tt>PatternBasedTautomerizationRule</tt> instance that is copy of <em>rule</em>.
@@ -123,7 +126,7 @@ class PatternBasedTautomerizationRule(TautomerizationRule):
     # 
     # %Bond order changes are read from the sequence \a bond_chgs.
     # Each element must be a value of type BondOrderChange that specifies the bond to change
-    # via the mapping IDs of the match pattern atoms.
+    # via the mapping identifiers of the match pattern atoms.
     # 
     # \param molgraph The match pattern specifying the substructure to transform.
     # \param bond_chgs A sequence of BondOrderChange objects.

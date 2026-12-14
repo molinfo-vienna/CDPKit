@@ -40,11 +40,7 @@ namespace CDPL
     {
 
         /**
-         * \brief Implementation of the nitro &harr; aci-nitro tautomerization rule.
-         *
-         * The rule is registered with TautomerizationType::NITRO_ACI and uses
-         * PatternBasedTautomerizationRule to encode the \e SMARTS patterns and bond order
-         * transformations required for the interconversion of nitro and aci-nitro tautomers.
+         * \brief Chem::TautomerizationRule implementation for the generation of nitro ⇄ aci-nitro tautomers.
          */
         class CDPL_CHEM_API NitroAciTautomerization : public PatternBasedTautomerizationRule
         {
@@ -53,6 +49,8 @@ namespace CDPL
             /**
              * \brief Constructs the \c %NitroAciTautomerization instance and registers the
              *        \e SMARTS patterns and bond order changes of the rule.
+             *
+             * Numeric rule identifier: Chem::TautomerizationType::NITRO_ACI.
              */
             NitroAciTautomerization();
         };

@@ -27,18 +27,18 @@
 class NOTMolecularGraphMatchExpression(MolecularGraphMatchExpression):
 
     ##
-    # \brief Constructs the <tt>NOTMolecularGraphMatchExpression</tt> object that wraps the match expression instance specified by <em>expr_ptr</em>.
+    # \brief Constructs the <tt>NOTMolecularGraphMatchExpression</tt> object that wraps the match expression instance specified by <em>expr</em>.
     # 
-    # \param expr_ptr The the match expression instance to wrap.
+    # \param expr The the match expression instance to wrap.
     # 
-    def __init__(expr_ptr: NOTMolecularGraphMatchExpression) -> None: pass
+    def __init__(expr: NOTMolecularGraphMatchExpression) -> None: pass
 
     ##
-    # \brief Constructs the <tt>NOTMolecularGraphMatchExpression</tt> object that wraps the match expression instance specified by <em>expr_ptr</em>.
+    # \brief Constructs the <tt>NOTMolecularGraphMatchExpression</tt> object that wraps the match expression instance specified by <em>expr</em>.
     # 
-    # \param expr_ptr The the match expression instance to wrap.
+    # \param expr The the match expression instance to wrap.
     # 
-    def __init__(expr_ptr: MolecularGraphMatchExpression) -> None: pass
+    def __init__(expr: MolecularGraphMatchExpression) -> None: pass
 
     ##
     # \brief Replaces the current state with a copy of the state of the \c NOTMolecularGraphMatchExpression instance \a expression.

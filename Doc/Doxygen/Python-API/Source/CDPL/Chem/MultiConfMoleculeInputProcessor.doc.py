@@ -66,7 +66,7 @@ class MultiConfMoleculeInputProcessor(Boost.Python.instance):
     # \param tgt_molgraph The conformer collection target.
     # \param conf_molgraph The molecular graph representing the conformer to add.
     # 
-    # \return <tt>True</tt> if the conformer was added, and <tt>False</tt> if the addition failed.
+    # \return <tt>True</tt> if the new conformer was added, and <tt>False</tt> if the addition failed.
     # 
     def addConformation(tgt_molgraph: MolecularGraph, conf_molgraph: MolecularGraph) -> bool: pass
 

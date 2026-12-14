@@ -18,7 +18,7 @@ ComponentSequence^
 \brief Mutable sequence of Chem.Molecule objects.
 $$$$
 
-# --
+# ---
 
 .getAtoms()
 \brief Returns the associated atom sequence.
@@ -30,7 +30,7 @@ $$$$
 \return The associated bond sequence.
 $$$$
 
-# --
+# ---
 
 Reaction.getAgents()
 \brief Returns the sequence of agent components.
@@ -47,7 +47,7 @@ Reaction.getProducts()
 \return The sequence of product components.
 $$$$
 
-# --
+# ---
 
 AtomAlignment.getEntities(first_set)
 \brief Returns a list containing the atoms in the specified set.
@@ -61,44 +61,44 @@ Entity3DAlignment.getEntities(first_set)
 \return A list containing the entities in the specified set.
 $$$$
 
-# --
+# ---
 
 AtomDictionary.getEntries()
 \brief Returns a list containing the dictionary entries.
 \return A list containing the dictionary entries.
 $$$$
 
-# --
+# ---
 
 PatternBasedTautomerizationRule.addTransformationPattern(molgraph,bond_chgs)
 \brief Registers a new transformation pattern.
 
 %Bond order changes are read from the sequence \a bond_chgs.
 Each element must be a value of type BondOrderChange that specifies the bond to change
-via the mapping IDs of the match pattern atoms.
+via the mapping identifiers of the match pattern atoms.
 
 \param molgraph The match pattern specifying the substructure to transform.
 \param bond_chgs A sequence of BondOrderChange objects.
 $$$$
 
 PatternBasedTautomerizationRule.BondOrderChange.getAtom1ID()
-\brief Returns the pattern atom mapping ID of the first atom of the bond whose order changes.
-\return The pattern atom mapping ID of the first atom of the bond.
+\brief Returns the pattern atom mapping identifier of the first atom of the bond whose order changes.
+\return The pattern atom mapping identifier of the first atom of the bond.
 $$$$
 
 PatternBasedTautomerizationRule.BondOrderChange.setAtom1ID(id)
-\brief Sets the pattern atom mapping ID of the first atom of the bond whose order changes.
-\param id The pattern atom mapping ID of the first atom of the bond.
+\brief Sets the pattern atom mapping identifier of the first atom of the bond whose order changes.
+\param id The pattern atom mapping identifier of the first atom of the bond.
 $$$$
 
 PatternBasedTautomerizationRule.BondOrderChange.getAtom2ID()
-\brief Returns the pattern atom mapping ID of the second atom of the bond whose order changes.
-\return The pattern atom mapping ID of the second atom of the bond.
+\brief Returns the pattern atom mapping identifier of the second atom of the bond whose order changes.
+\return The pattern atom mapping identifier of the second atom of the bond.
 $$$$
 
 PatternBasedTautomerizationRule.BondOrderChange.setAtom2ID(id)
-\brief Sets the pattern atom mapping ID of the second atom of the bond whose order changes.
-\param id The pattern atom mapping ID of the second atom of the bond.
+\brief Sets the pattern atom mapping identifier of the second atom of the bond whose order changes.
+\param id The pattern atom mapping identifier of the second atom of the bond.
 $$$$
 
 PatternBasedTautomerizationRule.BondOrderChange.getOrderChange()

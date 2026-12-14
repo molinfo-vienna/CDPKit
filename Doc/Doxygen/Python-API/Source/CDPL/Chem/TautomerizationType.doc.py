@@ -55,7 +55,7 @@ class TautomerizationType(Boost.Python.instance):
     KETENE_YNOL = 5
 
     ##
-    # \brief Identifier for the nitro ⇄ aci tautomerization rule.
+    # \brief Identifier for the nitro ⇄ aci-nitro tautomerization rule.
     # 
     NITRO_ACI = 6
 

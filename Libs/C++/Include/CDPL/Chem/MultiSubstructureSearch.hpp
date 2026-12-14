@@ -48,8 +48,9 @@ namespace CDPL
          * \brief Evaluates a boolean expression over multiple substructure queries against a target molecular graph.
          *
          * Substructure query molecular graphs are added via addSubstructure() and referenced in the boolean
-         * expression by their 1-based insertion order (e.g. \c "1 AND (2 OR NOT 3)"). The expression is parsed
-         * by setup() and subsequently evaluated for each target molecular graph passed to matches().
+         * expression by their one-based insertion order (e.g. \c "1 AND (2 OR NOT 3)"). The expression is parsed
+         * by setup() and subsequently evaluated for each target molecular graph passed to matches(). A dry run
+         * that is just testing whether an expression is valid can be carried out using the method validate().
          *
          * \since 1.2
          */
@@ -110,7 +111,7 @@ namespace CDPL
             /**
              * \brief Compiles the boolean substructure expression \a qry_expr.
              *
-             * Substructure identifiers in the expression are 1-based and refer to the order in which queries
+             * Substructure identifiers in the expression are one-based and refer to the order in which queries
              * were added via addSubstructure(). Supported operators are \c AND, \c OR, \c XOR and \c NOT.
              *
              * \param qry_expr The boolean expression to compile (an empty string clears the compiled expression).
@@ -120,7 +121,7 @@ namespace CDPL
             /**
              * \brief Validates the syntax of \a qry_expr without compiling it for evaluation.
              * \param qry_expr The expression to validate.
-             * \param max_substr_id Largest accepted substructure identifier. Expressions referencing larger identifiers are rejected.
+             * \param max_substr_id Largest accepted substructure identifier (expressions with larger identifiers values are rejected).
              * \return An empty string if \a qry_expr is well-formed, otherwise an error message describing the failure.
              */
             std::string validate(const std::string& qry_expr, std::size_t max_substr_id);

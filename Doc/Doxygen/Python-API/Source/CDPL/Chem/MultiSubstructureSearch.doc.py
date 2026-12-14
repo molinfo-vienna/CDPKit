@@ -22,7 +22,7 @@
 ##
 # \brief Evaluates a boolean expression over multiple substructure queries against a target molecular graph.
 # 
-# Substructure query molecular graphs are added via addSubstructure() and referenced in the boolean expression by their 1-based insertion order (e.g. <tt>"1 AND (2 OR NOT 3)"</tt>). The expression is parsed by setup() and subsequently evaluated for each target molecular graph passed to matches().
+# Substructure query molecular graphs are added via addSubstructure() and referenced in the boolean expression by their one-based insertion order (e.g. <tt>"1 AND (2 OR NOT 3)"</tt>). The expression is parsed by setup() and subsequently evaluated for each target molecular graph passed to matches(). A dry run that is just testing whether an expression is valid can be carried out using the method validate().
 # 
 # \since 1.2
 # 
@@ -66,11 +66,33 @@ class MultiSubstructureSearch(Boost.Python.instance):
     # 
     def clear() -> None: pass
 
-    def matches(target: MolecularGraph) -> bool: pass
+    ##
+    # \brief Evaluates the configured boolean substructure expression against the target molecular graph <em>molgraph</em>.
+    # 
+    # \param molgraph The target molecular graph.
+    # 
+    # \return <tt>True</tt> if the boolean expression evaluates to True for <em>molgraph</em>, and <tt>False</tt> otherwise (also <tt>False</tt> when no expression has been compiled by setup() yet).
+    # 
+    def matches(molgraph: MolecularGraph) -> bool: pass
 
-    def setup(expr: str = '') -> None: pass
+    ##
+    # \brief Compiles the boolean substructure expression <em>qry_expr</em>.
+    # 
+    # Substructure identifiers in the expression are one-based and refer to the order in which queries were added via addSubstructure(). Supported operators are <tt>AND</tt>, <tt>OR</tt>, <tt>XOR</tt> and <tt>NOT</tt>.
+    # 
+    # \param qry_expr The boolean expression to compile (an empty string clears the compiled expression).
+    # 
+    def setup(qry_expr: str = '') -> None: pass
 
-    def validate(expr: str, max_substr_id: int) -> str: pass
+    ##
+    # \brief Validates the syntax of <em>qry_expr</em> without compiling it for evaluation.
+    # 
+    # \param qry_expr The expression to validate.
+    # \param max_substr_id Largest accepted substructure identifier (expressions with larger identifiers values are rejected).
+    # 
+    # \return An empty string if <em>qry_expr</em> is well-formed, otherwise an error message describing the failure.
+    # 
+    def validate(qry_expr: str, max_substr_id: int) -> str: pass
 
     objectID = property(getObjectID)
 

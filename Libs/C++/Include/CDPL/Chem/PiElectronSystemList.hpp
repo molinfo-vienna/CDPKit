@@ -45,7 +45,7 @@ namespace CDPL
         class MolecularGraph;
 
         /**
-         * \brief Implements the perception of all &pi;-electron systems present in a molecule.
+         * \brief Implements the perception of &pi;-electron systems present in a molecular graph.
          */
         class CDPL_CHEM_API PiElectronSystemList : public ElectronSystemList
         {

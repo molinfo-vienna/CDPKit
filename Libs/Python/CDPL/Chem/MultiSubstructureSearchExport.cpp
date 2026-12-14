@@ -43,8 +43,8 @@ void CDPLPythonChem::exportMultiSubstructureSearch()
         .def("addSubstructure", &Chem::MultiSubstructureSearch::addSubstructure, (python::arg("self"), python::arg("molgraph")))
         .def("getNumSubstructures", &Chem::MultiSubstructureSearch::getNumSubstructures, python::arg("self"))
         .def("clear", &Chem::MultiSubstructureSearch::clear, python::arg("self"))
-        .def("matches", &Chem::MultiSubstructureSearch::matches, (python::arg("self"), python::arg("target")))
-        .def("setup", &Chem::MultiSubstructureSearch::setup, (python::arg("self"), python::arg("expr") = ""))  
-        .def("validate", &Chem::MultiSubstructureSearch::validate, (python::arg("self"), python::arg("expr"), python::arg("max_substr_id")))  
+        .def("matches", &Chem::MultiSubstructureSearch::matches, (python::arg("self"), python::arg("molgraph")))
+        .def("setup", &Chem::MultiSubstructureSearch::setup, (python::arg("self"), python::arg("qry_expr") = ""))  
+        .def("validate", &Chem::MultiSubstructureSearch::validate, (python::arg("self"), python::arg("qry_expr"), python::arg("max_substr_id")))  
         .add_property("numSubstructures", &Chem::MultiSubstructureSearch::getNumSubstructures);
 }

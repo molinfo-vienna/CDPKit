@@ -27,18 +27,16 @@
 class NOTReactionMatchExpression(ReactionMatchExpression):
 
     ##
-    # \brief Constructs the <tt>NOTReactionMatchExpression</tt> object that wraps the match expression instance specified by <em>expr_ptr</em>.
+    # \brief Contructs a copy of the \c NOTReactionMatchExpression instance \a expr.
+    # \param expr The \c NOTReactionMatchExpression instance to copy.
     # 
-    # \param expr_ptr The the match expression instance to wrap.
-    # 
-    def __init__(expr_ptr: NOTReactionMatchExpression) -> None: pass
+    def __init__(expr: NOTReactionMatchExpression) -> None: pass
 
     ##
-    # \brief Constructs the <tt>NOTReactionMatchExpression</tt> object that wraps the match expression instance specified by <em>expr_ptr</em>.
+    # \brief Contructs the \c NOTReactionMatchExpression instance.
+    # \param expr 
     # 
-    # \param expr_ptr The the match expression instance to wrap.
-    # 
-    def __init__(expr_ptr: ReactionMatchExpression) -> None: pass
+    def __init__(expr: ReactionMatchExpression) -> None: pass
 
     ##
     # \brief Replaces the current state with a copy of the state of the \c NOTReactionMatchExpression instance \a expression.

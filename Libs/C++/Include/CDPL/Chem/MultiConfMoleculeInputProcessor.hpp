@@ -82,7 +82,7 @@ namespace CDPL
              * \brief Adds the set of atom 3D coordinates of \a conf_molgraph as a new conformer to \a tgt_molgraph.
              * \param tgt_molgraph The conformer collection target.
              * \param conf_molgraph The molecular graph representing the conformer to add.
-             * \return \c true if the conformer was added, and \c false if the addition failed.
+             * \return \c true if the new conformer was added, and \c false if the addition failed.
              */
             virtual bool addConformation(MolecularGraph& tgt_molgraph, MolecularGraph& conf_molgraph) const = 0;
         };

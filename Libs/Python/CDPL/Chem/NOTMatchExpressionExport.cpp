@@ -50,9 +50,9 @@ namespace
             python::class_<Chem::NOTMatchExpression<ObjType1, ObjType2>, 
                 typename Chem::NOTMatchExpression<ObjType1, ObjType2>::SharedPointer, 
                 python::bases<Chem::MatchExpression<ObjType1, ObjType2> > >(name, python::no_init)
-                .def(python::init<const Chem::NOTMatchExpression<ObjType1, ObjType2>&>((python::arg("self"), python::arg("expr_ptr")))
+                .def(python::init<const Chem::NOTMatchExpression<ObjType1, ObjType2>&>((python::arg("self"), python::arg("expr")))
                      [python::with_custodian_and_ward<1, 2>()])
-                .def(python::init<const typename Chem::MatchExpression<ObjType1, ObjType2>::SharedPointer&>((python::arg("self"), python::arg("expr_ptr")))
+                .def(python::init<const typename Chem::MatchExpression<ObjType1, ObjType2>::SharedPointer&>((python::arg("self"), python::arg("expr")))
                      [python::with_custodian_and_ward<1, 2>()])
                 .def("assign", CDPLPythonBase::copyAssOp<Chem::NOTMatchExpression<ObjType1, ObjType2>>(),
                      (python::arg("self"), python::arg("expression")), 

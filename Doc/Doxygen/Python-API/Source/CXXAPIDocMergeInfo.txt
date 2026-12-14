@@ -135,7 +135,7 @@ long § int
 unsigned int § int
 std::string § str
 
-# --
+# ---
 
 CDPL.*.*Mapping.__delitem__ § CDPL.Util.MultiMap.removeEntry
 
@@ -162,7 +162,7 @@ CDPL.*.*Mapping.__contains__(key) § CDPL.Util.MultiMap.getNumEntries(key)
 
 CDPL.*.*Mapping. § CDPL.Util.MultiMap.
 
-# --
+# ---
 
 CDPL.*.*Histogram.__delitem__ § CDPL.Util.Map.removeEntry
 
@@ -192,7 +192,7 @@ CDPL.*.*Histogram.__contains__(key) § CDPL.Util.Map.containsEntry(key)
 
 CDPL.*.*Histogram. § CDPL.Util.Map.
 
-# --
+# ---
 
 CDPL.*.*.__getitem__(key) § CDPL.Base.PropertyContainer.getProperty(key,throw_)
 Otherwise an empty Base.Any instance gets returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt> § Otherwise a Base.ItemNotFound exception will be thrown

@@ -20,7 +20,7 @@
 #
 
 ##
-# \brief Implements the perception of all &pi;-electron systems present in a molecule.
+# \brief Implements the perception of &pi;-electron systems present in a molecular graph.
 # 
 class PiElectronSystemList(ElectronSystemList):
 

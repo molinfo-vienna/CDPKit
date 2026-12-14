@@ -20,14 +20,14 @@
 #
 
 ##
-# \brief Implementation of the nitro &harr; aci-nitro tautomerization rule.
-# 
-# The rule is registered with TautomerizationType.NITRO_ACI and uses PatternBasedTautomerizationRule to encode the <em>SMARTS</em> patterns and bond order transformations required for the interconversion of nitro and aci-nitro tautomers.
+# \brief Chem.TautomerizationRule implementation for the generation of nitro ⇄ aci-nitro tautomers.
 # 
 class NitroAciTautomerization(PatternBasedTautomerizationRule):
 
     ##
     # \brief Constructs the <tt>NitroAciTautomerization</tt> instance and registers the <em>SMARTS</em> patterns and bond order changes of the rule.
+    # 
+    # Numeric rule identifier: Chem.TautomerizationType.NITRO_ACI.
     # 
     def __init__() -> None: pass
 

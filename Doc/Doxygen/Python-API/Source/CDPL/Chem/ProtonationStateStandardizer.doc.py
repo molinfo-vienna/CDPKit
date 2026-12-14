@@ -25,7 +25,7 @@
 class ProtonationStateStandardizer(Boost.Python.instance):
 
     ##
-    # \brief Selects the objective driving the protonation-state adjustment.
+    # \brief Selects the objective driving the protonation state adjustment.
     # 
     class Flavor(Boost.Python.enum):
 
@@ -78,23 +78,23 @@ class ProtonationStateStandardizer(Boost.Python.instance):
     def assign(standardizer: ProtonationStateStandardizer) -> ProtonationStateStandardizer: pass
 
     ##
-    # \brief Adjusts the protonation state of <em>mol</em> in place according to the selected <em>flavor</em>.
+    # \brief Adjusts the protonation state of <em>mol</em> in place according to the selected objective <em>flavor</em>.
     # 
     # \param mol The molecule to standardize (modified in place).
-    # \param flavor The protonation-state objective.
+    # \param flavor The protonation state adjustment objective.
     # 
-    # \return <tt>True</tt> if the molecule was modified, and <tt>False</tt> otherwise.
+    # \return <tt>True</tt> if <em>mol</em> was modified, and <tt>False</tt> otherwise.
     # 
     def standardize(mol: Molecule, flavor: Flavor) -> bool: pass
 
     ##
-    # \brief Writes a standardized copy of <em>mol</em> to <em>std_mol</em> without modifying <em>mol</em>.
+    # \brief Copies <em>mol</em> to <em>std_mol</em> and adjusts the protonation state of <em>std_mol</em> according to the selected objective <em>flavor</em>.
     # 
     # \param mol The input molecule.
-    # \param std_mol The output molecule receiving the standardized copy.
-    # \param flavor The protonation-state objective.
+    # \param std_mol The output molecule receiving the standardized copy of <em>mol</em>.
+    # \param flavor The protonation state adjustment objective.
     # 
-    # \return <tt>True</tt> if the output differs from the input, and <tt>False</tt> otherwise.
+    # \return <tt>True</tt> if <em>std_mol</em> differs from <em>mol</em>, and <tt>False</tt> otherwise.
     # 
     def standardize(mol: Molecule, std_mol: Molecule, flavor: Flavor) -> bool: pass
 

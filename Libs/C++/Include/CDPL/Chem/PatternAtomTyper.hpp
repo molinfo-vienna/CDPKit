@@ -46,9 +46,9 @@ namespace CDPL
     {
 
         /**
-         * \brief Assigns numeric labels to specific atoms of a molecular graph that are described by substructure patterns.
+         * \brief Assigns numeric labels to specific molecular graph atoms that are described by substructure search patterns.
          *
-         * Patterns are added via addPattern() (each pattern carries a query molecular graph, an atom-label value, a priority and
+         * Patterns are added via addPattern() (each pattern carries a query molecular graph, an atom label value, a priority and
          * match-handling flags). On execute() the typer iterates the registered patterns in priority order,
          * runs each as a substructure query and assigns the corresponding atom label to every matched atom
          * unless the atom has already received a label from a pattern with higher priority.
@@ -91,9 +91,9 @@ namespace CDPL
                 /**
                  * \brief Constructs a \c %Pattern instance for the specified values.
                  * \param molgraph The query molecular graph.
-                 * \param atom_label The atom label to assign to atoms matching this pattern.
+                 * \param atom_label The label to assign to atoms matching this pattern.
                  * \param priority The priority of this pattern (higher-priority patterns are evaluated first).
-                 * \param all_matches If \c true, every match of \a molgraph in the target is processed. If \c false, only the first match is processed.
+                 * \param all_matches If \c true, every match of \a molgraph in the target is processed. If \c false, only the first match.
                  * \param unique_matches If \c true, only one of multiple equivalent substructure mappings is reported per match.
                  */
                 Pattern(const MolecularGraph::SharedPointer& molgraph, std::size_t atom_label = 0, std::size_t priority = 0,
@@ -113,13 +113,13 @@ namespace CDPL
 
                 /**
                  * \brief Returns the atom label assigned by this pattern.
-                 * \return The atom-label value.
+                 * \return The atom label value.
                  */
                 std::size_t getAtomLabel() const;
 
                 /**
                  * \brief Tells whether all substructure matches are processed.
-                 * \return \c true if all matches are processed, and \c false if only the first match is.
+                 * \return \c true if all matches are processed, and \c false if only the first match.
                  */
                 bool processAllMatches() const;
 
@@ -157,16 +157,16 @@ namespace CDPL
             /**
              * \brief Registers a new pattern by its query molecular graph and per-pattern settings.
              * \param molgraph The query molecular graph.
-             * \param atom_label The atom label to assign to matched atoms.
+             * \param atom_label The label to assign to matched atoms.
              * \param priority The pattern's priority (higher priority patterns are evaluated first).
-             * \param all_matches If \c true, every match of the query is processed. Otherwise, only the first.
-             * \param unique_matches If \c true, only one of multiple equivalent substructure mappings is processed per match.
+             * \param all_matches If \c true, every match of the query is processed. If \c false, only the first match.
+             * \param unique_matches If \c true, only one of multiple equivalent substructure mappings is processed.
              */
             void addPattern(const MolecularGraph::SharedPointer& molgraph, std::size_t atom_label = 0, std::size_t priority = 0,
                             bool all_matches = true, bool unique_matches = false);
 
             /**
-             * \brief Appends a copy of the pre-built pattern \a pattern.
+             * \brief Appends a copy of the pattern \a pattern.
              * \param pattern The pattern to copy and register.
              */
             void addPattern(const Pattern& pattern);
@@ -271,20 +271,20 @@ namespace CDPL
             /**
              * \brief Returns the index of the pattern that produced the label of the atom at index \a idx.
              * \param idx The zero-based atom index.
-             * \return The matching pattern index (returns an undefined value if hasAtomLabel(idx) is \c false).
+             * \return The zero-based index of the matching pattern (returns an undefined value if <tt>hasAtomLabel(idx) == false</tt>).
              * \throw Base::IndexError if \a idx is not in the range <i>[0, N)</i>, where <i>N</i> is the number of atoms of the molecular graph last processed by execute().
              */
             std::size_t getPatternIndex(std::size_t idx) const;
 
             /**
              * \brief Runs the registered patterns against \a molgraph and assigns atom labels accordingly.
-             * \param molgraph The molecular graph to be typed.
+             * \param molgraph The molecular graph whose atoms shall be labeled.
              */
             void execute(const MolecularGraph& molgraph);
 
             /**
-             * \brief Replaces the state of this typer by a copy of the state of \a typer.
-             * \param typer The source \c %PatternAtomTyper.
+             * \brief Replaces the current state by a copy of the state of the \c %PatternAtomTyper instance \a typer.
+             * \param typer The \c %PatternAtomTyper instance to copy.
              * \return A reference to itself.
              */
             PatternAtomTyper& operator=(const PatternAtomTyper& typer);

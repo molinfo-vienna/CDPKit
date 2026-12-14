@@ -53,9 +53,9 @@ namespace CDPL
         /**
          * \brief Substructure search pattern-based implementation of the Chem::TautomerizationRule interface.
          *
-         * The rule is configured with a set of <em>transformation patterns</em> describing
+         * The rule is configured with a set of transformation patterns describing
          * the source substructure together with per-atom pair bond order changes that apply when the pattern
-         * matches plus optional <em>exclude patterns</em> (substructures that, when present, suppress the
+         * matches plus optional exclude patterns (substructures that, when present, suppress the
          * application of the rule). The setup() / generate() pair from the base class then enumerates the
          * tautomers reachable from the parent molecular graph by applying the configured transformations.
          */
@@ -69,7 +69,7 @@ namespace CDPL
             typedef std::shared_ptr<PatternBasedTautomerizationRule> SharedPointer;
 
             /**
-             * \brief Encodes a single bond order change between two pattern atoms that gets applied when the parent
+             * \brief Encodes an order change of the bond between two pattern atoms that gets applied when the parent
              *        transformation pattern matches.
              */
             struct BondOrderChange
@@ -93,7 +93,8 @@ namespace CDPL
 
             /**
              * \brief Constructs the \c %PatternBasedTautomerizationRule instance with the given rule identifier.
-             * \param rule_id The rule identifier (returned by getID()).
+             * \param rule_id The rule identifier
+             * \see getID()
              */
             PatternBasedTautomerizationRule(unsigned int rule_id);
 

@@ -64,7 +64,7 @@ namespace CDPL
             typedef std::shared_ptr<ProtonationStateStandardizer> SharedPointer;
 
             /**
-             * \brief Selects the objective driving the protonation-state adjustment.
+             * \brief Selects the objective driving the protonation state adjustment.
              */
             enum Flavor
             {
@@ -97,19 +97,19 @@ namespace CDPL
             ProtonationStateStandardizer(const ProtonationStateStandardizer& standardizer);
 
             /**
-             * \brief Adjusts the protonation state of \a mol in place according to the selected \a flavor.
+             * \brief Adjusts the protonation state of \a mol in place according to the selected objective \a flavor.
              * \param mol The molecule to standardize (modified in place).
-             * \param flavor The protonation-state objective.
-             * \return \c true if the molecule was modified, and \c false otherwise.
+             * \param flavor The protonation state adjustment objective.
+             * \return \c true if \a mol was modified, and \c false otherwise.
              */
             bool standardize(Molecule& mol, Flavor flavor);
 
             /**
-             * \brief Writes a standardized copy of \a mol to \a std_mol without modifying \a mol.
+             * \brief Copies \a mol to \a std_mol and adjusts the protonation state of \a std_mol according to the selected objective \a flavor.
              * \param mol The input molecule.
-             * \param std_mol The output molecule receiving the standardized copy.
-             * \param flavor The protonation-state objective.
-             * \return \c true if the output differs from the input, and \c false otherwise.
+             * \param std_mol The output molecule receiving the standardized copy of \a mol.
+             * \param flavor The protonation state adjustment objective.
+             * \return \c true if \a std_mol differs from \a mol, and \c false otherwise.
              */
             bool standardize(const Molecule& mol, Molecule& std_mol, Flavor flavor);
 
