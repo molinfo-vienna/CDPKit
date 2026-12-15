@@ -101,7 +101,7 @@ namespace CDPL
 
             /**
              * \brief Specifies the reaction data block associated with the reaction (typically read from/written to
-             *        the data section of an <em>MDL RD-File</em>).
+             *        the data section of an <em>MDL RD-File</em> record).
              *
              * \valuetype Chem::StringDataBlock::SharedPointer
              */

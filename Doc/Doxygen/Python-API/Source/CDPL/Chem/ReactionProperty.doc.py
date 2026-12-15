@@ -74,7 +74,7 @@ class ReactionProperty(Boost.Python.instance):
     ATOM_MAPPING = CDPL.Base.LookupKey('ATOM_MAPPING')
 
     ##
-    # \brief Specifies the reaction data block associated with the reaction (typically read from/written to the data section of an <em>MDL RD-File</em>).
+    # \brief Specifies the reaction data block associated with the reaction (typically read from/written to the data section of an <em>MDL RD-File</em> record).
     # 
     # \valuetype  Chem.StringDataBlock
     # 

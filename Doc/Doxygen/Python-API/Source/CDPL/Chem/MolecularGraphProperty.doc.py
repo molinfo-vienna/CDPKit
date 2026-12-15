@@ -144,7 +144,7 @@ class MolecularGraphProperty(Boost.Python.instance):
     CONFORMER_ENERGIES = CDPL.Base.LookupKey('CONFORMER_ENERGIES')
 
     ##
-    # \brief Specifies the structure data block associated with the molecular graph (typically read from/written to <em>MDL SD-file</em> data fields).
+    # \brief Specifies the structure data block associated with the molecular graph (typically read from/written to the data section of an <em>MDL SD-file</em> record).
     # 
     # \valuetype  Chem.StringDataBlock
     # 

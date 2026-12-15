@@ -48,34 +48,32 @@ namespace CDPL
         {
 
             /**
-             * \brief Default value of the Chem::ReactionProperty::NAME property (empty string).
+             * \brief Default value of the Chem::ReactionProperty::NAME property.
              */
             extern CDPL_CHEM_API const std::string                        NAME;
             
             /**
-             * \brief Default value of the Chem::ReactionProperty::COMMENT property (empty string).
+             * \brief Default value of the Chem::ReactionProperty::COMMENT property.
              */
             extern CDPL_CHEM_API const std::string                        COMMENT;
             
             /**
-             * \brief Default value of the Chem::ReactionProperty::MATCH_CONSTRAINTS property
-             *        (empty Chem::MatchConstraintList).
+             * \brief Default value of the Chem::ReactionProperty::MATCH_CONSTRAINTS property.
              */
             extern CDPL_CHEM_API const MatchConstraintList::SharedPointer MATCH_CONSTRAINTS;
             
             /**
-             * \brief Default value of the Chem::ReactionProperty::MDL_RXN_FILE_VERSION property
-             *        (Chem::MDLDataFormatVersion::UNDEF).
+             * \brief Default value of the Chem::ReactionProperty::MDL_RXN_FILE_VERSION property.
              */
             extern CDPL_CHEM_API const unsigned int                       MDL_RXN_FILE_VERSION;
             
             /**
-             * \brief Default value of the Chem::ReactionProperty::MDL_PROGRAM_NAME property (\c "CDPL").
+             * \brief Default value of the Chem::ReactionProperty::MDL_PROGRAM_NAME property.
              */
             extern CDPL_CHEM_API const std::string                        MDL_PROGRAM_NAME;
             
             /**
-             * \brief Default value of the Chem::ReactionProperty::MDL_USER_INITIALS property (empty string).
+             * \brief Default value of the Chem::ReactionProperty::MDL_USER_INITIALS property.
              */
             extern CDPL_CHEM_API const std::string                        MDL_USER_INITIALS;
         } // namespace ReactionPropertyDefault
