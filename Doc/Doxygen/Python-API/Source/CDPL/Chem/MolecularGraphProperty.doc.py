@@ -97,7 +97,7 @@ class MolecularGraphProperty(Boost.Python.instance):
     ##
     # \brief Specifies the substructure match expression associated with the molecular graph.
     # 
-    # \valuetype  Chem.MatchExpression<Chem.MolecularGraph>
+    # \valuetype  Chem.MolecularGraphMatchExpression
     # 
     MATCH_EXPRESSION = CDPL.Base.LookupKey('MATCH_EXPRESSION')
 

@@ -67,7 +67,7 @@ namespace CDPL
             /**
              * \brief Specifies a creation/modification timestamp associated with the reaction.
              *
-             * \valuetype std::time_t
+             * \valuetype \c std::time_t
              */
             extern CDPL_CHEM_API const Base::LookupKey TIMESTAMP;
 

@@ -53,21 +53,21 @@ class SubstructureSearch(Boost.Python.instance):
     def getObjectID() -> int: pass
 
     ##
-    # \brief Installs a function that resolves the Chem.AtomMatchExpression implementation instance for a query atom.
+    # \brief Installs a function that resolves the match expression for a query atom.
     # 
     # \param func The accessor function to use.
     # 
     def setAtomMatchExpressionFunction(func: AtomMatchExpressionPtrAtomFunctor) -> None: pass
 
     ##
-    # \brief Installs a function that resolves the Chem.BondMatchExpression implementation instance for a query bond.
+    # \brief Installs a function that resolves the match expression for a query bond.
     # 
     # \param func The accessor function to use.
     # 
     def setBondMatchExpressionFunction(func: BondMatchExpressionPtrBondFunctor) -> None: pass
 
     ##
-    # \brief Installs a function that resolves the Chem.MolecularGraphMatchExpression implementation instance for the query molecular graph.
+    # \brief Installs a function that resolves the match expression for the query molecular graph.
     # 
     # \param func The accessor function to use.
     # 
