@@ -25,17 +25,17 @@
 class OrthogonalPiPiInteractionScore(FeatureInteractionScore):
 
     ##
-    # \brief Default minimum horizontal (in-plane) ring-center separation in &Aring;ngstrom.
+    # \brief Default minimum horizontal (in-plane) ring center separation in &Aring;ngstrom.
     # 
     DEF_MIN_H_DISTANCE = 4.0
 
     ##
-    # \brief Default maximum horizontal (in-plane) ring-center separation in &Aring;ngstrom.
+    # \brief Default maximum horizontal (in-plane) ring center separation in &Aring;ngstrom.
     # 
     DEF_MAX_H_DISTANCE = 6.0
 
     ##
-    # \brief Default maximum vertical (out-of-plane) ring-center separation in &Aring;ngstrom.
+    # \brief Default maximum vertical (out-of-plane) ring center separation in &Aring;ngstrom.
     # 
     DEF_MAX_V_DISTANCE = 1.4
 
@@ -75,21 +75,21 @@ class OrthogonalPiPiInteractionScore(FeatureInteractionScore):
     def setAngleScoringFunction(func: DoubleDoubleFunctor) -> None: pass
 
     ##
-    # \brief Returns the currently configured minimum horizontal ring-center separation.
+    # \brief Returns the currently configured minimum horizontal ring center separation.
     # 
     # \return The minimum horizontal distance.
     # 
     def getMinHDistance() -> float: pass
 
     ##
-    # \brief Returns the currently configured maximum horizontal ring-center separation.
+    # \brief Returns the currently configured maximum horizontal ring center separation.
     # 
     # \return The maximum horizontal distance.
     # 
     def getMaxHDistance() -> float: pass
 
     ##
-    # \brief Returns the currently configured maximum vertical ring-center separation.
+    # \brief Returns the currently configured maximum vertical ring center separation.
     # 
     # \return The maximum vertical distance.
     # 

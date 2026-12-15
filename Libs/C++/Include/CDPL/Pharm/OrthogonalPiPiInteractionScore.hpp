@@ -51,17 +51,17 @@ namespace CDPL
 
           public:
             /**
-             * \brief Default maximum vertical (out-of-plane) ring-center separation in &Aring;ngstrom.
+             * \brief Default maximum vertical (out-of-plane) ring center separation in &Aring;ngstrom.
              */
             static constexpr double DEF_MAX_V_DISTANCE = 1.4;
 
             /**
-             * \brief Default minimum horizontal (in-plane) ring-center separation in &Aring;ngstrom.
+             * \brief Default minimum horizontal (in-plane) ring center separation in &Aring;ngstrom.
              */
             static constexpr double DEF_MIN_H_DISTANCE = 4.0;
 
             /**
-             * \brief Default maximum horizontal (in-plane) ring-center separation in &Aring;ngstrom.
+             * \brief Default maximum horizontal (in-plane) ring center separation in &Aring;ngstrom.
              */
             static constexpr double DEF_MAX_H_DISTANCE = 6.0;
 
@@ -96,19 +96,19 @@ namespace CDPL
                                            double max_v_dist = DEF_MAX_V_DISTANCE, double max_ang = DEF_MAX_ANGLE);
 
             /**
-             * \brief Returns the currently configured minimum horizontal ring-center separation.
+             * \brief Returns the currently configured minimum horizontal ring center separation.
              * \return The minimum horizontal distance.
              */
             double getMinHDistance() const;
 
             /**
-             * \brief Returns the currently configured maximum horizontal ring-center separation.
+             * \brief Returns the currently configured maximum horizontal ring center separation.
              * \return The maximum horizontal distance.
              */
             double getMaxHDistance() const;
 
             /**
-             * \brief Returns the currently configured maximum vertical ring-center separation.
+             * \brief Returns the currently configured maximum vertical ring center separation.
              * \return The maximum vertical distance.
              */
             double getMaxVDistance() const;

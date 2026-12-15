@@ -155,17 +155,17 @@ namespace CDPL
             std::size_t getNumBondStereoCenters() const;
 
             /**
-             * \brief Returns the stereo-center data for the atom stereo center at index \a idx.
-             * \param idx The zero-based stereo-center index.
-             * \return A \c const reference to the stereo-center data.
+             * \brief Returns the stereo center data for the atom stereo center at index \a idx.
+             * \param idx The zero-based stereo center index.
+             * \return A \c const reference to the stereo center data.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumAtomStereoCenters()).
              */
             const StereoCenterData& getAtomStereoCenterData(std::size_t idx) const;
 
             /**
-             * \brief Returns the stereo-center data for the bond stereo center at index \a idx.
-             * \param idx The zero-based stereo-center index.
-             * \return A \c const reference to the stereo-center data.
+             * \brief Returns the stereo center data for the bond stereo center at index \a idx.
+             * \param idx The zero-based stereo center index.
+             * \return A \c const reference to the stereo center data.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumBondStereoCenters()).
              */
             const StereoCenterData& getBondStereoCenterData(std::size_t idx) const;
@@ -230,13 +230,13 @@ namespace CDPL
             void addDefaultDistanceConstraints(Util::DG3DCoordinatesGenerator& coords_gen);
 
             /**
-             * \brief Adds volume constraints enforcing the registered atom stereo-center configurations to \a coords_gen.
+             * \brief Adds volume constraints enforcing the registered atom stereo center configurations to \a coords_gen.
              * \param coords_gen The coordinates generator to add the constraints to.
              */
             void addAtomConfigurationConstraints(Util::DG3DCoordinatesGenerator& coords_gen);
 
             /**
-             * \brief Adds distance and volume constraints enforcing the registered bond stereo-center configurations to \a coords_gen.
+             * \brief Adds distance and volume constraints enforcing the registered bond stereo center configurations to \a coords_gen.
              * \param coords_gen The coordinates generator to add the constraints to.
              */
             void addBondConfigurationConstraints(Util::DG3DCoordinatesGenerator& coords_gen);

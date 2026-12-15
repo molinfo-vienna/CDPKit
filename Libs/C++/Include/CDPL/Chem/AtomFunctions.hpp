@@ -1039,14 +1039,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::AtomProperty::REACTION_CENTER_STATUS property of the atom \a atom.
          * \param atom The atom for which to return the property value.
-         * \return The stored reaction-center status (see namespace Chem::ReactionCenterStatus).
+         * \return The stored reaction center status (see namespace Chem::ReactionCenterStatus).
          */
         CDPL_CHEM_API unsigned int getReactionCenterStatus(const Atom& atom);
 
         /**
          * \brief Sets the value of the Chem::AtomProperty::REACTION_CENTER_STATUS property of the atom \a atom to \a status.
          * \param atom The atom for which to set the property value.
-         * \param status The new reaction-center status (see namespace Chem::ReactionCenterStatus).
+         * \param status The new reaction center status (see namespace Chem::ReactionCenterStatus).
          */
         CDPL_CHEM_API void setReactionCenterStatus(Atom& atom, unsigned int status);
 

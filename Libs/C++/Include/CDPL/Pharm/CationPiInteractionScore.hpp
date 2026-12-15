@@ -43,19 +43,19 @@ namespace CDPL
 
         /**
          * \brief Pharm::FeatureInteractionScore implementation that scores an aromatic/cationic feature pair by combining
-         *        per-component scores for cation-to-ring-center distance and cation-displacement to ring-plane-normal angle.
+         *        per-component scores for cation-to-ring center distance and cation-displacement to ring-plane-normal angle.
          */
         class CDPL_PHARM_API CationPiInteractionScore : public FeatureInteractionScore
         {
 
           public:
             /**
-             * \brief Default minimum cation-to-aromatic-center distance in &Aring;ngstrom.
+             * \brief Default minimum cation-to-aromatic center distance in &Aring;ngstrom.
              */
             static constexpr double DEF_MIN_DISTANCE = 3.5;
 
             /**
-             * \brief Default maximum cation-to-aromatic-center distance in &Aring;ngstrom.
+             * \brief Default maximum cation-to-aromatic center distance in &Aring;ngstrom.
              */
             static constexpr double DEF_MAX_DISTANCE = 5.5;
 

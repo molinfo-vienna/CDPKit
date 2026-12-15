@@ -27,21 +27,21 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the name (or title) of the reaction.
     # 
-    # \valuetype  <tt>str</tt>
+    # \valuetype  <tt>std::string</tt>
     # 
     NAME = CDPL.Base.LookupKey('NAME')
 
     ##
     # \brief Specifies a free-text comment associated with the reaction.
     # 
-    # \valuetype  <tt>str</tt>
+    # \valuetype  <tt>std::string</tt>
     # 
     COMMENT = CDPL.Base.LookupKey('COMMENT')
 
     ##
     # \brief Specifies a creation/modification timestamp associated with the reaction.
     # 
-    # \valuetype  int
+    # \valuetype  std::time_t
     # 
     TIMESTAMP = CDPL.Base.LookupKey('TIMESTAMP')
 
@@ -83,7 +83,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the user initials stored in the <em>MDL Rxn-File</em> header.
     # 
-    # \valuetype  <tt>str</tt> 
+    # \valuetype  <tt>std::string</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_USER_INITIALS = CDPL.Base.LookupKey('MDL_USER_INITIALS')
@@ -91,7 +91,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the program name stored in the <em>MDL Rxn-File</em> header.
     # 
-    # \valuetype  <tt>str</tt> 
+    # \valuetype  <tt>std::string</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_PROGRAM_NAME = CDPL.Base.LookupKey('MDL_PROGRAM_NAME')
@@ -99,7 +99,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the <em>MDL</em> registry number of the reaction.
     # 
-    # \valuetype  <tt>int</tt> 
+    # \valuetype  <tt>std::size_t</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_REGISTRY_NUMBER = CDPL.Base.LookupKey('MDL_REGISTRY_NUMBER')
@@ -115,7 +115,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the <em>MDL</em> internal registry number string of the reaction.
     # 
-    # \valuetype  <tt>str</tt> 
+    # \valuetype  <tt>std::string</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_INTERNAL_REGISTRY_NUMBER = CDPL.Base.LookupKey('MDL_INTERNAL_REGISTRY_NUMBER')
@@ -123,7 +123,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the <em>MDL</em> external registry number string of the reaction.
     # 
-    # \valuetype  <tt>str</tt> 
+    # \valuetype  <tt>std::string</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_EXTERNAL_REGISTRY_NUMBER = CDPL.Base.LookupKey('MDL_EXTERNAL_REGISTRY_NUMBER')
@@ -131,7 +131,7 @@ class ReactionProperty(Boost.Python.instance):
     ##
     # \brief Specifies the <em>MDL Rxn-File</em> version (see class Chem.MDLDataFormatVersion).
     # 
-    # \valuetype  <tt>int</tt> 
+    # \valuetype  <tt>unsigned int</tt> 
     # \see [\ref CTFILE]
     # 
     MDL_RXN_FILE_VERSION = CDPL.Base.LookupKey('MDL_RXN_FILE_VERSION')

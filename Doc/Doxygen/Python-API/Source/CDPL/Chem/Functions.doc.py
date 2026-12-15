@@ -2761,7 +2761,7 @@ def clearRadicalType(atom: Atom) -> None: pass
 # \brief Sets the value of the Chem.AtomProperty.REACTION_CENTER_STATUS property of the atom <em>atom</em> to <em>status</em>.
 # 
 # \param atom The atom for which to set the property value.
-# \param status The new reaction-center status (see class Chem.ReactionCenterStatus).
+# \param status The new reaction center status (see class Chem.ReactionCenterStatus).
 # 
 def setReactionCenterStatus(atom: Atom, status: int) -> None: pass
 
@@ -2779,7 +2779,7 @@ def hasReactionCenterStatus(atom: Atom) -> bool: pass
 # 
 # \param atom The atom for which to return the property value.
 # 
-# \return The stored reaction-center status (see class Chem.ReactionCenterStatus).
+# \return The stored reaction center status (see class Chem.ReactionCenterStatus).
 # 
 def getReactionCenterStatus(atom: Atom) -> int: pass
 
@@ -2794,7 +2794,7 @@ def clearReactionCenterStatus(atom: Atom) -> None: pass
 # \brief Sets the value of the Chem.BondProperty.REACTION_CENTER_STATUS property of the bond <em>bond</em> to <em>status</em>.
 # 
 # \param bond The bond for which to set the property value.
-# \param status The new reaction-center status (see class Chem.ReactionCenterStatus).
+# \param status The new reaction center status (see class Chem.ReactionCenterStatus).
 # 
 def setReactionCenterStatus(bond: Bond, status: int) -> None: pass
 
@@ -2812,7 +2812,7 @@ def hasReactionCenterStatus(bond: Bond) -> bool: pass
 # 
 # \param bond The bond for which to return the property value.
 # 
-# \return The stored reaction-center status (see class Chem.ReactionCenterStatus).
+# \return The stored reaction center status (see class Chem.ReactionCenterStatus).
 # 
 def getReactionCenterStatus(bond: Bond) -> int: pass
 
@@ -4310,10 +4310,10 @@ def editSubstructures(mol: Molecule, search_ptns: str, result_ptn: str, exclude_
 def extendBoundingBox(min: Math.Vector3D, max: Math.Vector3D, coords: Math.Vector3D, reset: bool = False) -> None: pass
 
 ##
-# \brief Collects every atom and bond of the molecular graph <em>molgraph</em> that carries a reaction-center flag into the fragment <em>rxn_center</em>.
+# \brief Collects every atom and bond of the molecular graph <em>molgraph</em> that carries a reaction center flag into the fragment <em>rxn_center</em>.
 # 
 # \param molgraph The molecular graph.
-# \param rxn_center The output fragment receiving the reaction-center atoms and bonds.
+# \param rxn_center The output fragment receiving the reaction center atoms and bonds.
 # 
 def extractReactionCenter(molgraph: MolecularGraph, rxn_center: Fragment) -> None: pass
 

@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Abstract base class for chemical reactions composed of role-tagged reaction components of type Chem.Molecule.
+# \brief Abstract base class for chemical reaction data composed of role-tagged reaction components of type Chem.Molecule.
 # 
-# Each component carries a reaction role that is specified by one of the constants declared in class Chem.ReactionRole. Reaction roles divide the components into three different subsets: reactants, agents/catalysts and products. For component management/access the methods getComponentRole(), getNumComponents(), getComponent(), getComponentsBegin() and getComponentsEnd() are available. For reaction editing the methods addComponent(), removeComponent(), swapComponentRoles() and clear(). The method clone() allows the creation of polymorphic deep copies and reaction properties can be stored/retrieved via the methods of the Base.PropertyContainer base class.
+# Each component carries a reaction role that is specified by one of the constants defined in class Chem.ReactionRole. %Reaction roles divide the components into three different subsets: reactants, agents/catalysts and products. For component management/access the methods getComponentRole(), getNumComponents(), getComponent(), getReactants(), getAgents() and getProducts() are available. For reaction editing the methods addComponent(), removeComponent(), swapComponentRoles() and clear(). The method clone() allows the creation of polymorphic deep copies and reaction properties can be stored/retrieved via the methods of the Base.PropertyContainer base class.
 # 
 class Reaction(Base.PropertyContainer):
 

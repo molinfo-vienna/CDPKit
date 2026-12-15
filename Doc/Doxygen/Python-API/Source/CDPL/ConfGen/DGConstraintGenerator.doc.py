@@ -126,22 +126,22 @@ class DGConstraintGenerator(Boost.Python.instance):
     def getNumAtomStereoCenters() -> int: pass
 
     ##
-    # \brief Returns the stereo-center data for the atom stereo center at index <em>idx</em>.
+    # \brief Returns the stereo center data for the atom stereo center at index <em>idx</em>.
     # 
-    # \param idx The zero-based stereo-center index.
+    # \param idx The zero-based stereo center index.
     # 
-    # \return The stereo-center data. 
+    # \return The stereo center data. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumAtomStereoCenters()).
     # 
     def getAtomStereoCenterData(idx: int) -> StereoCenterData: pass
 
     ##
-    # \brief Returns the stereo-center data for the bond stereo center at index <em>idx</em>.
+    # \brief Returns the stereo center data for the bond stereo center at index <em>idx</em>.
     # 
-    # \param idx The zero-based stereo-center index.
+    # \param idx The zero-based stereo center index.
     # 
-    # \return The stereo-center data. 
+    # \return The stereo center data. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumBondStereoCenters()).
     # 
@@ -197,14 +197,14 @@ class DGConstraintGenerator(Boost.Python.instance):
     def addBondPlanarityConstraints(coords_gen: Util.DG3DCoordinatesGenerator) -> None: pass
 
     ##
-    # \brief Adds volume constraints enforcing the registered atom stereo-center configurations to <em>coords_gen</em>.
+    # \brief Adds volume constraints enforcing the registered atom stereo center configurations to <em>coords_gen</em>.
     # 
     # \param coords_gen The coordinates generator to add the constraints to.
     # 
     def addAtomConfigurationConstraints(coords_gen: Util.DG3DCoordinatesGenerator) -> None: pass
 
     ##
-    # \brief Adds distance and volume constraints enforcing the registered bond stereo-center configurations to <em>coords_gen</em>.
+    # \brief Adds distance and volume constraints enforcing the registered bond stereo center configurations to <em>coords_gen</em>.
     # 
     # \param coords_gen The coordinates generator to add the constraints to.
     # 

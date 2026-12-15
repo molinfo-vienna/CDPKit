@@ -575,9 +575,9 @@ namespace CDPL
 
 
         /**
-         * \brief Collects every atom and bond of the molecular graph \a molgraph that carries a reaction-center flag into the fragment \a rxn_center.
+         * \brief Collects every atom and bond of the molecular graph \a molgraph that carries a reaction center flag into the fragment \a rxn_center.
          * \param molgraph The molecular graph.
-         * \param rxn_center The output fragment receiving the reaction-center atoms and bonds.
+         * \param rxn_center The output fragment receiving the reaction center atoms and bonds.
          */
         CDPL_CHEM_API void extractReactionCenter(const MolecularGraph& molgraph, Fragment& rxn_center);
 

@@ -233,7 +233,7 @@ class AtomProperty(Boost.Python.instance):
     MOL2_SUBSTRUCTURE_CHAIN = CDPL.Base.LookupKey('MOL2_SUBSTRUCTURE_CHAIN')
 
     ##
-    # \brief Specifies the reaction-center status of the atom (see class Chem.ReactionCenterStatus).
+    # \brief Specifies the reaction center status of the atom (see class Chem.ReactionCenterStatus).
     # 
     # \valuetype  <tt>int</tt>
     # 

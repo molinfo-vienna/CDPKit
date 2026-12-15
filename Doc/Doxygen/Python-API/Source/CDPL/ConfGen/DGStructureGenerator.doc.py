@@ -92,14 +92,14 @@ class DGStructureGenerator(Boost.Python.instance):
     ##
     # \brief Returns the number of atom stereo centers in the set-up molecular graph.
     # 
-    # \return The atom stereo-center count.
+    # \return The atom stereo center count.
     # 
     def getNumAtomStereoCenters() -> int: pass
 
     ##
     # \brief Returns the number of bond stereo centers in the set-up molecular graph.
     # 
-    # \return The bond stereo-center count.
+    # \return The bond stereo center count.
     # 
     def getNumBondStereoCenters() -> int: pass
 

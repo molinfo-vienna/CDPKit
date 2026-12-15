@@ -288,25 +288,25 @@ namespace CDPL
 
             /**
              * \brief Enables or disables the generation of starting transformations at color (pharmacophore) feature centers.
-             * \param generate \c true to enable the color-center starts, and \c false to disable them.
+             * \param generate \c true to enable the color center starts, and \c false to disable them.
              */
             void genColorCenterStarts(bool generate);
 
             /**
              * \brief Tells whether starting transformations at color (pharmacophore) feature centers are generated.
-             * \return \c true if color-center starts are generated, and \c false otherwise.
+             * \return \c true if color center starts are generated, and \c false otherwise.
              */
             bool genColorCenterStarts() const;
 
             /**
              * \brief Enables or disables the generation of starting transformations at non-color (shape) element centers.
-             * \param generate \c true to enable the non-color-center starts, and \c false to disable them.
+             * \param generate \c true to enable the non-color center starts, and \c false to disable them.
              */
             void genNonColorCenterStarts(bool generate);
 
             /**
              * \brief Tells whether starting transformations at non-color (shape) element centers are generated.
-             * \return \c true if non-color-center starts are generated, and \c false otherwise.
+             * \return \c true if non-color center starts are generated, and \c false otherwise.
              */
             bool genNonColorCenterStarts() const;
 
@@ -323,37 +323,37 @@ namespace CDPL
             bool genRandomStarts() const;
 
             /**
-             * \brief Specifies whether element-/color-center starts shall be generated for centers of the aligned shape.
+             * \brief Specifies whether element/color center starts shall be generated for centers of the aligned shape.
              * \param generate \c true to consider aligned-shape centers, and \c false to ignore them.
              */
             void genForAlignedShapeCenters(bool generate);
 
             /**
-             * \brief Tells whether element-/color-center starts are generated for centers of the aligned shape.
+             * \brief Tells whether element/color center starts are generated for centers of the aligned shape.
              * \return \c true if aligned-shape centers are considered, and \c false otherwise.
              */
             bool genForAlignedShapeCenters() const;
 
             /**
-             * \brief Specifies whether element-/color-center starts shall be generated for centers of the reference shape.
+             * \brief Specifies whether element/color center starts shall be generated for centers of the reference shape.
              * \param generate \c true to consider reference-shape centers, and \c false to ignore them.
              */
             void genForReferenceShapeCenters(bool generate);
 
             /**
-             * \brief Tells whether element-/color-center starts are generated for centers of the reference shape.
+             * \brief Tells whether element/color center starts are generated for centers of the reference shape.
              * \return \c true if reference-shape centers are considered, and \c false otherwise.
              */
             bool genForReferenceShapeCenters() const;
 
             /**
-             * \brief Specifies whether element-/color-center starts shall be generated for centers of the shape with more elements (instead of both shapes).
+             * \brief Specifies whether element/color center starts shall be generated for centers of the shape with more elements (instead of both shapes).
              * \param generate \c true to use only the centers of the larger shape, and \c false to use the centers of all configured shapes.
              */
             void genForLargerShapeCenters(bool generate);
 
             /**
-             * \brief Tells whether element-/color-center starts are generated for centers of the shape with more elements (instead of both shapes).
+             * \brief Tells whether element/color center starts are generated for centers of the shape with more elements (instead of both shapes).
              * \return \c true if only the centers of the larger shape are used, and \c false otherwise.
              */
             bool genForLargerShapeCenters() const;

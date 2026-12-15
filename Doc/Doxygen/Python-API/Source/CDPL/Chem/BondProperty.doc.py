@@ -89,7 +89,7 @@ class BondProperty(Boost.Python.instance):
     STEREO_2D_FLAG = CDPL.Base.LookupKey('STEREO_2D_FLAG')
 
     ##
-    # \brief Specifies the reaction-center status of the bond (see class Chem.ReactionCenterStatus).
+    # \brief Specifies the reaction center status of the bond (see class Chem.ReactionCenterStatus).
     # 
     # \valuetype  <tt>int</tt>
     # 

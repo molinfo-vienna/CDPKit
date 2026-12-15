@@ -147,13 +147,13 @@ namespace CDPL
 
             /**
              * \brief Returns the number of atom stereo centers in the set-up molecular graph.
-             * \return The atom stereo-center count.
+             * \return The atom stereo center count.
              */
             std::size_t getNumAtomStereoCenters() const;
 
             /**
              * \brief Returns the number of bond stereo centers in the set-up molecular graph.
-             * \return The bond stereo-center count.
+             * \return The bond stereo center count.
              */
             std::size_t getNumBondStereoCenters() const;
 

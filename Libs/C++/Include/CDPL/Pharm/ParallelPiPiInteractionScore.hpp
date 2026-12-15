@@ -51,17 +51,17 @@ namespace CDPL
 
           public:
             /**
-             * \brief Default maximum in-plane (horizontal) ring-center displacement in &Aring;ngstrom.
+             * \brief Default maximum in-plane (horizontal) ring center displacement in &Aring;ngstrom.
              */
             static constexpr double DEF_MAX_H_DISTANCE = 2.8;
 
             /**
-             * \brief Default minimum out-of-plane (vertical) ring-center separation in &Aring;ngstrom.
+             * \brief Default minimum out-of-plane (vertical) ring center separation in &Aring;ngstrom.
              */
             static constexpr double DEF_MIN_V_DISTANCE = 3.0;
 
             /**
-             * \brief Default maximum out-of-plane (vertical) ring-center separation in &Aring;ngstrom.
+             * \brief Default maximum out-of-plane (vertical) ring center separation in &Aring;ngstrom.
              */
             static constexpr double DEF_MAX_V_DISTANCE = 5.5;
 
@@ -96,19 +96,19 @@ namespace CDPL
                                          double max_h_dist = DEF_MAX_H_DISTANCE, double max_ang = DEF_MAX_ANGLE);
 
             /**
-             * \brief Returns the currently configured minimum out-of-plane ring-center separation.
+             * \brief Returns the currently configured minimum out-of-plane ring center separation.
              * \return The minimum vertical distance.
              */
             double getMinVDistance() const;
 
             /**
-             * \brief Returns the currently configured maximum out-of-plane ring-center separation.
+             * \brief Returns the currently configured maximum out-of-plane ring center separation.
              * \return The maximum vertical distance.
              */
             double getMaxVDistance() const;
 
             /**
-             * \brief Returns the currently configured maximum in-plane ring-center displacement.
+             * \brief Returns the currently configured maximum in-plane ring center displacement.
              * \return The maximum horizontal distance.
              */
             double getMaxHDistance() const;

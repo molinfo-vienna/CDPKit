@@ -351,14 +351,14 @@ namespace CDPL
         /**
          * \brief Returns the value of the Chem::BondProperty::REACTION_CENTER_STATUS property of the bond \a bond.
          * \param bond The bond for which to return the property value.
-         * \return The stored reaction-center status (see namespace Chem::ReactionCenterStatus).
+         * \return The stored reaction center status (see namespace Chem::ReactionCenterStatus).
          */
         CDPL_CHEM_API unsigned int getReactionCenterStatus(const Bond& bond);
 
         /**
          * \brief Sets the value of the Chem::BondProperty::REACTION_CENTER_STATUS property of the bond \a bond to \a status.
          * \param bond The bond for which to set the property value.
-         * \param status The new reaction-center status (see namespace Chem::ReactionCenterStatus).
+         * \param status The new reaction center status (see namespace Chem::ReactionCenterStatus).
          */
         CDPL_CHEM_API void setReactionCenterStatus(Bond& bond, unsigned int status);
 

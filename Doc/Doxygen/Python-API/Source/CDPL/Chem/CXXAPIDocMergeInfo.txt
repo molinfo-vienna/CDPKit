@@ -11,8 +11,13 @@ A pointer to a § The
 #
 # --- CDPL.Chem package ---
 #
-Chem.Molecule.remove § Chem.Molecule.remove
+Molecule.remove § Molecule.remove
 <tt>this != &molgraph</tt> § \c self is not identical with \a molgraph
+
+# ---
+
+Reaction § Reaction
+getComponent(), getComponentsBegin() and getComponentsEnd() § getComponent(), getReactants(), getAgents() and getProducts()
 
 # ---
 
@@ -1068,6 +1073,11 @@ target objects when performing query object equivalence § target molecular grap
 a given query/target object pairing in the context of §
 all feasible query/target object § all feasible query/target atom/bond
 As soon as a pairing is found to be invalid, the current mapping solution is rejected § As soon the current mapping solution is found to be invalid it is rejected
+
+# ---
+
+Reaction*MatchExpression § Reaction*MatchExpression
+Chem.MatchExpression § Chem.ReactionMatchExpression
 
 # ---
 
