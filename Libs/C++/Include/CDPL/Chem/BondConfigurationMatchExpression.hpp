@@ -80,7 +80,7 @@ namespace CDPL
              *
              * The specified configuration constraint flags are interpreted in a 'logical OR' manner. That is, the cis/trans configuration of the checked target bond
              * only has to match (or not match) one of the specified query configurations to satisfy the overall configuration constraints.
-             * Note that only the flags defined in namespace Chem::BondConfiguration are supported - any other flags will be ignored.
+             * Note that only the flags defined in namespace Chem::BondConfiguration are supported — any other flags will be ignored.
              *
              * \param query_bond The query bond.
              * \param query_molgraph The molecular graph containing the query bond (ignored).
@@ -93,7 +93,7 @@ namespace CDPL
              *         Otherwise, the method will return \c true if the target bond configuration does match one of the specified query configurations,
              *         and \c false if all allowed configurations remain unmatched.
              * \note If no valid query stereo descriptor was specified or \a query_bond is not identical to the query bond specified in the constrctor,
-             *       the method will return \c true - irrespective of matching logic and actual target bond configuration!
+             *       the method will return \c true — irrespective of matching logic and actual target bond configuration!
              */
             bool operator()(const Bond& query_bond, const MolecularGraph& query_molgraph,
                             const Bond& target_bond, const MolecularGraph& target_molgraph,

@@ -86,7 +86,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
         ##
         # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance for the specified data format.
         # 
-        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # Only one handler instance at a time will be unregistered (in a first in — first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
         # 
         # \param fmt Specifies the data format that is associated with the handler instance to unregister.
         # 
@@ -165,7 +165,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
         ##
         # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance for the specified data format.
         # 
-        # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+        # Only one handler instance at a time will be unregistered (in a first in — first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
         # 
         # \param fmt Specifies the data format that is associated with the handler instance to unregister.
         # 
@@ -293,7 +293,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
     ##
     # \brief Unregisters the Pharm.PharmacophoreInputHandler implementation instance for the specified data format.
     # 
-    # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+    # Only one handler instance at a time will be unregistered (in a first in — first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
     # 
     # \param fmt Specifies the data format that is associated with the handler instance to unregister.
     # 
@@ -418,7 +418,7 @@ class PharmacophoreIOManager(Boost.Python.instance):
     ##
     # \brief Unregisters the Pharm.PharmacophoreOutputHandler implementation instance for the specified data format.
     # 
-    # Only one handler instance at a time will be unregistered (in a first in - first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
+    # Only one handler instance at a time will be unregistered (in a first in — first out manner). If more than one handler instance has been registered for the given data format, the method has to be called multiple times to unregister all instances.
     # 
     # \param fmt Specifies the data format that is associated with the handler instance to unregister.
     # 

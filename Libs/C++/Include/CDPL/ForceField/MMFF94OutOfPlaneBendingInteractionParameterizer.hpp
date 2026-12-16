@@ -58,7 +58,7 @@ namespace CDPL
          * \brief Detects and parameterizes the MMFF94 out-of-plane bending interactions of a molecular graph.
          *
          * For every atom \e j with exactly three neighbors that is a trigonal center (per the MMFF94 atom type
-         * properties) the parameterizer generates three out-of-plane parameter sets - one for each permutation of the
+         * properties) the parameterizer generates three out-of-plane parameter sets — one for each permutation of the
          * three neighbors as the out-of-plane atom \e l with the remaining two as in-plane terminal atoms.
          * The required out-of-plane force constants are taken from the parameter table, falling back through
          * the primary-to-parameter atom type map when no exact entry is available.

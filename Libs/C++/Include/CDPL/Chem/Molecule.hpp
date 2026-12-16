@@ -106,7 +106,7 @@ namespace CDPL
             /**
              * \brief Creates a new atom and adds it to the molecule.
              *
-             * Note that this method does not create any bonds - the returned atom is always unconnected.
+             * Note that this method does not create any bonds — the returned atom is always unconnected.
              *
              * \return A reference to the newly created atom.
              */

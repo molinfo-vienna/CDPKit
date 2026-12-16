@@ -22,7 +22,7 @@
 ##
 # \brief Data structure for the storage and lookup of MMFF94 stretch-bend interaction fallback parameters.
 # 
-# The PTE row of an atom is the row index in the periodic table of the elements. Two directional force constants are stored per entry (<tt>IJK</tt> and <tt>KJI</tt>) — see ForceFIeld.MMFF94StretchBendParameterTable for the coupling semantics.
+# The PTE row of an atom is the row index in the periodic table of the elements. Two directional force constants are stored per entry (<tt>IJK</tt> and <tt>KJI</tt>) — see ForceField.MMFF94StretchBendParameterTable for the coupling semantics.
 # 
 # \see [\ref MMFF94]
 # 

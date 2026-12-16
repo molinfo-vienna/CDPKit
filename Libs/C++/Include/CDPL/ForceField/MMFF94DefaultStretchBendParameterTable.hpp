@@ -51,7 +51,7 @@ namespace CDPL
          * \brief Data structure for the storage and lookup of MMFF94 stretch-bend interaction fallback parameters.
          *
          * The PTE row of an atom is the row index in the periodic table of the elements. Two directional force constants
-         * are stored per entry (\c IJK and \c KJI) — see ForceFIeld::MMFF94StretchBendParameterTable for the coupling semantics.
+         * are stored per entry (\c IJK and \c KJI) — see ForceField::MMFF94StretchBendParameterTable for the coupling semantics.
          *
          * \see [\ref MMFF94]
          */

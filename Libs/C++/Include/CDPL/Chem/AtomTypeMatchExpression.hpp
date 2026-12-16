@@ -121,7 +121,7 @@ namespace CDPL
              *  </tr>
              * </table>
              *
-             * For any other query atom types the method will always return \c true - irrespective of matching mode
+             * For any other query atom types the method will always return \c true — irrespective of matching mode
              * and target atom type! 
              *
              * \param query_atom The query atom (ignored).

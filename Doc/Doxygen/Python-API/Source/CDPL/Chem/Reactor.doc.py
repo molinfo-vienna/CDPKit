@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Applies a Chem.Reaction template to the reactant components of a target Chem.Reaction to generate the corresponding product molecules.
+# \brief Applies a reaction template to the reactant components of a target Chem.Reaction instance to generate the corresponding product molecules.
 # 
-# The reaction pattern (a Chem.Reaction with atom mapped reactant and product templates) is installed via setReactionPattern(). findReactionSites() then locates all matching substructures on the target reaction's reactants — internally using Chem.ReactionSubstructureSearch — and stores them as Reactor.ReactionSite instances. Calling performReaction() for a given reaction site copies the matched reactants, applies the bond/atom changes encoded in the pattern, and appends the resulting product molecules to the target reaction's product list.
+# The reaction pattern (a Chem.Reaction instance with atom-mapped reactant and product molececules) is installed via setReactionPattern(). findReactionSites() then locates all matching substructures on the target reaction's reactants (internally using Chem.ReactionSubstructureSearch) and stores them as Chem.AtomBondMapping instances. Calling performReaction() for a given reaction site copies the matched reactants, applies the bond/atom changes encoded in the pattern, and appends the resulting product molecules to the target reaction's product list.
 # 
 class Reactor(Boost.Python.instance):
 
@@ -58,7 +58,7 @@ class Reactor(Boost.Python.instance):
     def setReactionPattern(rxn_pattern: Reaction) -> None: pass
 
     ##
-    # \brief Perceives all possible reaction sites on the reactants of the given reaction target where the specified reaction pattern can be applied.
+    # \brief Perceives all possible reaction sites on the reactants of the reaction target <em>rxn_target</em> where the specified reaction pattern can be applied.
     # 
     # The specified Chem.Reaction instance <em>rxn_target</em> serves both as a provider for the starting materials (reactant components) in a later reaction transformation (see performReaction()) as well as a container for the generated reaction products.
     # 
@@ -80,11 +80,11 @@ class Reactor(Boost.Python.instance):
     def getNumReactionSites() -> int: pass
 
     ##
-    # \brief Returns the stored ReactionSite instance at index <em>idx</em>.
+    # \brief Returns the stored Chem.AtomBondMapping instance at index <em>idx</em>.
     # 
-    # \param idx The zero-based index of the ReactionSite instance to return.
+    # \param idx The zero-based index of the Chem.AtomBondMapping instance to return.
     # 
-    # \return The ReactionSite instance at the specified index. 
+    # \return The Chem.AtomBondMapping instance at the specified index. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumReactionSites()).
     # 

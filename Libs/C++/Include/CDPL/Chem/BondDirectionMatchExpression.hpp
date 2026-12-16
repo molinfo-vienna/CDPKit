@@ -77,7 +77,7 @@ namespace CDPL
              * The specified query direction constraint flags are interpreted in a 'logical OR' manner. That is, the target bond
              * direction specified by \a target_bond_dir only has to match (or not match) one of the specified query directions
              * to satisfy the overall direction constraints.
-             * Note that only the flags defined in namespace Chem::BondDirection are supported - any other flags will be ignored.
+             * Note that only the flags defined in namespace Chem::BondDirection are supported — any other flags will be ignored.
              *
              * \param query_bond The query bond (ignored).
              * \param query_molgraph The molecular graph containing the query bond (ignored).

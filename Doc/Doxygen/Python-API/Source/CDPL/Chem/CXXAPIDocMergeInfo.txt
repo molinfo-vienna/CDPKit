@@ -1273,3 +1273,9 @@ INCHIMolecularGraphWriter § INCHIMolecularGraphWriter
 
 INCHIMoleculeReader § INCHIMoleculeReader
 <tt>std::istream</tt> § Base.IStream
+
+# ---
+
+Reactor § Reactor
+Reactor.ReactionSite § Chem.AtomBondMapping
+'ReactionSite ' § 'Chem.AtomBondMapping '

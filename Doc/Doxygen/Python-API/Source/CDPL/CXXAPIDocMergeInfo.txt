@@ -9,6 +9,9 @@
 #
 # --- CDPL package ---
 #
+CDPL$ § CDPL$
+The class of the Chemical Data Processing Library § The top-level package of the Chemical Data Processing Library
+
 CDPL.VERSION § CDPL_VERSION
 
 CDPL.__version__ § CDPL_VERSION_STRING

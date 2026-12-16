@@ -21,6 +21,6 @@
 
 ##
 # \package CDPL
-# \brief The class of the Chemical Data Processing Library.
+# \brief The top-level package of the Chemical Data Processing Library.
 # 
 
