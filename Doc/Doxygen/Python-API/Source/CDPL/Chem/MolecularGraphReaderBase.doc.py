@@ -44,7 +44,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     # 
     # If the read operation was successful the record index is incremented by <em>1</em>.
     # 
-    # \param molgraph The MolecularGraph object storing the read data.
+    # \param molgraph The Chem.MolecularGraph object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>molgraph</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
     # 
     # \return \a self. 
@@ -59,7 +59,7 @@ class MolecularGraphReaderBase(Base.DataIOBase):
     # If the read operation was successful the record index is set to <em>idx + 1</em>.
     # 
     # \param idx The zero-based index of the data record to read.
-    # \param molgraph The MolecularGraph object storing the read data.
+    # \param molgraph The Chem.MolecularGraph object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>molgraph</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
     # 
     # \return \a self. 

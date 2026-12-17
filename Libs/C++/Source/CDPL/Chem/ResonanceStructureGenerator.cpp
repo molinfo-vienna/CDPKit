@@ -65,7 +65,7 @@ Chem::ResonanceStructureGenerator::ResonanceStructureGenerator():
 }
 
 Chem::ResonanceStructureGenerator::ResonanceStructureGenerator(const ResonanceStructureGenerator& gen):
-    resStructDataCache(MAX_RES_STRUCT_DATA_CACHE_SIZE),    minOctRuleViolations(gen.minOctRuleViolations),
+    resStructDataCache(MAX_RES_STRUCT_DATA_CACHE_SIZE), minOctRuleViolations(gen.minOctRuleViolations),
     minSP1GeomViolations(gen.minSP1GeomViolations), minCBond12Charges(gen.minCBond12Charges),
     chargeCountWin(gen.chargeCountWin), octRuleCheckAtomTypes(gen.octRuleCheckAtomTypes),
     maxNumGenStructs(gen.maxNumGenStructs)
@@ -167,30 +167,30 @@ std::size_t Chem::ResonanceStructureGenerator::getNumStructures() const
     return outputResStructs.size();
 }
 
-const Chem::ResonanceStructureGenerator::StructureData& Chem::ResonanceStructureGenerator::getStructureData(std::size_t idx) const
+const Chem::ResonanceStructureGenerator::ResonanceStructure& Chem::ResonanceStructureGenerator::getResonanceStructure(std::size_t idx) const
 {
     if (idx >= outputResStructs.size())
-        throw Base::IndexError("ResonanceStructureGenerator: structure data index out of bounds");
+        throw Base::IndexError("ResonanceStructureGenerator: resonance structure record index out of bounds");
 
     return *outputResStructs[idx];
 }
 
-Chem::ResonanceStructureGenerator::ConstStructureDataIterator Chem::ResonanceStructureGenerator::getStructureDataBegin() const
+Chem::ResonanceStructureGenerator::ConstResonanceStructureIterator Chem::ResonanceStructureGenerator::getResonanceStructuresBegin() const
 {
     return outputResStructs.begin();
 }
 
-Chem::ResonanceStructureGenerator::ConstStructureDataIterator Chem::ResonanceStructureGenerator::getStructureDataEnd() const
+Chem::ResonanceStructureGenerator::ConstResonanceStructureIterator Chem::ResonanceStructureGenerator::getResonanceStructuresEnd() const
 {
     return outputResStructs.end();
 }
 
-Chem::ResonanceStructureGenerator::ConstStructureDataIterator Chem::ResonanceStructureGenerator::begin() const
+Chem::ResonanceStructureGenerator::ConstResonanceStructureIterator Chem::ResonanceStructureGenerator::begin() const
 {
     return outputResStructs.begin();
 }
 
-Chem::ResonanceStructureGenerator::ConstStructureDataIterator Chem::ResonanceStructureGenerator::end() const
+Chem::ResonanceStructureGenerator::ConstResonanceStructureIterator Chem::ResonanceStructureGenerator::end() const
 {
     return outputResStructs.end();
 }
@@ -283,7 +283,7 @@ void Chem::ResonanceStructureGenerator::genStartResStructs(std::size_t depth, st
         return;
 
     if (depth >= resBonds.size()) {
-        StructureDataPtr rs_copy = copyResStruct(inputResStruct);
+        ResonanceStructurePtr rs_copy = copyResStruct(inputResStruct);
         
         if (num_rep_chg_pairs < minNumRepChargePairs) {
             startResStructs.clear();
@@ -365,7 +365,7 @@ void Chem::ResonanceStructureGenerator::genStartResStructs(std::size_t depth, st
 
 void Chem::ResonanceStructureGenerator::genOutputResStructs()
 {
-    typedef boost::indirect_iterator<StructureDataList::iterator, StructureData> IndirIter;
+    typedef boost::indirect_iterator<ResonanceStructureList::iterator, ResonanceStructure> IndirIter;
 
     workingResStructs.clear();
     resAtoms.clear();
@@ -378,13 +378,13 @@ void Chem::ResonanceStructureGenerator::genOutputResStructs()
     minNumCharges = atomData.size() * 8;
 
     std::for_each(IndirIter(startResStructs.begin()), IndirIter(startResStructs.end()),
-                  std::bind(static_cast<void (ResonanceStructureGenerator::*)(StructureData&, std::size_t, std::size_t, std::size_t)>
+                  std::bind(static_cast<void (ResonanceStructureGenerator::*)(ResonanceStructure&, std::size_t, std::size_t, std::size_t)>
                             (&ResonanceStructureGenerator::genOutputResStructs), this, std::placeholders::_1, 0, 0, 0));
 
     postprocOutputResStructs();
 }
 
-void Chem::ResonanceStructureGenerator::genOutputResStructs(StructureData& res_struct, std::size_t depth, std::size_t con_idx,
+void Chem::ResonanceStructureGenerator::genOutputResStructs(ResonanceStructure& res_struct, std::size_t depth, std::size_t con_idx,
                                                             std::size_t num_charges)
 {
     if (maxNumGenStructs > 0 && workingResStructs.size() >= maxNumGenStructs)
@@ -395,7 +395,7 @@ void Chem::ResonanceStructureGenerator::genOutputResStructs(StructureData& res_s
             return;
     
         if (depth >= resAtoms.size()) {
-            StructureDataPtr rs_copy = copyResStruct(res_struct);
+            ResonanceStructurePtr rs_copy = copyResStruct(res_struct);
 
             rs_copy->numCharges = num_charges;
                 
@@ -406,7 +406,7 @@ void Chem::ResonanceStructureGenerator::genOutputResStructs(StructureData& res_s
                 else {
                     std::size_t max_num_charges = num_charges + chargeCountWin;
                     
-                    for (StructureDataSet::iterator it = workingResStructs.begin(), end = workingResStructs.end(); it != end; ) {
+                    for (ResonanceStructureSet::iterator it = workingResStructs.begin(), end = workingResStructs.end(); it != end; ) {
                         if ((*it)->numCharges > max_num_charges)
                             it = workingResStructs.erase(it);
                         else
@@ -499,12 +499,12 @@ void Chem::ResonanceStructureGenerator::postprocOutputResStructs()
         outputResStructs.push_back(copyResStruct(inputResStruct));
 }
 
-void Chem::ResonanceStructureGenerator::minimzeResStructProperty(std::size_t (ResonanceStructureGenerator::* prop_func)(const StructureData&) const)
+void Chem::ResonanceStructureGenerator::minimzeResStructProperty(std::size_t (ResonanceStructureGenerator::* prop_func)(const ResonanceStructure&) const)
 {
     std::size_t min_prop_val = std::numeric_limits<std::size_t>::max();
 
-    for (StructureDataList::const_iterator it = outputResStructs.begin(), end = outputResStructs.end(); it != end; ++it) {
-        const StructureDataPtr& res_struct = *it;
+    for (ResonanceStructureList::const_iterator it = outputResStructs.begin(), end = outputResStructs.end(); it != end; ++it) {
+        const ResonanceStructurePtr& res_struct = *it;
         std::size_t prop_val = (this->*prop_func)(*res_struct);
 
         if (prop_val > min_prop_val)
@@ -522,7 +522,7 @@ void Chem::ResonanceStructureGenerator::minimzeResStructProperty(std::size_t (Re
     tmpOutputResStructs.clear();
 }
 
-std::size_t Chem::ResonanceStructureGenerator::countOctetRuleViolations(const StructureData& res_struct) const
+std::size_t Chem::ResonanceStructureGenerator::countOctetRuleViolations(const ResonanceStructure& res_struct) const
 {
     std::size_t count = 0;
     
@@ -536,7 +536,7 @@ std::size_t Chem::ResonanceStructureGenerator::countOctetRuleViolations(const St
     return count;
 }
 
-std::size_t Chem::ResonanceStructureGenerator::countSP1GeometryViolations(const StructureData& res_struct) const
+std::size_t Chem::ResonanceStructureGenerator::countSP1GeometryViolations(const ResonanceStructure& res_struct) const
 {
     std::size_t count = 0;
     
@@ -550,7 +550,7 @@ std::size_t Chem::ResonanceStructureGenerator::countSP1GeometryViolations(const 
     return count;
 }
 
-std::size_t Chem::ResonanceStructureGenerator::count12ChargedCBonds(const StructureData& res_struct) const
+std::size_t Chem::ResonanceStructureGenerator::count12ChargedCBonds(const ResonanceStructure& res_struct) const
 {
     std::size_t count = 0;
     
@@ -565,7 +565,7 @@ std::size_t Chem::ResonanceStructureGenerator::count12ChargedCBonds(const Struct
     return count;
 }
 
-void Chem::ResonanceStructureGenerator::modifyResStruct(StructureData& res_struct, std::size_t bond_idx, std::size_t atom1_idx, std::size_t atom2_idx,  
+void Chem::ResonanceStructureGenerator::modifyResStruct(ResonanceStructure& res_struct, std::size_t bond_idx, std::size_t atom1_idx, std::size_t atom2_idx,  
                                                         long bond_order_diff, long atom1_chg_diff, long atom2_chg_diff) const
 {
     res_struct.bondOrders[bond_idx] += bond_order_diff;
@@ -573,28 +573,28 @@ void Chem::ResonanceStructureGenerator::modifyResStruct(StructureData& res_struc
     res_struct.atomCharges[atom2_idx] += atom2_chg_diff;
 }
 
-Chem::ResonanceStructureGenerator::StructureDataPtr Chem::ResonanceStructureGenerator::copyResStruct(const StructureData& res_struct)
+Chem::ResonanceStructureGenerator::ResonanceStructurePtr Chem::ResonanceStructureGenerator::copyResStruct(const ResonanceStructure& res_struct)
 {
-    StructureDataPtr rs_copy = resStructDataCache.get();
+    ResonanceStructurePtr rs_copy = resStructDataCache.get();
 
     *rs_copy = res_struct;
 
     return rs_copy;
 }
 
-Chem::ResonanceStructureGenerator::StructureDataPtr Chem::ResonanceStructureGenerator::copyResStructPtr(const StructureDataPtr& res_struct_ptr)
+Chem::ResonanceStructureGenerator::ResonanceStructurePtr Chem::ResonanceStructureGenerator::copyResStructPtr(const ResonanceStructurePtr& res_struct_ptr)
 {
     return copyResStruct(*res_struct_ptr);
 }
 
 //---------
 
-const Util::LArray& Chem::ResonanceStructureGenerator::StructureData::getAtomCharges() const
+const Util::LArray& Chem::ResonanceStructureGenerator::ResonanceStructure::getAtomCharges() const
 {
     return atomCharges;
 }
 
-const Util::STArray& Chem::ResonanceStructureGenerator::StructureData::getBondOrders() const
+const Util::STArray& Chem::ResonanceStructureGenerator::ResonanceStructure::getBondOrders() const
 {
     return bondOrders;
 }
@@ -711,7 +711,7 @@ void Chem::ResonanceStructureGenerator::AtomData::setInSmallRingFlag()
     inSmallRing = true;
 }
 
-bool Chem::ResonanceStructureGenerator::AtomData::isSP1Hybridized(const StructureData& res_struct) const
+bool Chem::ResonanceStructureGenerator::AtomData::isSP1Hybridized(const ResonanceStructure& res_struct) const
 {
     if (type > AtomType::N)
         return false;
@@ -727,7 +727,7 @@ bool Chem::ResonanceStructureGenerator::AtomData::isSP1Hybridized(const Structur
     return (val == 4);
 }
 
-bool Chem::ResonanceStructureGenerator::AtomData::checkValenceState(const StructureData& res_struct, long val_diff, long charge_diff) const
+bool Chem::ResonanceStructureGenerator::AtomData::checkValenceState(const ResonanceStructure& res_struct, long val_diff, long charge_diff) const
 {
     long elec_cnt = valElecCount - charge_diff - res_struct.atomCharges[index];
 
@@ -749,7 +749,7 @@ bool Chem::ResonanceStructureGenerator::AtomData::checkValenceState(const Struct
     return (val <= elec_cnt);
 }
 
-bool Chem::ResonanceStructureGenerator::AtomData::octetRuleFulfilled(const StructureData& res_struct) const
+bool Chem::ResonanceStructureGenerator::AtomData::octetRuleFulfilled(const ResonanceStructure& res_struct) const
 {
     long elec_cnt = valElecCount - res_struct.atomCharges[index] + implHCount;
 
@@ -779,7 +779,7 @@ std::size_t Chem::ResonanceStructureGenerator::AtomData::countRepChargePairs(con
 }
 
 
-std::size_t Chem::ResonanceStructureGenerator::StructureDataPtrHashFunc::operator()(const StructureDataPtr& rs_ptr) const
+std::size_t Chem::ResonanceStructureGenerator::ResonanceStructurePtrHashFunc::operator()(const ResonanceStructurePtr& rs_ptr) const
 {
     std::size_t seed = 0;
                     

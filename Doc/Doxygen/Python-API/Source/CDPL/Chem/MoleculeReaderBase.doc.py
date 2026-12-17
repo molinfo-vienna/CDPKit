@@ -44,7 +44,7 @@ class MoleculeReaderBase(Base.DataIOBase):
     # 
     # If the read operation was successful the record index is incremented by <em>1</em>.
     # 
-    # \param mol The Molecule object storing the read data.
+    # \param mol The Chem.Molecule object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>mol</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
     # 
     # \return \a self. 
@@ -59,7 +59,7 @@ class MoleculeReaderBase(Base.DataIOBase):
     # If the read operation was successful the record index is set to <em>idx + 1</em>.
     # 
     # \param idx The zero-based index of the data record to read.
-    # \param mol The Molecule object storing the read data.
+    # \param mol The Chem.Molecule object storing the read data.
     # \param overwrite Specifies whether any existing data in <em>mol</em> shall be replaced by the newly read data or if the read data should be appended (if supported by the reader and data type).
     # 
     # \return \a self. 

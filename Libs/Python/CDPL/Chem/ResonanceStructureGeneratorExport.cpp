@@ -27,6 +27,7 @@
 #include "CDPL/Chem/ResonanceStructureGenerator.hpp"
 #include "CDPL/Chem/MolecularGraph.hpp"
 
+#include "Base/CopyAssOp.hpp"
 #include "Base/ObjectIdentityCheckVisitor.hpp"
 
 #include "ClassExports.hpp"
@@ -40,18 +41,18 @@ void CDPLPythonChem::exportResonanceStructureGenerator()
     python::class_<Chem::ResonanceStructureGenerator, Chem::ResonanceStructureGenerator::SharedPointer> cl("ResonanceStructureGenerator", python::no_init);
     python::scope scope = cl;
 
-    python::class_<Chem::ResonanceStructureGenerator::StructureData>("StructureData", python::no_init)
-        .def(python::init<Chem::ResonanceStructureGenerator::StructureData>((python::arg("self"), python::arg("data"))))
-        .def(CDPLPythonBase::ObjectIdentityCheckVisitor<Chem::ResonanceStructureGenerator::StructureData>())    
-        .def("assign", &Chem::ResonanceStructureGenerator::operator=, 
-             (python::arg("self"), python::arg("data")), python::return_self<>())
-        .def("getAtomCharges", &Chem::ResonanceStructureGenerator::StructureData::getAtomCharges, python::arg("self"), 
+    python::class_<Chem::ResonanceStructureGenerator::ResonanceStructure>("ResonanceStructure", python::no_init)
+        .def(python::init<Chem::ResonanceStructureGenerator::ResonanceStructure>((python::arg("self"), python::arg("res_struct"))))
+        .def(CDPLPythonBase::ObjectIdentityCheckVisitor<Chem::ResonanceStructureGenerator::ResonanceStructure>())
+        .def("assign", CDPLPythonBase::copyAssOp<Chem::ResonanceStructureGenerator::ResonanceStructure>(), 
+             (python::arg("self"), python::arg("res_struct")), python::return_self<>())
+        .def("getAtomCharges", &Chem::ResonanceStructureGenerator::ResonanceStructure::getAtomCharges, python::arg("self"), 
              python::return_internal_reference<>())
-        .def("getBondOrders", &Chem::ResonanceStructureGenerator::StructureData::getBondOrders, python::arg("self"), 
+        .def("getBondOrders", &Chem::ResonanceStructureGenerator::ResonanceStructure::getBondOrders, python::arg("self"), 
              python::return_internal_reference<>())
-        .add_property("atomCharges", python::make_function(&Chem::ResonanceStructureGenerator::StructureData::getAtomCharges,
+        .add_property("atomCharges", python::make_function(&Chem::ResonanceStructureGenerator::ResonanceStructure::getAtomCharges,
                                                            python::return_internal_reference<>()))
-        .add_property("bondOrders", python::make_function(&Chem::ResonanceStructureGenerator::StructureData::getBondOrders,
+        .add_property("bondOrders", python::make_function(&Chem::ResonanceStructureGenerator::ResonanceStructure::getBondOrders,
                                                           python::return_internal_reference<>()));
 
     cl
@@ -86,9 +87,9 @@ void CDPLPythonChem::exportResonanceStructureGenerator()
         .def("generate", &Chem::ResonanceStructureGenerator::generate, 
              (python::arg("self"), python::arg("molgraph")))
         .def("getNumStructures", &Chem::ResonanceStructureGenerator::getNumStructures, python::arg("self"))
-        .def("getStructureData", &Chem::ResonanceStructureGenerator::getStructureData, 
+        .def("getResonanceStructure", &Chem::ResonanceStructureGenerator::getResonanceStructure, 
              (python::arg("self"), python::arg("idx")), python::return_internal_reference<>())
-        .def("__getitem__", &Chem::ResonanceStructureGenerator::getStructureData, (python::arg("self"), python::arg("idx")), 
+        .def("__getitem__", &Chem::ResonanceStructureGenerator::getResonanceStructure, (python::arg("self"), python::arg("idx")), 
              python::return_internal_reference<1>())
         .def("__len__", &Chem::ResonanceStructureGenerator::getNumStructures, python::arg("self"))
         .add_property("numStructures", &Chem::ResonanceStructureGenerator::getNumStructures)

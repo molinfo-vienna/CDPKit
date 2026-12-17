@@ -36,9 +36,9 @@ class MoleculeWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the Molecule object <em>mol</em>.
+    # \brief Writes the Chem.Molecule object <em>mol</em>.
     # 
-    # \param mol The Molecule object to write.
+    # \param mol The Chem.Molecule object to write.
     # 
     # \return \a self. 
     # 

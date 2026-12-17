@@ -56,19 +56,19 @@ namespace CDPL
          *        conjugated bonds.
          *
          * For each generated resonance structure the formal atom charges and bond orders are reported as a
-         * StructureData record. Optional postprocessing minimizes octet rule violations, sp-hybridization
+         * ResonanceStructure data record. Optional postprocessing minimizes octet rule violations, sp-hybridization
          * geometry violations, and 1,2-charge separations on adjacent carbon atoms.
          */
         class CDPL_CHEM_API ResonanceStructureGenerator
         {
 
           public:
-            class StructureData;
+            class ResonanceStructure;
 
           private:
-            typedef Util::ObjectPool<StructureData>         StructureDataCache;
-            typedef StructureDataCache::SharedObjectPointer StructureDataPtr;
-            typedef std::vector<StructureDataPtr>           StructureDataList;
+            typedef Util::ObjectPool<ResonanceStructure>         ResonanceStructureCache;
+            typedef ResonanceStructureCache::SharedObjectPointer ResonanceStructurePtr;
+            typedef std::vector<ResonanceStructurePtr>           ResonanceStructureList;
 
           public:
             /**
@@ -77,14 +77,14 @@ namespace CDPL
             typedef std::shared_ptr<ResonanceStructureGenerator>                                     SharedPointer;
 
             /**
-             * \brief A constant random access iterator used to iterate over the generated \c const StructureData records.
+             * \brief A constant random access iterator used to iterate over the generated \c const ResonanceStructure records.
              */
-            typedef boost::indirect_iterator<StructureDataList::const_iterator, const StructureData> ConstStructureDataIterator;
+            typedef boost::indirect_iterator<ResonanceStructureList::const_iterator, const ResonanceStructure> ConstResonanceStructureIterator;
 
             /**
              * \brief Data structure storing formal atom charges and bond orders that define a single resonance structure.
              */
-            class CDPL_CHEM_API StructureData
+            class CDPL_CHEM_API ResonanceStructure
             {
 
                 friend class ResonanceStructureGenerator;
@@ -132,63 +132,65 @@ namespace CDPL
             ResonanceStructureGenerator& operator=(const ResonanceStructureGenerator& gen);
 
             /**
-             * \brief Returns the bit mask of atom types subjected to the octet rule check during violation minimization.
+             * \brief Returns the bit mask of atom types considered for octet rule violation checking.
              * \return A reference to the bit mask (indexed by Chem::AtomType value).
              */
             Util::BitSet& getOctetRuleCheckAtomTypes();
 
             /**
-             * \brief Returns the bit mask of atom types subjected to the octet rule check during violation minimization.
+             * \brief Returns the bit mask of atom types considered for octet rule violation checking.
              * \return A \c const reference to the bit mask (indexed by Chem::AtomType value).
              */
             const Util::BitSet& getOctetRuleCheckAtomTypes() const;
 
             /**
-             * \brief Specifies whether resonance structures violating the octet rule shall be filtered out.
-             * \param minimize If \c true, structures with octet rule violations on the configured atom types are minimized.
+             * \brief Specifies whether only resonance structures with a minimum number of octet rule violations shall be output.
+             * \param minimize If \c true, octet rule violations by atoms of the configured types will be kept to a minimum.
              */
             void minimizeOctetRuleViolations(bool minimize);
 
             /**
-             * \brief Tells whether octet rule violations are minimized.
-             * \return \c true if octet rule violations are minimized, and \c false otherwise.
+             * \brief Tells whether only resonance structures with a minimum number of octet rule violations are output
+             * \return \c true if octet rule violations by atoms of the configured types are kept to a minimum.
              */
             bool octetRuleViolationsMinimized() const;
 
             /**
-             * \brief Specifies whether resonance structures with sp-hybridization geometry violations shall be filtered out.
-             * \param minimize If \c true, sp-hybridization geometry violations are minimized.
+             * \brief Specifies whether only resonance structures with a minimum number of sp-hybridization geometry violations shall be output.
+             * \param minimize If \c true, sp-hybridization geometry violations will be kept to a minimum.
              */
             void minimizeSP1GeometryViolations(bool minimize);
 
             /**
-             * \brief Tells whether sp-hybridization geometry violations are minimized.
-             * \return \c true if sp-geometry violations are minimized, and \c false otherwise.
+             * \brief Tells whether only resonance structures with a minimum number of sp-hybridization geometry violations are output.
+             * \return \c true if sp-hybridization geometry violations are kept to a minimum.
              */
             bool sp1GeometryViolationsMinimized() const;
 
             /**
-             * \brief Specifies whether resonance structures with 1,2-charge separations on adjacent carbon atoms
-             *        shall be filtered out.
-             * \param minimize If \c true, 1,2-charged carbon-carbon bonds are minimized.
+             * \brief Specifies whether only resonance structures with a minimum number of 1,2-charge separations on adjacent carbon atoms
+             *        shall be output.
+             * \param minimize If \c true, 1,2-charged carbon-carbon bonds will be kept to a minimum.
              */
             void minimizeCarbonBond12Charges(bool minimize);
 
             /**
-             * \brief Tells whether 1,2-charge separations on adjacent carbon atoms are minimized.
-             * \return \c true if 1,2-charged carbon-carbon bonds are minimized, and \c false otherwise.
+             * \brief Tells whether only resonance structures with a minimum number of 1,2-charge separations on adjacent carbon atoms
+             *        are output.
+             * \return \c true if 1,2-charged carbon-carbon bonds are kept to a minimum.
              */
             bool carbonBond12ChargesMinimized() const;
 
             /**
              * \brief Sets the maximum allowed difference between the lowest and highest total absolute formal atom
-             *        charge count of accepted resonance structures.
-             * \param win_size The new total absolute formal atom charge count window size.
+             *        charge count of output resonance structures.
+             * \param win_size The total absolute formal atom charge count window size.
              */
             void setChargeCountWindow(std::size_t win_size);
 
             /**
-             * \brief Returns the configured total absolute formal atom charge count window size.
+             * \brief Returns the configured maximum allowed difference between the lowest and highest total absolute formal atom
+             *        charge count of output resonance structures.
              * \return The total absolute formal atom charge count window size.
              */
             std::size_t getChargeCountWindow() const;
@@ -206,48 +208,48 @@ namespace CDPL
             std::size_t getMaxNumGeneratedStructures() const;
 
             /**
-             * \brief Generates all unique resonance structures of the molecular graph \a molgraph.
+             * \brief Generates all unique resonance structures of the molecular graph \a molgraph according to the configured constraints.
              * \param molgraph The molecular graph for which to generate the resonance structures.
              */
             void generate(const MolecularGraph& molgraph);
 
             /**
              * \brief Returns the number of generated resonance structures.
-             * \return The resonance structure count.
+             * \return The number of generated resonance structures.
              */
             std::size_t getNumStructures() const;
 
             /**
-             * \brief Returns the resonance structure record at index \a idx.
-             * \param idx The zero-based structure index.
-             * \return A \c const reference to the resonance structure record.
+             * \brief Returns the resonance structure data record at index \a idx.
+             * \param idx The zero-based resonance structure data record index.
+             * \return A \c const reference to the resonance structure data record.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumStructures()).
              */
-            const StructureData& getStructureData(std::size_t idx) const;
+            const ResonanceStructure& getResonanceStructure(std::size_t idx) const;
 
             /**
-             * \brief Returns a constant iterator pointing to the beginning of the generated \c const StructureData records.
-             * \return A constant iterator pointing to the beginning of the generated \c const StructureData records.
+             * \brief Returns a constant iterator pointing to the beginning of the generated \c const ResonanceStructure records.
+             * \return A constant iterator pointing to the beginning of the generated \c const ResonanceStructure records.
              */
-            ConstStructureDataIterator getStructureDataBegin() const;
+            ConstResonanceStructureIterator getResonanceStructuresBegin() const;
 
             /**
-             * \brief Returns a constant iterator pointing to the end of the generated \c const StructureData records.
-             * \return A constant iterator pointing to the end of the generated \c const StructureData records.
+             * \brief Returns a constant iterator pointing to the end of the generated \c const ResonanceStructure records.
+             * \return A constant iterator pointing to the end of the generated \c const ResonanceStructure records.
              */
-            ConstStructureDataIterator getStructureDataEnd() const;
+            ConstResonanceStructureIterator getResonanceStructuresEnd() const;
 
             /**
-             * \brief Returns a constant iterator pointing to the beginning of the generated \c const StructureData records.
-             * \return A constant iterator pointing to the beginning of the generated \c const StructureData records.
+             * \brief Returns a constant iterator pointing to the beginning of the generated \c const ResonanceStructure records.
+             * \return A constant iterator pointing to the beginning of the generated \c const ResonanceStructure records.
              */
-            ConstStructureDataIterator begin() const;
+            ConstResonanceStructureIterator begin() const;
 
            /**
-             * \brief Returns a constant iterator pointing to the end of the generated \c const StructureData records.
-             * \return A constant iterator pointing to the end of the generated \c const StructureData records.
+             * \brief Returns a constant iterator pointing to the end of the generated \c const ResonanceStructure records.
+             * \return A constant iterator pointing to the end of the generated \c const ResonanceStructure records.
              */
-            ConstStructureDataIterator end() const;
+            ConstResonanceStructureIterator end() const;
 
           private:
             struct BondData
@@ -278,11 +280,11 @@ namespace CDPL
 
                 double getElectronegativity() const;
 
-                bool isSP1Hybridized(const StructureData& res_struct) const;
+                bool isSP1Hybridized(const ResonanceStructure& res_struct) const;
 
-                bool checkValenceState(const StructureData& res_struct, long val_diff, long charge_diff) const;
+                bool checkValenceState(const ResonanceStructure& res_struct, long val_diff, long charge_diff) const;
 
-                bool octetRuleFulfilled(const StructureData& res_struct) const;
+                bool octetRuleFulfilled(const ResonanceStructure& res_struct) const;
 
                 std::size_t countRepChargePairs(const Util::LArray& charges) const;
 
@@ -310,26 +312,26 @@ namespace CDPL
                 bool         visited;
             };
 
-            struct StructureDataPtrHashFunc
+            struct ResonanceStructurePtrHashFunc
             {
 
-                std::size_t operator()(const StructureDataPtr& rs_ptr) const;
+                std::size_t operator()(const ResonanceStructurePtr& rs_ptr) const;
             };
 
-            struct StructureDataPtrCmpFunc
+            struct ResonanceStructurePtrCmpFunc
             {
 
-                bool operator()(const StructureDataPtr& rs_ptr1, const StructureDataPtr& rs_ptr2) const
+                bool operator()(const ResonanceStructurePtr& rs_ptr1, const ResonanceStructurePtr& rs_ptr2) const
                 {
                     return (rs_ptr1->getBondOrders() == rs_ptr2->getBondOrders() &&
                             rs_ptr1->getAtomCharges() == rs_ptr2->getAtomCharges());
                 }
             };
 
-            typedef std::vector<AtomData>                                                                   AtomDataArray;
-            typedef std::vector<const AtomData*>                                                            AtomDataPtrArray;
-            typedef std::vector<BondData>                                                                   BondDataList;
-            typedef std::unordered_set<StructureDataPtr, StructureDataPtrHashFunc, StructureDataPtrCmpFunc> StructureDataSet;
+            typedef std::vector<AtomData>                                                                                  AtomDataArray;
+            typedef std::vector<const AtomData*>                                                                           AtomDataPtrArray;
+            typedef std::vector<BondData>                                                                                  BondDataList;
+            typedef std::unordered_set<ResonanceStructurePtr, ResonanceStructurePtrHashFunc, ResonanceStructurePtrCmpFunc> ResonanceStructureSet;
 
             void init(const MolecularGraph& molgraph);
 
@@ -344,43 +346,43 @@ namespace CDPL
             std::size_t countRepChargePairs() const;
 
             void genOutputResStructs();
-            void genOutputResStructs(StructureData& res_struct, std::size_t depth, std::size_t con_idx,
+            void genOutputResStructs(ResonanceStructure& res_struct, std::size_t depth, std::size_t con_idx,
                                      std::size_t num_charges);
 
             void postprocOutputResStructs();
 
-            void minimzeResStructProperty(std::size_t (ResonanceStructureGenerator::*prop_func)(const StructureData&) const);
+            void minimzeResStructProperty(std::size_t (ResonanceStructureGenerator::*prop_func)(const ResonanceStructure&) const);
 
-            std::size_t countOctetRuleViolations(const StructureData& res_struct) const;
-            std::size_t countSP1GeometryViolations(const StructureData& res_struct) const;
-            std::size_t count12ChargedCBonds(const StructureData& res_struct) const;
+            std::size_t countOctetRuleViolations(const ResonanceStructure& res_struct) const;
+            std::size_t countSP1GeometryViolations(const ResonanceStructure& res_struct) const;
+            std::size_t count12ChargedCBonds(const ResonanceStructure& res_struct) const;
 
-            void modifyResStruct(StructureData& res_struct, std::size_t bond_idx, std::size_t atom1_idx, std::size_t atom2_idx,
+            void modifyResStruct(ResonanceStructure& res_struct, std::size_t bond_idx, std::size_t atom1_idx, std::size_t atom2_idx,
                                  long bond_order_diff, long atom1_chg_diff, long atom2_chg_diff) const;
 
-            StructureDataPtr copyResStructPtr(const StructureDataPtr& res_struct_ptr);
-            StructureDataPtr copyResStruct(const StructureData& res_struct);
+            ResonanceStructurePtr copyResStructPtr(const ResonanceStructurePtr& res_struct_ptr);
+            ResonanceStructurePtr copyResStruct(const ResonanceStructure& res_struct);
 
-            StructureDataCache    resStructDataCache;
-            bool                  minOctRuleViolations;
-            bool                  minSP1GeomViolations;
-            bool                  minCBond12Charges;
-            std::size_t           chargeCountWin;
-            Util::BitSet          octRuleCheckAtomTypes;
-            std::size_t           maxNumGenStructs;
-            const MolecularGraph* molGraph;
-            AtomDataArray         atomData;
-            AtomDataPtrArray      resAtoms;
-            BondDataList          resBonds;
-            StructureData         inputResStruct;
-            StructureDataList     startResStructs;
-            StructureDataSet      workingResStructs;
-            StructureDataList     outputResStructs;
-            StructureDataList     tmpOutputResStructs;
-            Util::LArray          chargeDiffPtn;
-            Util::BitSet          visBondMask;
-            std::size_t           minNumRepChargePairs;
-            std::size_t           minNumCharges;
+            ResonanceStructureCache resStructDataCache;
+            bool                    minOctRuleViolations;
+            bool                    minSP1GeomViolations;
+            bool                    minCBond12Charges;
+            std::size_t             chargeCountWin;
+            Util::BitSet            octRuleCheckAtomTypes;
+            std::size_t             maxNumGenStructs;
+            const MolecularGraph*   molGraph;
+            AtomDataArray           atomData;
+            AtomDataPtrArray        resAtoms;
+            BondDataList            resBonds;
+            ResonanceStructure      inputResStruct;
+            ResonanceStructureList  startResStructs;
+            ResonanceStructureSet   workingResStructs;
+            ResonanceStructureList  outputResStructs;
+            ResonanceStructureList  tmpOutputResStructs;
+            Util::LArray            chargeDiffPtn;
+            Util::BitSet            visBondMask;
+            std::size_t             minNumRepChargePairs;
+            std::size_t             minNumCharges;
         };
     } // namespace Chem
 } // namespace CDPL

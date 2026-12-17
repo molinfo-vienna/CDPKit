@@ -16,16 +16,16 @@ DataReader § DRegularGridReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGrid
 of a given type § of type Grid.DRegularGrid
 operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
-DataType& obj § grid: DRegularGrid
-read(grid: DRegularGrid) § read()
+DataType& obj § grid: Grid.DRegularGrid
+read(grid: Grid.DRegularGrid) § read()
 
 Grid.DRegularGridReaderBase.read(grid,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § grid
-gridect § DRegularGrid object
+gridect § Grid.DRegularGrid object
 
 Grid.DRegularGridReaderBase.read(idx,grid,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § grid
-gridect § DRegularGrid object
+gridect § Grid.DRegularGrid object
 
 # ---
 
@@ -37,7 +37,7 @@ operators operator const void*() and bool operator!() § special methods __bool_
 
 Grid.DRegularGridWriterBase.write(grid) § Base.DataWriter.write(obj)
 obj § grid
-data gridect § DRegularGrid object
+data gridect § Grid.DRegularGrid object
 
 # ---
 
@@ -46,16 +46,16 @@ DataReader § DRegularGridSetReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Grid.DRegularGridSet
 of a given type § of type Grid.DRegularGridSet
 operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
-DataType& obj § grid_set: DRegularGridSet
-read(grid_set: DRegularGridSet) § read()
+DataType& obj § grid_set: Grid.DRegularGridSet
+read(grid_set: Grid.DRegularGridSet) § read()
 
 Grid.DRegularGridSetReaderBase.read(grid_set,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § grid_set
-grid_setect § DRegularGridSet object
+grid_setect § Grid.DRegularGridSet object
 
 Grid.DRegularGridSetReaderBase.read(idx,grid_set,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § grid_set
-grid_setect § DRegularGridSet object
+grid_setect § Grid.DRegularGridSet object
 
 # ---
 
@@ -67,7 +67,7 @@ operators operator const void*() and bool operator!() § special methods __bool_
 
 Grid.DRegularGridSetWriterBase.write(grid_set) § Base.DataWriter.write(obj)
 obj § grid_set
-data grid_setect § DRegularGridSet object
+data grid_setect § Grid.DRegularGridSet object
 
 # ---
 

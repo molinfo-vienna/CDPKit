@@ -36,9 +36,9 @@ class ReactionWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the Reaction object <em>rxn</em>.
+    # \brief Writes the Chem.Reaction object <em>rxn</em>.
     # 
-    # \param rxn The Reaction object to write.
+    # \param rxn The Chem.Reaction object to write.
     # 
     # \return \a self. 
     # 

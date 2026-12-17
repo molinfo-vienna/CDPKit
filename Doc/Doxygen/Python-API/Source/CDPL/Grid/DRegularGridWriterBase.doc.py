@@ -36,9 +36,9 @@ class DRegularGridWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the DRegularGrid object <em>grid</em>.
+    # \brief Writes the Grid.DRegularGrid object <em>grid</em>.
     # 
-    # \param grid The DRegularGrid object to write.
+    # \param grid The Grid.DRegularGrid object to write.
     # 
     # \return \a self. 
     # 

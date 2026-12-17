@@ -36,9 +36,9 @@ class PharmacophoreWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the Pharmacophore object <em>pharm</em>.
+    # \brief Writes the Pharm.Pharmacophore object <em>pharm</em>.
     # 
-    # \param pharm The Pharmacophore object to write.
+    # \param pharm The Pharm.Pharmacophore object to write.
     # 
     # \return \a self. 
     # 

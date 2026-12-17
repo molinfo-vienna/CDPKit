@@ -36,9 +36,9 @@ class MolecularGraphWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the MolecularGraph object <em>molgraph</em>.
+    # \brief Writes the Chem.MolecularGraph object <em>molgraph</em>.
     # 
-    # \param molgraph The MolecularGraph object to write.
+    # \param molgraph The Chem.MolecularGraph object to write.
     # 
     # \return \a self. 
     # 

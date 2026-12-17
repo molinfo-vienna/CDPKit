@@ -42,9 +42,9 @@ namespace CDPL
     {
 
         /**
-         * \brief Molecular graph fragment generator implementing the BRICS bond-cleavage rule set.
+         * \brief Molecular graph fragment generator employing the BRICS bond-cleavage rule set.
          *
-         * The rule (and exclude-pattern) set follows the original publication [\ref BRICS].
+         * The rule (and exclude pattern) set follows the original publication [\ref BRICS].
          * BRICS rule identifiers are defined in namespace Chem::BRICSRuleID and the corresponding
          * atom label values in namespace Chem::BRICSAtomLabel.
          */

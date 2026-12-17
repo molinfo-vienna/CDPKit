@@ -36,9 +36,9 @@ class FeatureContainerWriterBase(Base.DataIOBase):
     def __init__() -> None: pass
 
     ##
-    # \brief Writes the FeatureContainer object <em>cntnr</em>.
+    # \brief Writes the Pharm.FeatureContainer object <em>cntnr</em>.
     # 
-    # \param cntnr The FeatureContainer object to write.
+    # \param cntnr The Pharm.FeatureContainer object to write.
     # 
     # \return \a self. 
     # 

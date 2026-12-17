@@ -22,9 +22,9 @@ DataReader § Object3DReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Vis.Object3D
 of a given type § of type Vis.Object3D
 operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
-DataType& obj § obj: Object3D
- , the method read(std::size_t idx, obj: Object3D) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
-read(obj: Object3D) § read()
+DataType& obj § obj: Vis.Object3D
+ , the method read(std::size_t idx, obj: Vis.Object3D) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(obj: Vis.Object3D) § read()
 
 # ---
 

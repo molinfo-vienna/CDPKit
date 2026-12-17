@@ -80,11 +80,11 @@ class Reactor(Boost.Python.instance):
     def getNumReactionSites() -> int: pass
 
     ##
-    # \brief Returns the stored Chem.AtomBondMapping instance at index <em>idx</em>.
+    # \brief Returns the stored reaction site Chem.AtomBondMapping instance at index <em>idx</em>.
     # 
-    # \param idx The zero-based index of the Chem.AtomBondMapping instance to return.
+    # \param idx The zero-based index of the reaction site Chem.AtomBondMapping instance to return.
     # 
-    # \return The Chem.AtomBondMapping instance at the specified index. 
+    # \return The reaction site Chem.AtomBondMapping instance at the specified index. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumReactionSites()).
     # 

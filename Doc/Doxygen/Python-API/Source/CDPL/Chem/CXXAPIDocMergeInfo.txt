@@ -21,17 +21,17 @@ DataReader § MoleculeReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.Molecule
 of a given type § of type Chem.Molecule
 operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
-DataType& obj § mol: Molecule
- , the method read(std::size_t idx, mol: Molecule) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
-read(mol: Molecule) § read()
+DataType& obj § mol: Chem.Molecule
+ , the method read(std::size_t idx, mol: Chem.Molecule) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(mol: Chem.Molecule) § read()
 
 Chem.MoleculeReaderBase.read(mol,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § mol
-molect § Molecule object
+molect § Chem.Molecule object
 
 Chem.MoleculeReaderBase.read(idx,mol,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § mol
-molect § Molecule object
+molect § Chem.Molecule object
 
 # ---
 
@@ -40,17 +40,17 @@ DataReader § MolecularGraphReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.MolecularGraph
 of a given type § of type Chem.MolecularGraph
 operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
-DataType& obj § molgraph: MolecularGraph
- , the method read(std::size_t idx, molgraph: MolecularGraph) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
-read(molgraph: MolecularGraph) § read()
+DataType& obj § molgraph: Chem.MolecularGraph
+ , the method read(std::size_t idx, molgraph: Chem.MolecularGraph) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(molgraph: Chem.MolecularGraph) § read()
 
 Chem.MolecularGraphReaderBase.read(molgraph,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § molgraph
-molgraphect § MolecularGraph object
+molgraphect § Chem.MolecularGraph object
 
 Chem.MolecularGraphReaderBase.read(idx,molgraph,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § molgraph
-molgraphect § MolecularGraph object
+molgraphect § Chem.MolecularGraph object
 
 # ---
 
@@ -62,7 +62,7 @@ operators operator const void*() and bool operator!() § special methods \__bool
 
 Chem.MoleculeWriterBase.write(mol) § Base.DataWriter.write(obj)
 obj § mol
-data molect § Molecule object
+data molect § Chem.Molecule object
 
 # ---
 
@@ -74,7 +74,7 @@ operators operator const void*() and bool operator!() § special methods \__bool
 
 Chem.MolecularGraphWriterBase.write(molgraph) § Base.DataWriter.write(obj)
 obj § molgraph
-data molgraphect § MolecularGraph object
+data molgraphect § Chem.MolecularGraph object
 
 # ---
 
@@ -83,17 +83,17 @@ DataReader § ReactionReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Chem.Reaction
 of a given type § of type Chem.Reaction
 operators operator const void*() and bool operator!() § special methods \__bool\__() and \__nonzero\__()
-DataType& obj § rxn: Reaction
- , the method read(std::size_t idx, rxn: Reaction) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
-read(rxn: Reaction) § read()
+DataType& obj § rxn: Chem.Reaction
+ , the method read(std::size_t idx, rxn: Chem.Reaction) is available. In contrast to the former read() method, this method § ' a special read() method version is provided that'
+read(rxn: Chem.Reaction) § read()
 
 Chem.ReactionReaderBase.read(rxn,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § rxn
-rxnect § Reaction object
+rxnect § Chem.Reaction object
 
 Chem.ReactionReaderBase.read(idx,rxn,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § rxn
-rxnect § Reaction object
+rxnect § Chem.Reaction object
 
 Chem.ReactionWriterBase § Base.DataWriter
 DataWriter § ReactionWriterBase
@@ -103,7 +103,7 @@ operators operator const void*() and bool operator!() § special methods \__bool
 
 Chem.ReactionWriterBase.write(rxn) § Base.DataWriter.write(obj)
 obj § rxn
-data rxnect § Reaction object
+data rxnect § Chem.Reaction object
 
 # ---
 
@@ -1276,6 +1276,15 @@ INCHIMoleculeReader § INCHIMoleculeReader
 
 # ---
 
+Reactor.getReactionSite § Reactor.getReactionSite
+ReactionSite § reaction site Chem.AtomBondMapping
+[0, getNumreaction site Chem.AtomBondMappings()) § [0, getNumReactionSites())
+
 Reactor § Reactor
 Reactor.ReactionSite § Chem.AtomBondMapping
-'ReactionSite ' § 'Chem.AtomBondMapping '
+
+# ---
+
+ResonanceStructureGenerator.__getitem__ § ResonanceStructureGenerator.getResonanceStructure
+
+ResonanceStructureGenerator.getSize § ResonanceStructureGenerator.getNumStructures

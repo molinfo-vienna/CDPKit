@@ -16,16 +16,16 @@ DataReader § PharmacophoreReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Pharm.Pharmacophore
 of a given type § of type Pharm.Pharmacophore
 operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
-DataType& obj § pharm: Pharmacophore
-read(pharm: Pharmacophore) § read()
+DataType& obj § pharm: Pharm.Pharmacophore
+read(pharm: Pharm.Pharmacophore) § read()
 
 Pharm.PharmacophoreReaderBase.read(pharm,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § pharm
-pharmect § Pharmacophore object
+pharmect § Pharm.Pharmacophore object
 
 Pharm.PharmacophoreReaderBase.read(idx,pharm,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § pharm
-pharmect § Pharmacophore object
+pharmect § Pharm.Pharmacophore object
 
 # ---
 
@@ -37,7 +37,7 @@ operators operator const void*() and bool operator!() § special methods __bool_
 
 Pharm.PharmacophoreWriterBase.write(pharm) § Base.DataWriter.write(obj)
 obj § pharm
-data pharmect § Pharmacophore object
+data pharmect § Pharm.Pharmacophore object
 
 # ---
 
@@ -46,16 +46,16 @@ DataReader § FeatureContainerReaderBase
 a given type (specified by the template parameter <em>T</em>) § type Pharm.FeatureContainer
 of a given type § of type Pharm.FeatureContainer
 operators operator const void*() and bool operator!() § special methods __bool__() and __nonzero__()
-DataType& obj § cntnr: FeatureContainer
-read(cntnr: FeatureContainer) § read()
+DataType& obj § cntnr: Pharm.FeatureContainer
+read(cntnr: Pharm.FeatureContainer) § read()
 
 Pharm.FeatureContainerReaderBase.read(cntnr,overwrite) § Base.DataReader.read(obj,overwrite)
 obj § cntnr
-cntnrect § FeatureContainer object
+cntnrect § Pharm.FeatureContainer object
 
 Pharm.FeatureContainerReaderBase.read(idx,cntnr,overwrite) § Base.DataReader.read(idx,obj,overwrite)
 obj § cntnr
-cntnrect § FeatureContainer object
+cntnrect § Pharm.FeatureContainer object
 
 # ---
 
@@ -67,7 +67,7 @@ operators operator const void*() and bool operator!() § special methods __bool_
 
 Pharm.FeatureContainerWriterBase.write(cntnr) § Base.DataWriter.write(obj)
 obj § cntnr
-data cntnrect § FeatureContainer object
+data cntnrect § Pharm.FeatureContainer object
 
 # ---
 
