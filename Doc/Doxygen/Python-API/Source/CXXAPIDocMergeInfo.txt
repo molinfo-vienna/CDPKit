@@ -199,7 +199,7 @@ CDPL.*.*.__getitem__(key) § CDPL.Base.PropertyContainer.getProperty(key,throw_)
 Otherwise an empty Base.Any instance gets returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt> § Otherwise a Base.ItemNotFound exception will be thrown
 \param throw_ Specifies whether to throw a Base.ItemNotFound exception or to return an empty Base.Any instance if the requested property value does not exist. §
 \throw Base.ItemNotFound if an entry for the requested property value does not exist and <em>throw_</em> is <tt>True</tt> § \throw Base.ItemNotFound if an entry for the requested property value does not exist
-\return The stored property value or and empty Base.Any instance § \return The stored property value
+The stored property value or an empty Base.Any instance § The stored property value
 
 CDPL.*.*.__delitem__(key) § CDPL.Base.PropertyContainer.removeProperty(key)
 

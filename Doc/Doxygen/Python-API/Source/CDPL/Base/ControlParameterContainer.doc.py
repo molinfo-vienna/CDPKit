@@ -73,13 +73,13 @@ class ControlParameterContainer(Boost.Python.instance):
     # 
     # If the container contains an entry for the specified control-parameter, the stored value will be returned. If an entry for the control-parameter does not exist, the result depends on the arguments <em>throw_</em> and <em>local</em>.
     # 
-    # If a parent container has been set and the argument <em>local</em> is <tt>False</tt>, the request is forwarded to the parent (which may also forward the request). Otherwise an empty Base.Any instance is returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt>.
+    # If a parent container has been set and the argument <em>local</em> is <tt>False</tt>, the request is forwarded to the parent (which may also forward the request). Otherwise \c None is returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt>.
     # 
     # \param key The key of the control-parameter value to return.
     # \param throw_ Specifies whether or not to throw a Base.ItemNotFound exception if an entry for the control-parameter does not exist.
     # \param local Specifies whether or not the request shall be forwarded to the parent container if a local entry for the control-parameter does not exist.
     # 
-    # \return The stored control-parameter value or an empty Base.Any instance. 
+    # \return The stored control-parameter value or \c None. 
     # 
     # \throw Base.ItemNotFound if an entry for the requested control-parameter value does not exist and <em>_throw</em> is <tt>True</tt>.
     # 
@@ -252,7 +252,7 @@ class ControlParameterContainer(Boost.Python.instance):
     ##
     # \brief Returns the value of the control-parameter specified by <em>key</em>.
     # 
-    # If the container contains an entry for the specified control-parameter, the stored value will be returned. Otherwise a Base.ItemNotFound exception will be thrown.
+    # If the container or its parent (if any) contains an entry for the specified control-parameter, the stored value will be returned. Otherwise a Base.ItemNotFound exception will be thrown.
     # 
     # 
     # 
@@ -269,7 +269,7 @@ class ControlParameterContainer(Boost.Python.instance):
     ##
     # \brief Sets the value of the control-parameter specified by <em>key</em> to <em>val</em>.
     # 
-    # If <em>val</em> is of type Base.Any and empty, i.e. the method Base.Any.isEmpty() returns <tt>True</tt>, and a control-parameter entry for <em>key</em> exists, the entry gets erased (equivalent to removeParameter() with <em>key</em> as argument). Otherwise the control-parameter is assigned the specified value and any callback functions registered by registerParameterChangedCallback() will be invoked with <em>key</em> and <em>val</em> provided as arguments. Callbacks of affected direct and indirect children which do not have an entry for the specified control-parameter also get invoked. <br>
+    # If <em>val</em> is \c None, and a control-parameter entry for <em>key</em> exists, the entry gets erased (equivalent to removeParameter() with <em>key</em> as argument). Otherwise the control-parameter is assigned the specified value and any callback functions registered by registerParameterChangedCallback() will be invoked with <em>key</em> and <em>val</em> provided as arguments. Callbacks of affected direct and indirect children which do not have an entry for the specified control-parameter also get invoked. <br>
     # 
     # \param key The key of the control-parameter value to assign or remove.
     # \param val The value of the control-parameter.
@@ -288,7 +288,7 @@ class ControlParameterContainer(Boost.Python.instance):
     def __delitem__(key: LookupKey) -> bool: pass
 
     ##
-    # \brief Tells whether or not a value has been assigned to the control-parameter specified by <em>key</em>.
+    # \brief Tells whether or not a value has been assigned to the control-parameter specified by <em>key</em> in this container or its parent (if any).
     # 
     # 
     # 

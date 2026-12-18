@@ -69,8 +69,8 @@ namespace CDPL
             SmallestSetOfSmallestRings();
 
             /**
-             * \brief Constructs a \c %SmallestSetOfSmallestRings instance containing the \e SSSR of the molecular graph \a molgraph.
-             * \param molgraph The molecular graph for which to perceive the \e SSSR.
+             * \brief Constructs a \c %SmallestSetOfSmallestRings instance that represents the \e SSSR of the molecular graph \a molgraph.
+             * \param molgraph The molecular graph for which to perceive the SSSR.
              */
             SmallestSetOfSmallestRings(const MolecularGraph& molgraph);
 
@@ -79,8 +79,8 @@ namespace CDPL
             SmallestSetOfSmallestRings& operator=(const SmallestSetOfSmallestRings&) = delete;
 
             /**
-             * \brief Replaces the current set of rings by the \e SSSR of the molecular graph \a molgraph.
-             * \param molgraph The molecular graph for which to perceive the \e SSSR.
+             * \brief Replaces the current set of rings by the SSSR of the molecular graph \a molgraph.
+             * \param molgraph The molecular graph for which to perceive the SSSR.
              */
             void perceive(const MolecularGraph& molgraph);
 

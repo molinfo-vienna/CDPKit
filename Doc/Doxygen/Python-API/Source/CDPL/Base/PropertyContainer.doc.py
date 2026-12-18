@@ -111,12 +111,12 @@ class PropertyContainer(Boost.Python.instance):
     ##
     # \brief Returns the value of the property specified by <em>key</em>.
     # 
-    # If an entry for the specified property exists, the stored value will be returned. Otherwise an empty Base.Any instance gets returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt>.
+    # If an entry for the specified property exists, the stored value will be returned. Otherwise \c None gets returned if <em>_throw</em> is <tt>False</tt>, and a Base.ItemNotFound exception will be thrown if <em>_throw</em> is <tt>True</tt>.
     # 
     # \param key The key of the property value to return.
-    # \param throw_ Specifies whether to throw a Base.ItemNotFound exception or to return an empty Base.Any instance if the requested property value does not exist.
+    # \param throw_ Specifies whether to throw a Base.ItemNotFound exception or to return \c None if the requested property value does not exist.
     # 
-    # \return The stored property value or and empty Base.Any instance. 
+    # \return The stored property value or \c None. 
     # 
     # \throw Base.ItemNotFound if an entry for the requested property value does not exist and <em>throw_</em> is <tt>True</tt>.
     # 

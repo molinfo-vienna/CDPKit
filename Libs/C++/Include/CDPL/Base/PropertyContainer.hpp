@@ -143,7 +143,7 @@ namespace CDPL
              * \param key The key of the property value to return.
              * \param throw_ Specifies whether to throw a Base::ItemNotFound exception or to return an empty Base::Any instance
              *               if the requested property value does not exist.
-             * \return The stored property value or and empty Base::Any instance.
+             * \return The stored property value or an empty Base::Any instance.
              * \throw Base::ItemNotFound if an entry for the requested property value does not exist and \a throw_ is \c true.
              */
             inline const Any& getProperty(const LookupKey& key, bool throw_ = false) const;

@@ -32,15 +32,15 @@ class SmallestSetOfSmallestRings(FragmentList):
     def __init__() -> None: pass
 
     ##
-    # \brief Constructs a <tt>SmallestSetOfSmallestRings</tt> instance containing the <em>SSSR</em> of the molecular graph <em>molgraph</em>.
+    # \brief Constructs a <tt>SmallestSetOfSmallestRings</tt> instance that represents the <em>SSSR</em> of the molecular graph <em>molgraph</em>.
     # 
-    # \param molgraph The molecular graph for which to perceive the <em>SSSR</em>.
+    # \param molgraph The molecular graph for which to perceive the SSSR.
     # 
     def __init__(molgraph: MolecularGraph) -> None: pass
 
     ##
-    # \brief Replaces the current set of rings by the <em>SSSR</em> of the molecular graph <em>molgraph</em>.
+    # \brief Replaces the current set of rings by the SSSR of the molecular graph <em>molgraph</em>.
     # 
-    # \param molgraph The molecular graph for which to perceive the <em>SSSR</em>.
+    # \param molgraph The molecular graph for which to perceive the SSSR.
     # 
     def perceive(molgraph: MolecularGraph) -> None: pass

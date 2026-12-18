@@ -79,7 +79,7 @@ namespace CDPL
              * \brief Returns a pointer that is non-null while the writer is in a good state and \c nullptr after a failed write.
              * \return A non-null pointer in a good state, \c nullptr otherwise.
              */
-                 operator const void*() const;
+            operator const void*() const;
 
             /**
              * \brief Tells whether a previous write operation has failed.
