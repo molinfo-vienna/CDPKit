@@ -50,6 +50,7 @@ Chem::CommonConnectedSubstructureSearch::CommonConnectedSubstructureSearch():
     query(0),
     atomMatchExprFunc(static_cast<const AtomMatchExprPtr& (*)(const Atom&)>(&getMatchExpression)), 
     bondMatchExprFunc(static_cast<const BondMatchExprPtr& (*)(const Bond&)>(&getMatchExpression)),
+    molGraphMatchExprFunc(static_cast<const MolGraphMatchExprPtr& (*)(const MolecularGraph&)>(&getMatchExpression)),
     mappingCache(MAX_MAPPING_CACHE_SIZE), queryChanged(true), initQueryData(true),
     uniqueMatches(false), numMappedAtoms(0), maxNumMappings(0), minSubstructureSize(0) 
 {
@@ -59,6 +60,7 @@ Chem::CommonConnectedSubstructureSearch::CommonConnectedSubstructureSearch():
 Chem::CommonConnectedSubstructureSearch::CommonConnectedSubstructureSearch(const MolecularGraph& query): 
     atomMatchExprFunc(static_cast<const AtomMatchExprPtr& (*)(const Atom&)>(&getMatchExpression)), 
     bondMatchExprFunc(static_cast<const BondMatchExprPtr& (*)(const Bond&)>(&getMatchExpression)),
+    molGraphMatchExprFunc(static_cast<const MolGraphMatchExprPtr& (*)(const MolecularGraph&)>(&getMatchExpression)),
     mappingCache(MAX_MAPPING_CACHE_SIZE), uniqueMatches(false), numMappedAtoms(0), 
     maxNumMappings(0), minSubstructureSize(0) 
 {
