@@ -50,27 +50,35 @@
 class StereoDescriptor(Boost.Python.instance):
 
     ##
-    # \brief 
-    #
+    # \brief Array of Chem.StereoDescriptor reference atoms.
+    # 
     class ReferenceAtomArray(Boost.Python.instance):
 
+        ##
+        # \brief Returns the number of stored reference atoms.
+        # 
+        # \return The number of stored reference atoms.
+        # 
         def __len__() -> int: pass
 
         ##
-        # \brief Tells whether the specified atom is part of the atom sequence.
-        # 
-        # \param atom The atom to look for.
-        # 
-        # \return <tt>True</tt> if <em>atom</em> is part of the sequence, and <tt>False</tt> otherwise.
+        # \brief Tells whether \a atom is contained in the array.
+        # \param atom The atom to check for.
+        # \return \c True if \a atom is contained in the array, and \c False otherwise.
         # 
         def __contains__(atom: Atom) -> bool: pass
 
+        ##
+        # \brief Returns the reference atom at index \a idx.
+        # \param idx The zero-based index of the reference atom to return.
+        # \return The reference atom at index \a idx.
+        # 
         def __getitem__(idx: int) -> Atom: pass
 
     ##
     # \brief Constructs a <tt>StereoDescriptor</tt> instance that specifies the configuration <em>config</em> but stores no reference atoms.
     # 
-    # \param config A constant specifying the configuration of the central atoms.
+    # \param config A constant specifying the configuration of the central atom or bond.
     # 
     def __init__(config: int) -> None: pass
 
@@ -117,16 +125,16 @@ class StereoDescriptor(Boost.Python.instance):
     def setConfiguration(config: int) -> None: pass
 
     ##
-    # \brief Returns the number of specified reference atoms.
+    # \brief Returns the number of stored reference atoms.
     # 
-    # \return The number of specified reference atoms.
+    # \return The number of stored reference atoms.
     # 
     def getNumReferenceAtoms() -> int: pass
 
     ##
-    # \brief Returns an array of references to the stored reference atoms.
+    # \brief Returns an array containing the the stored reference atoms.
     # 
-    # \return An array of references to the stored reference atoms.
+    # \return An array containing the the stored reference atoms.
     # 
     def getReferenceAtoms() -> ReferenceAtomArray: pass
 
@@ -173,6 +181,17 @@ class StereoDescriptor(Boost.Python.instance):
     # \return <tt>True</tt> if valid, <tt>False</tt> otherwise.
     # 
     def isValid(atom: Atom) -> bool: pass
+
+    ##
+    # \brief Tells whether this <tt>StereoDescriptor</tt> instance is valid for the specified center bond.
+    # 
+    # The method checks if the number of reference atoms is <em>4</em>, the reference atoms are distinct, the specified bond connects reference atoms <em>2</em> and <em>3</em> and if reference atoms <em>1</em> and <em>4</em> are connected to reference atom <em>2</em> and <em>3</em>, respectively.
+    # 
+    # \param bond The stereogenic center bond.
+    # 
+    # \return <tt>True</tt> if valid, <tt>False</tt> otherwise.
+    # 
+    def isValid(bond: Bond) -> bool: pass
 
     ##
     # \brief Returns a string representation of the \c StereoDescriptor instance.

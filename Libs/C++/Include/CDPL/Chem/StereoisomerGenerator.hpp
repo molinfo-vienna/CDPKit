@@ -56,7 +56,7 @@ namespace CDPL
          *
          * After calling setup() for an input molecular graph, each call to generate() yields the next
          * stereoisomer (encoded as per-atom and per-bond StereoDescriptor arrays accessible via
-         * getAtomDescriptors() / getBondDescriptors()); generate() returns \c false when the enumeration
+         * getAtomDescriptors() / getBondDescriptors()). generate() returns \c false when the enumeration
          * is exhausted. Atom and bond predicates plus a number of inclusion flags control which stereocenters
          * are enumerated.
          *
@@ -72,12 +72,12 @@ namespace CDPL
             typedef std::shared_ptr<StereoisomerGenerator> SharedPointer;
 
             /**
-             * \brief Array of StereoDescriptor values (one per atom or one per bond of the input molecular graph).
+             * \brief Array of Chem::StereoDescriptor instances (one per atom or one per bond of the input molecular graph).
              */
             typedef Util::Array<StereoDescriptor> StereoDescriptorArray;
 
             /**
-             * \brief Sets the predicate used to filter atom stereocenters considered during enumeration.
+             * \brief Sets the predicate used to filter atom stereocenters considered for enumeration.
              * \param pred The new atom predicate.
              */
             void setAtomPredicate(const AtomPredicate& pred);
@@ -89,7 +89,7 @@ namespace CDPL
             const AtomPredicate& getAtomPredicate() const;
 
             /**
-             * \brief Sets the predicate used to filter bond stereocenters considered during enumeration.
+             * \brief Sets the predicate used to filter bond stereocenters considered for enumeration.
              * \param pred The new bond predicate.
              */
             void setBondPredicate(const BondPredicate& pred);
@@ -101,92 +101,92 @@ namespace CDPL
             const BondPredicate& getBondPredicate() const;
 
             /**
-             * \brief Specifies whether atom-stereocenter configurations shall be enumerated.
-             * \param enumerate If \c true, atom configurations are flipped during enumeration.
+             * \brief Specifies whether atom stereocenter configurations shall be enumerated.
+             * \param enumerate If \c true, atom configurations will be enumerated.
              */
             void enumerateAtomConfig(bool enumerate);
 
             /**
-             * \brief Tells whether atom-stereocenter configurations are enumerated.
+             * \brief Tells whether atom stereocenter configurations are enumerated.
              * \return \c true if atom configurations are enumerated, and \c false otherwise.
              */
             bool atomConfigEnumerated() const;
 
             /**
-             * \brief Specifies whether bond-stereocenter configurations shall be enumerated.
-             * \param enumerate If \c true, bond configurations are flipped during enumeration.
+             * \brief Specifies whether bond stereocenter configurations shall be enumerated.
+             * \param enumerate If \c true, bond configurations will be enumerated.
              */
             void enumerateBondConfig(bool enumerate);
 
             /**
-             * \brief Tells whether bond-stereocenter configurations are enumerated.
+             * \brief Tells whether bond stereocenter configurations are enumerated.
              * \return \c true if bond configurations are enumerated, and \c false otherwise.
              */
             bool bondConfigEnumerated() const;
 
             /**
-             * \brief Specifies whether stereocenters with explicitly specified configurations shall be enumerated.
-             * \param include If \c true, specified stereocenters are also flipped.
+             * \brief Specifies whether stereocenters with already specified configurations shall be considered for enumeration.
+             * \param include If \c true, stereocenters with already specified configurations will be considered.
              */
             void includeSpecifiedCenters(bool include);
 
             /**
-             * \brief Tells whether specified stereocenters are enumerated.
-             * \return \c true if specified stereocenters are included, and \c false otherwise.
+             * \brief Tells whether stereocenters with already specified configurations are considered for enumeration.
+             * \return \c true if stereocenters with already specified configurations are considered , and \c false otherwise.
              */
             bool specifiedCentersIncluded() const;
 
             /**
-             * \brief Specifies whether topologically-symmetric stereocenters shall be enumerated.
-             * \param include If \c true, symmetric stereocenters are also flipped.
+             * \brief Specifies whether topologically symmetric stereocenters shall be considered for enumeration.
+             * \param include If \c true, symmetric stereocenters will be considered.
              */
             void includeSymmetricCenters(bool include);
 
             /**
-             * \brief Tells whether topologically-symmetric stereocenters are enumerated.
-             * \return \c true if symmetric stereocenters are included, and \c false otherwise.
+             * \brief Tells whether topologically symmetric stereocenters are considered for enumeration.
+             * \return \c true if symmetric stereocenters are considered, and \c false otherwise.
              */
             bool symmetricCentersIncluded() const;
 
             /**
-             * \brief Specifies whether bridgehead atoms in fused ring systems shall be enumerated as stereocenters.
-             * \param include If \c true, bridgehead atoms are included.
+             * \brief Specifies whether bridgehead atom stereocenters in fused ring systems shall be considered for enumeration.
+             * \param include If \c true, bridgehead atom stereocenters will be considered.
              */
             void includeBridgeheadAtoms(bool include);
 
             /**
-             * \brief Tells whether bridgehead atoms are enumerated.
-             * \return \c true if bridgehead atoms are included, and \c false otherwise.
+             * \brief Tells whether bridgehead atom stereocenters are considered for enumeration.
+             * \return \c true if bridgehead atom stereocenters are considered, and \c false otherwise.
              */
             bool bridgeheadAtomsIncluded() const;
 
             /**
-             * \brief Specifies whether invertible (pyramidal) nitrogen stereocenters shall be enumerated.
-             * \param include If \c true, invertible nitrogens are included.
+             * \brief Specifies whether invertible (pyramidal) nitrogen stereocenters shall be considered for enumeration.
+             * \param include If \c true, invertible nitrogens will be considered.
              */
             void includeInvertibleNitrogens(bool include);
 
             /**
-             * \brief Tells whether invertible nitrogen stereocenters are enumerated.
-             * \return \c true if invertible nitrogens are included, and \c false otherwise.
+             * \brief Tells whether invertible (pyramidal) nitrogen stereocenters are considered for enumeration.
+             * \return \c true if invertible nitrogens are considered, and \c false otherwise.
              */
             bool invertibleNitrogensIncluded() const;
 
             /**
-             * \brief Specifies whether ring bonds (large enough to allow cis/trans isomerism) shall be enumerated.
-             * \param include If \c true, ring bonds whose ring is at least getMinRingSize() atoms in size are included.
+             * \brief Specifies whether bond stereocenters in rings shall be considered for enumeration.
+             * \param include If \c true, bonds in rings of at least getMinRingSize() atoms will be considered.
              */
             void includeRingBonds(bool include);
 
             /**
-             * \brief Tells whether ring bonds are enumerated.
-             * \return \c true if ring bonds are included, and \c false otherwise.
+             * \brief Tells whether ring bond stereocenters are considered for enumeration.
+             * \return \c true if bonds in rings of at least getMinRingSize() atoms are considered, and \c false otherwise.
              */
             bool ringBondsIncluded() const;
 
             /**
              * \brief Sets the minimum ring size for a ring bond to be eligible as a stereocenter.
-             * \param min_size The new minimum ring size (in atoms).
+             * \param min_size The new minimum ring size.
              */
             void setMinRingSize(std::size_t min_size);
 
@@ -197,26 +197,26 @@ namespace CDPL
             std::size_t getMinRingSize() const;
 
             /**
-             * \brief Prepares the generator for enumerating the stereoisomers of \a molgraph.
+             * \brief Prepares the generator for enumerating the stereoisomers of the molecular graph \a molgraph.
              * \param molgraph The input molecular graph.
              */
             void setup(const MolecularGraph& molgraph);
 
             /**
-             * \brief Advances the enumeration by one step and updates the per-atom/per-bond stereo-descriptor arrays.
+             * \brief Advances the enumeration by one step and updates the per-atom/per-bond stereo descriptor arrays.
              * \return \c true if a new stereoisomer was generated, and \c false if the enumeration is exhausted.
              */
             bool generate();
 
             /**
              * \brief Returns the per-atom stereo descriptors for the current stereoisomer.
-             * \return A \c const reference to the atom-stereo-descriptor array.
+             * \return A \c const reference to the atom stereo descriptor array.
              */
             const StereoDescriptorArray& getAtomDescriptors();
 
             /**
              * \brief Returns the per-bond stereo descriptors for the current stereoisomer.
-             * \return A \c const reference to the bond-stereo-descriptor array.
+             * \return A \c const reference to the bond stereo descriptor array.
              */
             const StereoDescriptorArray& getBondDescriptors();
             

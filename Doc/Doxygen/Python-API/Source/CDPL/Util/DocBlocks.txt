@@ -394,6 +394,34 @@ Util.forEachPair(seq1,seq2,func)
 \param func The binary function to invoke for each element pair.
 $$$$
 
+# ---
+
+STPair.__init__(first,second)
+\brief Constructs the \c STPair instance with the given element values.
+\param first The value of the pair's first element.
+\param second The value of the pair's second element.
+$$$$
+
+STPair.getFirst()
+\brief Returns the value of the pair's first element.
+\return The value of the element.
+$$$$
+
+STPair.setFirst(value)
+\brief Sets the value of the pair's first element to \a value.
+\param value The value of the element.
+$$$$
+
+STPair.getSecond()
+\brief Returns the value of the pair's second element.
+\return The value of the element.
+$$$$
+
+STPair.setSecond(value)
+\brief Sets the value of the pair's second element to \a value.
+\param value The value of the element.
+$$$$
+
 #
 # --- Unresolved property getter/setter functions ---
 #

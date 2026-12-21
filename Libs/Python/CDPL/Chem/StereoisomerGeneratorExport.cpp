@@ -34,18 +34,6 @@
 #include "ClassExports.hpp"
 
 
-namespace
-{
-
-    const CDPL::Chem::StereoDescriptor& getItem(const CDPL::Chem::StereoisomerGenerator::StereoDescriptorArray& array, std::size_t idx)
-    {
-        CHECK_ARRAY_INDEX(array, idx, false);
-        
-        return array.getElement(idx);
-    }
-}
-
-
 void CDPLPythonChem::exportStereoisomerGenerator()
 {
     using namespace boost;
@@ -56,21 +44,14 @@ void CDPLPythonChem::exportStereoisomerGenerator()
 
     python::scope scope = cl;
 
-    typename Chem::StereoDescriptor& (Chem::StereoisomerGenerator::StereoDescriptorArray::*getElementFunc)(std::size_t) =
-        &Chem::StereoisomerGenerator::StereoDescriptorArray::getElement;
-  
-    python::class_<Chem::StereoisomerGenerator::StereoDescriptorArray,
+    python::class_<Chem::StereoisomerGenerator::StereoDescriptorArray, Chem::StereoisomerGenerator::StereoDescriptorArray::SharedPointer,
                    boost::noncopyable>("StereoDescriptorArray", python::no_init)
-        .def(CDPLPythonBase::ObjectIdentityCheckVisitor<Chem::StereoisomerGenerator::StereoDescriptorArray>())
-        .def("getSize", &Chem::StereoisomerGenerator::StereoDescriptorArray::getSize, python::arg("self"))
-        .def("isEmpty", &Chem::StereoisomerGenerator::StereoDescriptorArray::isEmpty, python::arg("self"))
-        .def("getElement", getElementFunc, (python::arg("self"), python::arg("idx")),
-             python::return_internal_reference<>())
-        .def("__getitem__", &getItem, (python::arg("self"), python::arg("idx")),
-             python::return_internal_reference<>())
-        .def("__len__", &Chem::StereoisomerGenerator::StereoDescriptorArray::getSize, python::arg("self"))
-        .add_property("size", &Chem::StereoisomerGenerator::StereoDescriptorArray::getSize);
-
+        .def(python::init<>(python::arg("self")))
+        .def(python::init<const Chem::StereoisomerGenerator::StereoDescriptorArray&>((python::arg("self"), python::arg("array"))))
+        .def(CDPLPythonUtil::ArrayVisitor<Chem::StereoisomerGenerator::StereoDescriptorArray, 
+             python::return_internal_reference<>, python::default_call_policies,
+             python::default_call_policies, python::default_call_policies>());
+       
     cl
         .def(python::init<>(python::arg("self")))
         .def(python::init<Chem::StereoisomerGenerator>((python::arg("self"), python::arg("gen"))))

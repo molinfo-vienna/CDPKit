@@ -28,6 +28,7 @@
 
 #include "CDPL/Chem/StereoDescriptor.hpp"
 #include "CDPL/Chem/Atom.hpp"
+#include "CDPL/Chem/Bond.hpp"
 #include "CDPL/Base/Exceptions.hpp"
 
 #include "Base/ObjectIdentityCheckVisitor.hpp"
@@ -87,7 +88,7 @@ namespace
         return descr.isValid(atom);
     }
 
-    bool isValidForBond(CDPL::Chem::StereoDescriptor& descr, CDPL::Chem::Atom& bond)
+    bool isValidForBond(CDPL::Chem::StereoDescriptor& descr, CDPL::Chem::Bond& bond)
     {
         return descr.isValid(bond);
     }

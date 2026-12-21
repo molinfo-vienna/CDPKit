@@ -1158,9 +1158,13 @@ getNumComponents() § \c len(self)
 
 # ---
 
-Chem.*.__contains__(atom) § Chem.AtomContainer.containsAtom(atom)
+Chem.*.*Sequence.__contains__(atom) § Chem.AtomContainer.containsAtom(atom)
 
-Chem.*.__contains__(bond) § Chem.BondContainer.containsBond(bond)
+Chem.[a-zA-Z]+.__contains__(atom) § Chem.AtomContainer.containsAtom(atom)
+
+Chem.*.*Sequence.__contains__(bond) § Chem.BondContainer.containsBond(bond)
+
+Chem.[a-zA-Z]+.__contains__(bond) § Chem.BondContainer.containsBond(bond)
 
 Chem.*Atom.getSize § Base.PropertyContainer.getNumProperties
 
@@ -1288,3 +1292,15 @@ Reactor.ReactionSite § Chem.AtomBondMapping
 ResonanceStructureGenerator.__getitem__ § ResonanceStructureGenerator.getResonanceStructure
 
 ResonanceStructureGenerator.getSize § ResonanceStructureGenerator.getNumStructures
+
+# ---
+
+StereoDescriptor.getReferenceAtoms § StereoDescriptor.getReferenceAtoms
+of references to § containing the
+
+StereoDescriptor.ReferenceAtomArray.getSize § StereoDescriptor.getNumReferenceAtoms
+
+# ---
+
+Chem.StereoisomerGenerator.StereoDescriptorArray. § Util.Array.
+

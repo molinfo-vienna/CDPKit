@@ -219,6 +219,24 @@ ReactionIOManager.numOutputHandlers
 \brief The number of registered Chem.ReactionOutputHandler implementation instances.
 $$$$
 
+# ---
+
+ReferenceAtomArray^
+\brief Array of Chem.StereoDescriptor reference atoms.
+$$$$
+
+ReferenceAtomArray.__contains__(atom)
+\brief Tells whether \a atom is contained in the array.
+\param atom The atom to check for.
+\return \c True if \a atom is contained in the array, and \c False otherwise.
+$$$$
+
+ReferenceAtomArray.__getitem__
+\brief Returns the reference atom at index \a idx.
+\param idx The zero-based index of the reference atom to return.
+\return The reference atom at index \a idx.
+$$$$
+
 #
 # --- Unresolved property getter/setter functions ---
 #

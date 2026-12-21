@@ -36,18 +36,34 @@ class STPair(Boost.Python.instance):
     def __init__(pair: STPair) -> None: pass
 
     ##
-    # \brief Contructs the \c STPair instance.
-    # \param first 
-    # \param second 
+    # \brief Constructs the \c STPair instance with the given element values.
+    # \param first The value of the pair's first element.
+    # \param second The value of the pair's second element.
     # 
     def __init__(first: int, second: int) -> None: pass
 
+    ##
+    # \brief Returns the value of the pair's first element.
+    # \return The value of the element.
+    # 
     def getFirst() -> int: pass
 
+    ##
+    # \brief Sets the value of the pair's first element to \a value.
+    # \param value The value of the element.
+    # 
     def setFirst(value: int) -> None: pass
 
+    ##
+    # \brief Returns the value of the pair's second element.
+    # \return The value of the element.
+    # 
     def getSecond() -> int: pass
 
+    ##
+    # \brief Sets the value of the pair's second element to \a value.
+    # \param value The value of the element.
+    # 
     def setSecond(value: int) -> None: pass
 
     ##
