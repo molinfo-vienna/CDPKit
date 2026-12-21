@@ -105,7 +105,7 @@ namespace CDPL
             /**
              * \brief Constructs a \c %StereoDescriptor instance that specifies the configuration \a config
              *        but stores no reference atoms.
-             * \param config A constant specifying the configuration of the central atoms.
+             * \param config A constant specifying the configuration of the central atom or bond.
              */
             StereoDescriptor(unsigned int config);
 
@@ -139,8 +139,8 @@ namespace CDPL
                              const Atom& atom3, const Atom& atom4);
 
             /**
-             * \brief Returns the number of specified reference atoms.
-             * \return The number of specified reference atoms.
+             * \brief Returns the number of stored reference atoms.
+             * \return The number of stored reference atoms.
              */
             std::size_t getNumReferenceAtoms() const;
 
