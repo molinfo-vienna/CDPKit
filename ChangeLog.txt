@@ -1,5 +1,6 @@
 master:
 
+ - Added missing Python export of the Chem::StereoDescriptor::isValid() method overload for Chem::Bond instances
  - Fix for missing Chem::CommonConnectedSubstructureSearch member variable initialization in the constructors that caused an exception in the substructure search preparation phase
  - Renamed Chem::ResonanceStructureGenerator::StructureData to Chem::ResonanceStructureGenerator::ResonanceStructure
  - Util::MultiFormatDataWriter can now be instantiated for a std::ostream instead of std::iostream object and is thus more flexible
