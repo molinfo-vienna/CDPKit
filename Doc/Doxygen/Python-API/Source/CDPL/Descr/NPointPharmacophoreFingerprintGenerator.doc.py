@@ -100,7 +100,7 @@ class NPointPharmacophoreFingerprintGenerator(Boost.Python.instance):
     def getBinSize() -> float: pass
 
     ##
-    # \brief Specifies a predicate that selects which features participate in the fingerprint.
+    # \brief Specifies a predicate function that selects which features participate in the fingerprint.
     # 
     # \param func The feature filter function.
     # 

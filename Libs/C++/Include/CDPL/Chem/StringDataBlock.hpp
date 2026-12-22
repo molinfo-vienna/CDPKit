@@ -45,7 +45,9 @@ namespace CDPL
          * \brief Represents a data item consisting of a header and a data payload.
          *
          * Used to represent the individual entries in the structure or reaction data block of an
-         * <em>MDL SD-</em> or \e RD-File record (see [\ref CTFILE]).
+         * <em>MDL SD-</em> or \e RD-File record.
+         *
+         * \see [\ref CTFILE]
          */
         class CDPL_CHEM_API StringDataBlockEntry
         {
@@ -143,7 +145,9 @@ namespace CDPL
          * \brief Array of Chem::StringDataBlockEntry instances.
          *
          * Used to store the structure or reaction data block of an <em>MDL SD-</em>
-         * or \e RD-File record (see [\ref CTFILE]).
+         * or \e RD-File record.
+         *
+         * \see [\ref CTFILE]
          */
         class CDPL_CHEM_API StringDataBlock : public Util::Array<StringDataBlockEntry>
         {

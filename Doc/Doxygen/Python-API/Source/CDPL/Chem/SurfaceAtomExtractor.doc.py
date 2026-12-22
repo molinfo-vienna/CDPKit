@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Identifies the accessible surface atoms in a given set of atoms.
+# \brief Identifies the accessible surface atoms in a given atom set.
 # 
-# For each candidate atom, a configurable number of probe sphere test points is generated on the atom's Van der Waals surface and tested against the surrounding atoms (looked up via an internal 3D grid for efficiency). An atom is reported as surface-accessible when at least the minimum required fraction of its test points is reachable by the probe sphere. The probe radius, accessibility threshold, test point count, and grid parameters can be tuned via the provided dedicated methods. %Atom 3D coordinates are obtained through an accessor function that can be customized to specific needs.
+# For each candidate atom, a configurable number of probe sphere test points is generated on the atom's Van der Waals surface and tested against the surrounding atoms. An atom is reported as surface-accessible when at least the minimum required fraction of its test points is reachable by the probe sphere. The probe radius, accessibility threshold, test point count, and proximal atom lookup grid parameters can be tuned via the provided dedicated methods. %Atom 3D coordinates are obtained through an accessor function that can be customized to specific needs.
 # 
 class SurfaceAtomExtractor(Boost.Python.instance):
 
@@ -102,7 +102,7 @@ class SurfaceAtomExtractor(Boost.Python.instance):
     def setProbeRadius(radius: float) -> None: pass
 
     ##
-    # \brief Specifies the distance between the grid points in space which store lists of atoms with proximal positions.
+    # \brief Specifies the per-axis distance between the grid points for proximal atom lookup.
     # 
     # \param size The distance between the grid points along each axis.
     # 
@@ -145,7 +145,7 @@ class SurfaceAtomExtractor(Boost.Python.instance):
     def getProbeRadius() -> float: pass
 
     ##
-    # \brief Return the distance between the grid points for proximal atom lookup.
+    # \brief Return the per-axis distance between the grid points for proximal atom lookup.
     # 
     # \return The used distance between the grid points along each axis.
     # 
@@ -172,7 +172,14 @@ class SurfaceAtomExtractor(Boost.Python.instance):
     # 
     def getNumTestPoints() -> int: pass
 
-    def extract(cntr: AtomContainer, parent_molgraph: MolecularGraph, frag: Fragment) -> None: pass
+    ##
+    # \brief Perceives the surface-accessible atoms of <em>cntnr</em> that are part of <em>molgraph</em> and adds them to the fragment <em>frag</em>.
+    # 
+    # \param cntnr The set of atoms for which to perceive the surface-accessibility.
+    # \param parent_molgraph The parent molecular graph which embeds the atoms in <em>cntnr</em>.
+    # \param frag The output fragment where to store the perceived surface atoms.
+    # 
+    def extract(cntnr: AtomContainer, parent_molgraph: MolecularGraph, frag: Fragment) -> None: pass
 
     ##
     # \brief Replaces the current state with a copy of the state of the \c SurfaceAtomExtractor instance \a extractor.

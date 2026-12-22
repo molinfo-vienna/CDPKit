@@ -169,7 +169,7 @@ namespace CDPL
             typedef typename E::ValueType                                           ValueType;
 
             /**
-             * \brief The element-access functor type used to materialize iterator references.
+             * \brief The element access functor type used to materialize iterator references.
              */
             typedef VectorElementAccessor<E>                                        AccessorType;
 
@@ -214,7 +214,7 @@ namespace CDPL
             typedef typename E::ValueType                                                 ValueType;
 
             /**
-             * \brief The element-access functor type used to materialize iterator references (const-qualified).
+             * \brief The element- ccess functor type used to materialize iterator references (const-qualified).
              */
             typedef VectorElementAccessor<const E>                                        AccessorType;
 

@@ -22,7 +22,7 @@
 ##
 # \brief Assigns numeric labels to specific molecular graph atoms that are described by substructure search patterns.
 # 
-# Patterns are added via addPattern() (each pattern carries a query molecular graph, an atom label value, a priority and match-handling flags). On execute() the typer iterates the registered patterns in priority order, runs each as a substructure query and assigns the corresponding atom label to every matched atom unless the atom has already received a label from a pattern with higher priority.
+# Patterns are added via addPattern() (each pattern carries a query molecular graph, an atom label value, a priority and match-handling flags). On execute(), the typer iterates the registered patterns in priority order, runs each as a substructure query and assigns the corresponding atom label to every matched atom unless the atom has already received a label from a pattern with higher priority.
 # 
 class PatternAtomTyper(Boost.Python.instance):
 
@@ -42,7 +42,7 @@ class PatternAtomTyper(Boost.Python.instance):
         # 
         # \param molgraph The query molecular graph.
         # \param atom_label The label to assign to atoms matching this pattern.
-        # \param priority The priority of this pattern (higher-priority patterns are evaluated first).
+        # \param priority The priority of this pattern (higher priority patterns are evaluated first).
         # \param all_matches If <tt>True</tt>, every match of <em>molgraph</em> in the target is processed. If <tt>False</tt>, only the first match.
         # \param unique_matches If <tt>True</tt>, only one of multiple equivalent substructure mappings is reported per match.
         # 

@@ -50,15 +50,14 @@ namespace CDPL
         class Fragment;
 
         /**
-         * \brief Identifies the accessible surface atoms in a given set of atoms.
+         * \brief Identifies the accessible surface atoms in a given atom set.
          *
          * For each candidate atom, a configurable number of probe sphere test points is generated on
-         * the atom's Van der Waals surface and tested against the surrounding atoms (looked up via an
-         * internal 3D grid for efficiency). An atom is reported as surface-accessible when at least the
-         * minimum required fraction of its test points is reachable by the probe sphere. The probe
-         * radius, accessibility threshold, test point count, and grid parameters can be tuned via the
-         * provided dedicated methods. Atom 3D coordinates are obtained through an accessor function
-         * that can be customized to specific needs.
+         * the atom's Van der Waals surface and tested against the surrounding atoms. An atom is reported
+         * as surface-accessible when at least the minimum required fraction of its test points is reachable
+         * by the probe sphere. The probe radius, accessibility threshold, test point count, and proximal atom lookup grid
+         * parameters can be tuned via the provided dedicated methods. Atom 3D coordinates are obtained through
+         * an accessor function that can be customized to specific needs.
          */
         class CDPL_CHEM_API SurfaceAtomExtractor
         {
@@ -112,14 +111,14 @@ namespace CDPL
             double getProbeRadius() const;
 
             /**
-             * \brief Specifies the distance between the grid points in space which store lists of atoms with proximal positions.
+             * \brief Specifies the per-axis distance between the grid points for proximal atom lookup.
              * \param size The distance between the grid points along each axis.
              * \note The default value is specified by the constant SurfaceAtomExtractor::DEF_GRID_STEP_SIZE.
              */
             void setGridStepSize(double size);
 
             /**
-             * \brief Return the distance between the grid points for proximal atom lookup.
+             * \brief Return the per-axis distance between the grid points for proximal atom lookup.
              * \return The used distance between the grid points along each axis.
              */
             double getGridStepSize() const;

@@ -57,8 +57,8 @@ namespace CDPL
          * After calling setup() for an input molecular graph, each call to generate() yields the next
          * stereoisomer (encoded as per-atom and per-bond StereoDescriptor arrays accessible via
          * getAtomDescriptors() / getBondDescriptors()). generate() returns \c false when the enumeration
-         * is exhausted. Atom and bond predicates plus a number of inclusion flags control which stereocenters
-         * are enumerated.
+         * is exhausted. Customizable atom and bond predicate functions plus several configurable constraints
+         * control which stereocenters are considered for enumeration.
          *
          * \since 1.1
          */
@@ -77,32 +77,43 @@ namespace CDPL
             typedef Util::Array<StereoDescriptor> StereoDescriptorArray;
 
             /**
-             * \brief Sets the predicate used to filter atom stereocenters considered for enumeration.
+             * \brief Sets the predicate function used to filter atom stereocenters considered for enumeration.
+             *
+             * A predicate function overrides the restrictions enabled/disabled via includeSpecifiedCenters(bool),
+             * includeSymmetricCenters(bool), includeBridgeheadAtoms(bool) and includeInvertibleNitrogens(bool).
+             * 
              * \param pred The new atom predicate.
+             * \note By default, no predicate function is set.
              */
             void setAtomPredicate(const AtomPredicate& pred);
 
             /**
-             * \brief Returns the currently configured atom predicate.
-             * \return A \c const reference to the atom predicate.
+             * \brief Returns the currently configured atom predicate function.
+             * \return A \c const reference to the atom predicate function.
              */
             const AtomPredicate& getAtomPredicate() const;
 
             /**
-             * \brief Sets the predicate used to filter bond stereocenters considered for enumeration.
-             * \param pred The new bond predicate.
+             * \brief Sets the predicate function used to filter bond stereocenters considered for enumeration.
+             *
+             * A predicate function overrides the restrictions enabled/disabled via includeSpecifiedCenters(bool),
+             * includeSymmetricCenters(bool) and includeRingBonds(bool).
+             *
+             * \param pred The new bond predicate function.
+             * \note By default, no predicate function is set.   
              */
             void setBondPredicate(const BondPredicate& pred);
 
             /**
-             * \brief Returns the currently configured bond predicate.
-             * \return A \c const reference to the bond predicate.
+             * \brief Returns the currently configured bond predicate function.
+             * \return A \c const reference to the bond predicate function.
              */
             const BondPredicate& getBondPredicate() const;
 
             /**
              * \brief Specifies whether atom stereocenter configurations shall be enumerated.
              * \param enumerate If \c true, atom configurations will be enumerated.
+             * \note The default setting is \c true.
              */
             void enumerateAtomConfig(bool enumerate);
 
@@ -115,6 +126,7 @@ namespace CDPL
             /**
              * \brief Specifies whether bond stereocenter configurations shall be enumerated.
              * \param enumerate If \c true, bond configurations will be enumerated.
+             * \note The default setting is \c true.
              */
             void enumerateBondConfig(bool enumerate);
 
@@ -126,19 +138,21 @@ namespace CDPL
 
             /**
              * \brief Specifies whether stereocenters with already specified configurations shall be considered for enumeration.
-             * \param include If \c true, stereocenters with already specified configurations will be considered.
+             * \param include If \c true, already specified stereocenters will be considered.
+             * \note The default setting is \c false.
              */
             void includeSpecifiedCenters(bool include);
 
             /**
              * \brief Tells whether stereocenters with already specified configurations are considered for enumeration.
-             * \return \c true if stereocenters with already specified configurations are considered , and \c false otherwise.
+             * \return \c true if already specified stereocenters are considered , and \c false otherwise.
              */
             bool specifiedCentersIncluded() const;
 
             /**
              * \brief Specifies whether topologically symmetric stereocenters shall be considered for enumeration.
              * \param include If \c true, symmetric stereocenters will be considered.
+             * \note The default setting is \c false.
              */
             void includeSymmetricCenters(bool include);
 
@@ -149,13 +163,14 @@ namespace CDPL
             bool symmetricCentersIncluded() const;
 
             /**
-             * \brief Specifies whether bridgehead atom stereocenters in fused ring systems shall be considered for enumeration.
+             * \brief Specifies whether fused ring system bridgehead atom stereocenters shall be considered for enumeration.
              * \param include If \c true, bridgehead atom stereocenters will be considered.
+             * \note The default setting is \c false.
              */
             void includeBridgeheadAtoms(bool include);
 
             /**
-             * \brief Tells whether bridgehead atom stereocenters are considered for enumeration.
+             * \brief Tells whether fused ring system bridgehead atom stereocenters are considered for enumeration.
              * \return \c true if bridgehead atom stereocenters are considered, and \c false otherwise.
              */
             bool bridgeheadAtomsIncluded() const;
@@ -163,6 +178,7 @@ namespace CDPL
             /**
              * \brief Specifies whether invertible (pyramidal) nitrogen stereocenters shall be considered for enumeration.
              * \param include If \c true, invertible nitrogens will be considered.
+             * \note The default setting is \c false.
              */
             void includeInvertibleNitrogens(bool include);
 
@@ -175,11 +191,12 @@ namespace CDPL
             /**
              * \brief Specifies whether bond stereocenters in rings shall be considered for enumeration.
              * \param include If \c true, bonds in rings of at least getMinRingSize() atoms will be considered.
+             * \note The default setting is \c false.
              */
             void includeRingBonds(bool include);
 
             /**
-             * \brief Tells whether ring bond stereocenters are considered for enumeration.
+             * \brief Tells whether bond stereocenters in rings are considered for enumeration.
              * \return \c true if bonds in rings of at least getMinRingSize() atoms are considered, and \c false otherwise.
              */
             bool ringBondsIncluded() const;
@@ -187,6 +204,7 @@ namespace CDPL
             /**
              * \brief Sets the minimum ring size for a ring bond to be eligible as a stereocenter.
              * \param min_size The new minimum ring size.
+             * \note The default minimum ring size is \e 8.
              */
             void setMinRingSize(std::size_t min_size);
 

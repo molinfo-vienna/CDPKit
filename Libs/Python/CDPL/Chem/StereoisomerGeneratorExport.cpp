@@ -50,7 +50,7 @@ void CDPLPythonChem::exportStereoisomerGenerator()
         .def(python::init<const Chem::StereoisomerGenerator::StereoDescriptorArray&>((python::arg("self"), python::arg("array"))))
         .def(CDPLPythonUtil::ArrayVisitor<Chem::StereoisomerGenerator::StereoDescriptorArray, 
              python::return_internal_reference<>, python::default_call_policies,
-             python::default_call_policies, python::default_call_policies>());
+             python::default_call_policies, python::default_call_policies>("array", true));
        
     cl
         .def(python::init<>(python::arg("self")))

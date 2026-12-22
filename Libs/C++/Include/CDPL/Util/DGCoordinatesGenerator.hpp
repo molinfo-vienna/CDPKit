@@ -289,18 +289,18 @@ namespace CDPL
             void setRandomSeed(unsigned int seed);
 
             /**
-             * \brief Generates \a num_points coordinate vectors that try to satisfy the configured constraints and stores them in \a coords.
-             * \tparam CoordsArray The output coordinate array type (must be index-accessible and writable).
+             * \brief Generates \a num_points coordinates vectors that try to satisfy the configured constraints and stores them in \a coords.
+             * \tparam CoordsArray The output coordinates array type.
              * \param num_points The number of points whose coordinates are to be generated.
-             * \param coords The output coordinate array (resized as needed).
+             * \param coords The output coordinates array (resized as needed).
              */
             template <typename CoordsArray>
             void generate(std::size_t num_points, CoordsArray& coords);
 
             /**
              * \brief Computes the cumulative squared distance error of \a coords against the configured distance constraints.
-             * \tparam CoordsArray The input coordinate array type.
-             * \param coords The input coordinate array.
+             * \tparam CoordsArray The input coordinates array type.
+             * \param coords The input coordinates array.
              * \return The cumulative distance error.
              */
             template <typename CoordsArray>
@@ -554,8 +554,8 @@ namespace CDPL
 
             /**
              * \brief Computes the cumulative volume error of \a coords against the configured volume constraints.
-             * \tparam CoordsArray The input coordinate array type.
-             * \param coords The input coordinate array.
+             * \tparam CoordsArray The input coordinates array type.
+             * \param coords The input coordinates array.
              * \return The cumulative volume error.
              */
             template <typename CoordsArray>

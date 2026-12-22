@@ -84,7 +84,7 @@ namespace CDPL
             typedef typename TopologicalAlignment::ConstEntityIterator ConstEntityIterator;
 
             /**
-             * \brief Generic wrapper class used to store a user-defined predicate to restrict allowed topological entity alignments.
+             * \brief Generic wrapper class used to store a user-defined predicate function to restrict allowed topological entity alignments.
              */
             typedef std::function<bool(const Util::STPairArray&)> TopologicalAlignmentConstraintFunction;
 

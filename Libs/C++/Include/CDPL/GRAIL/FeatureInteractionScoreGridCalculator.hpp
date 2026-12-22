@@ -198,14 +198,14 @@ namespace CDPL
             const ScoreCombinationFunction& getScoreCombinationFunction() const;
 
             /**
-             * \brief Sets the predicate that decides whether a target feature shall be considered.
-             * \param pred The feature-selection predicate.
+             * \brief Sets the predicate function that decides whether a target feature shall be considered.
+             * \param pred The feature-selection predicate function.
              */
             void setFeatureSelectionPredicate(const FeaturePredicate& pred);
 
             /**
-             * \brief Returns the currently configured feature-selection predicate.
-             * \return The configured feature-selection predicate.
+             * \brief Returns the currently configured feature-selection predicate function.
+             * \return The configured feature-selection predicate function.
              */
             const FeaturePredicate& getFeatureSelectionPredicate() const;
 

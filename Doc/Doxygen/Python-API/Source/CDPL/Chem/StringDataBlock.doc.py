@@ -22,12 +22,14 @@
 ##
 # \brief Array of Chem.StringDataBlockEntry instances.
 # 
-# Used to store the structure or reaction data block of an <em>MDL SD-</em> or <em>RD-File</em> record (see [\ref CTFILE]).
+# Used to store the structure or reaction data block of an <em>MDL SD-</em> or <em>RD-File</em> record.
+# 
+# \see [\ref CTFILE]
 # 
 class StringDataBlock(Boost.Python.instance):
 
     ##
-    # \brief Contructs the \c StringDataBlock instance.
+    # \brief Creates an empty array.
     # 
     def __init__() -> None: pass
 
@@ -49,16 +51,82 @@ class StringDataBlock(Boost.Python.instance):
     # 
     def getObjectID() -> int: pass
 
+    ##
+    # \brief Returns the number of elements stored in the array.
+    # 
+    # \return The size of the array.
+    # 
     def getSize() -> int: pass
 
+    ##
+    # \brief Tells whether the array is empty (<tt>getSize() == 0</tt>).
+    # 
+    # \return <tt>True</tt> if the array is empty, <tt>False</tt> otherwise.
+    # 
     def isEmpty() -> bool: pass
 
-    def resize(num_elem: int, value: StringDataBlockEntry) -> None: pass
-
-    def reserve(num_elem: int) -> None: pass
-
+    ##
+    # \brief Returns the number of elements for which memory has been allocated.
+    # 
+    # The capacity is always greater than or equal to the number of currently stored elements.
+    # 
+    # \return The current capacity.
+    # 
     def getCapacity() -> int: pass
 
+    ##
+    # \brief Returns the first element of the array.
+    # 
+    # \return The first element. 
+    # 
+    # \throw Base.OperationFailed if the array is empty.
+    # 
+    def getFirstElement() -> StringDataBlockEntry: pass
+
+    ##
+    # \brief Returns the last element of the array.
+    # 
+    # \return The last element. 
+    # 
+    # \throw Base.OperationFailed if the array is empty.
+    # 
+    def getLastElement() -> StringDataBlockEntry: pass
+
+    ##
+    # \brief Returns the element at index <em>idx</em>.
+    # 
+    # The method is equivalent to \__getitem\__().
+    # 
+    # \param idx The zero-based index of the element.
+    # 
+    # \return The value of the element. 
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
+    def getElement(idx: int) -> StringDataBlockEntry: pass
+
+    ##
+    # \brief Inserts or erases elements at the end so that the size becomes <em>num_elem</em>.
+    # 
+    # \param num_elem The new size.
+    # \param value The value for newly inserted elements.
+    # 
+    def resize(num_elem: int, value: StringDataBlockEntry) -> None: pass
+
+    ##
+    # \brief Preallocates memory for (at least) <em>num_elem</em> elements.
+    # 
+    # If <em>num_elem</em> is less than or equal to the current capacity, this call has no effect. Otherwise, it is a request for allocation of additional memory. If the request is successful, then the capacity is greater than or equal to <em>num_elem</em>. Otherwise, the capacity is unchanged. In either case, the number of elements will not change.
+    # 
+    # \param num_elem The number of elements to reserve memory for.
+    # 
+    # \see getCapacity()
+    # 
+    def reserve(num_elem: int) -> None: pass
+
+    ##
+    # \brief Erases all elements.
+    # 
     def clear() -> None: pass
 
     ##
@@ -69,18 +137,47 @@ class StringDataBlock(Boost.Python.instance):
     def assign(array: StringDataBlock) -> StringDataBlock: pass
 
     ##
-    # \brief Replaces the current state with a copy of the state of the \c int instance \a num_elem.
-    # \param num_elem The \c int instance to copy.
-    # \return \a self.
+    # \brief This function fills the array with <em>num_elem</em> copies of the given <em>value</em>.
+    # 
+    # Note that the assignment completely changes the array and the new size is the same as the number of elements assigned. Old data will be lost.
+    # 
+    # \param num_elem The number of elements to be assigned.
+    # \param value The value to be assigned.
     # 
     def assign(num_elem: int, value: StringDataBlockEntry) -> None: pass
 
+    ##
+    # \brief Adds a new element at the end of the array.
+    # 
+    # \param value The value of the new element.
+    # 
     def addElement(value: StringDataBlockEntry) -> None: pass
 
+    ##
+    # \brief Adds the elements of \a values to the end of the array.
+    # \param values The \c StringDataBlock instance providing the elements to add.
+    # 
     def addElements(values: StringDataBlock) -> None: pass
 
+    ##
+    # \brief Inserts a new element before the location specified by the index <em>idx</em>.
+    # 
+    # \param idx The location where to insert the new element.
+    # \param value The value of the element to insert.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()].
+    # 
     def insertElement(idx: int, value: StringDataBlockEntry) -> None: pass
 
+    ##
+    # \brief Inserts <em>num_elem</em> copies of <em>value</em> before the location specified by the index <em>idx</em>.
+    # 
+    # \param idx The location where to insert the new elements.
+    # \param num_elem The number of elements to insert.
+    # \param value The value of the elements to insert.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()].
+    # 
     def insertElements(idx: int, num_elem: int, value: StringDataBlockEntry) -> None: pass
 
     ##
@@ -91,8 +188,20 @@ class StringDataBlock(Boost.Python.instance):
     # 
     def insertElements(idx: int, values: StringDataBlock) -> None: pass
 
+    ##
+    # \brief Removes the last element of the array.
+    # 
+    # \throw Base.OperationFailed if the array is empty.
+    # 
     def popLastElement() -> None: pass
 
+    ##
+    # \brief Removes the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element to remove.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
     def removeElement(idx: int) -> None: pass
 
     ##
@@ -104,12 +213,14 @@ class StringDataBlock(Boost.Python.instance):
     # 
     def removeElements(begin_idx: int, end_idx: int) -> None: pass
 
-    def getFirstElement() -> StringDataBlockEntry: pass
-
-    def getLastElement() -> StringDataBlockEntry: pass
-
-    def getElement(idx: int) -> StringDataBlockEntry: pass
-
+    ##
+    # \brief Assigns a new value to the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element.
+    # \param value The new value of the element after assignment.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
     def setElement(idx: int, value: StringDataBlockEntry) -> None: pass
 
     ##
@@ -120,12 +231,41 @@ class StringDataBlock(Boost.Python.instance):
     # 
     def addEntry(header: str, data: str) -> None: pass
 
-    def __delitem__(idx: int) -> None: pass
-
+    ##
+    # \brief Returns the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element.
+    # 
+    # \return The value of the element. 
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
     def __getitem__(idx: int) -> StringDataBlockEntry: pass
 
+    ##
+    # \brief Returns the number of elements stored in the array.
+    # 
+    # \return The size of the array.
+    # 
     def __len__() -> int: pass
 
+    ##
+    # \brief Removes the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element to remove.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
+    def __delitem__(idx: int) -> None: pass
+
+    ##
+    # \brief Assigns a new value to the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element.
+    # \param value The new value of the element after assignment.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
     def __setitem__(idx: int, value: StringDataBlockEntry) -> None: pass
 
     ##

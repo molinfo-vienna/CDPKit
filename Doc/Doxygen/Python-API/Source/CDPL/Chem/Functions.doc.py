@@ -4180,41 +4180,41 @@ def containsFragmentWithMinSize(frag_list: FragmentList, min_size: int) -> bool:
 def containsMolecularGraph(molgraph: MolecularGraph, sub_molgraph: MolecularGraph, atoms: bool = True, bonds: bool = True) -> bool: pass
 
 ##
-# \brief Copies every atom of <em>cntnr</em> that satisfies <em>pred</em> into the molecule <em>mol</em>.
+# \brief Copies every atom of <em>cntnr</em> for which <em>pred</em> returns <tt>True</tt> into the molecule <em>mol</em>.
 # 
 # \param cntnr The source atom container.
 # \param mol The target molecule.
-# \param pred The predicate evaluated for each atom. Only atoms for which it returns <tt>True</tt> are copied.
+# \param pred The predicate function evaluated for each atom.
 # \param append If <tt>True</tt>, atoms are appended to <em>mol</em>. Otherwise, <em>mol</em> is cleared first.
 # 
 def copyAtomsIf(cntnr: AtomContainer, mol: Molecule, pred: AtomPredicate, append: bool = False) -> None: pass
 
 ##
-# \brief Copies every atom of <em>cntnr</em> that satisfies <em>pred</em> into the fragment <em>frag</em>.
+# \brief Copies every atom of <em>cntnr</em> for which <em>pred</em> returns <tt>True</tt> into the fragment <em>frag</em>.
 # 
 # \param cntnr The source atom container.
 # \param frag The target fragment.
-# \param pred The predicate evaluated for each atom. Only atoms for which it returns <tt>True</tt> are copied.
+# \param pred The predicate function evaluated for each atom.
 # \param append If <tt>True</tt>, atoms are appended to <em>frag</em>. Otherwise, <em>frag</em> is cleared first.
 # 
 def copyAtomsIf(cntnr: AtomContainer, frag: Fragment, pred: AtomPredicate, append: bool = False) -> None: pass
 
 ##
-# \brief Copies every atom of <em>cntnr</em> that does <em>not</em> satisfy <em>pred</em> into the molecule <em>mol</em>.
+# \brief Copies every atom of <em>cntnr</em> for which <em>pred</em> returns <tt>False</tt> into the molecule <em>mol</em>.
 # 
 # \param cntnr The source atom container.
 # \param mol The target molecule.
-# \param pred The predicate evaluated for each atom. Only atoms for which it returns <tt>False</tt> are copied.
+# \param pred The predicate function evaluated for each atom.
 # \param append If <tt>True</tt>, atoms are appended to <em>mol</em>. Otherwise, <em>mol</em> is cleared first.
 # 
 def copyAtomsIfNot(cntnr: AtomContainer, mol: Molecule, pred: AtomPredicate, append: bool = False) -> None: pass
 
 ##
-# \brief Copies every atom of <em>cntnr</em> that does <em>not</em> satisfy <em>pred</em> into the fragment <em>frag</em>.
+# \brief Copies every atom of <em>cntnr</em> for which <em>pred</em> returns <tt>False</tt> into the fragment <em>frag</em>.
 # 
 # \param cntnr The source atom container.
 # \param frag The target fragment.
-# \param pred The predicate evaluated for each atom. Only atoms for which it returns <tt>False</tt> are copied.
+# \param pred The predicate function evaluated for each atom.
 # \param append If <tt>True</tt>, atoms are appended to <em>frag</em>. Otherwise, <em>frag</em> is cleared first.
 # 
 def copyAtomsIfNot(cntnr: AtomContainer, frag: Fragment, pred: AtomPredicate, append: bool = False) -> None: pass
@@ -4237,18 +4237,19 @@ def createAtomTypeMask(cntnr: AtomContainer, mask: Util.BitSet, type: int, reset
 # 
 # A molecule editing operation is specified via a string of one or more <em>SMARTS</em> patterns (<em>search_ptns</em>) describing the substructures to edit, optional substructure exclude patterns (<em>exclude_ptns</em>) and a <em>SMILES</em> string (<em>result_ptn</em>) encoding the specific atom and bond modifications to perform. If multiple search and/or exclude patterns are specified then they need to be separated by a whitespace character.
 # 
-# In the substructure search pattern(s), any atoms to be edited and/or atoms connected by bonds to be modified must be labeled by a unique non-zero integer number (by means of a colon followed the integer number at the end of the <em>SMARTS</em> atom specification). These numeric ids are used to establish an unambiguous mapping between the atoms/bonds of the search pattern and the <em>SMILES</em> string encoding the editing instructions. As mentioned above, the atom/bond editing operations are all specified by means of a simple <em>SMILES</em> string. For the purpose of substructure editing, the <em>SMILES</em> format has been extended by additional atom type and bond order symbols that allow to mark atom/bonds for deletion or act as a 'do not change' marker for atom type or bond order.
+# In the substructure search pattern(s), any atoms to be edited and/or atoms connected by bonds to be modified must be labeled by a unique non-zero integer number (by means of a colon followed the integer number at the end of the <em>SMARTS</em> atom specification). These numeric identifiers are used to establish an unambiguous mapping between the atoms/bonds of the search pattern and the <em>SMILES</em> string encoding the editing instructions. As mentioned above, the atom/bond editing operations are all specified by means of a simple <em>SMILES</em> string. For the purpose of substructure editing, the <em>SMILES</em> format has been extended by additional atom type and bond order symbols that allow to mark atom/bonds for deletion or act as a 'do not change' marker for atom type or bond order.
 # 
 # Editing result <em>SMILES</em> strings have to be composed according to the following rules:
-#  - Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric id (likewise specified by means of a colon followed by the integer number at the end of the <em>SMILES</em> atom specification)
+#  - Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric identifier (likewise specified by means of a colon followed by the integer number at the end of the <em>SMILES</em> atom specification)
 #  - A bond between two labeled atoms in the result <em>SMILES</em> string will be mapped to the bond of the molecule that matched the corresponding bond of the search pattern
-#  - If such a bond of the molecule does not exist it will be created with the specified bond order
+#  - If such a bond of the molecule does not exist it will be created with the specified bond order and configuration
 #  - A molecule bond connecting two atoms that match labeled search pattern atoms which is not occurring in the result <em>SMILES</em> string will be left unchanged
 #  - A molecule atom matching a labeled search pattern atom which is not occurring in the result <em>SMILES</em> string will be left unchanged
-#  - A labeled atom in the result <em>SMILES</em> string with a numeric id that does not occur in the search pattern will be created with specified properties (symbol, form. charge, isotope, chirality, ...)
+#  - A labeled atom in the result <em>SMILES</em> string with a numeric identifier that does not occur in the search pattern will be created with specified properties (symbol, form. charge, isotope, chirality, ...)
 #  - %Any unlabeled atoms in the result <em>SMILES</em> string will be created with the specified properties (symbol, form. charge, isotope, chirality, ...)
-#  - Bonds to/between unlabeled result <em>SMILES</em> string atoms will be created with the specified bond order
+#  - Bonds to/between unlabeled result <em>SMILES</em> string atoms will be created with the specified bond order and configuration
 #  - For a mapped molecule atom only those properties (symbol, form. charge, isotope, chirality, ...) that were specified for the corresponding result <em>SMILES</em> string atom will be modified
+#  - For a mapped molecule bond only those properties (order and configuration) that were specified for the corresponding result <em>SMILES</em> string bond will be modified
 #  - The special result <em>SMILES</em> string atom type symbol <tt>x</tt> (only valid in brackets) results in the removal of the mapped molecule atom including any incident bonds
 #  - The special result <em>SMILES</em> string atom type symbol <tt>~</tt> (only valid in brackets) indicates that the type of the mapped molecule atom shall be left unchanged
 #  - The special result <em>SMILES</em> string bond order symbol <tt>x</tt> results in the removal of the mapped molecule bond
@@ -4271,18 +4272,19 @@ def editSubstructures(molgraph: MolecularGraph, result_mol: Molecule, search_ptn
 # 
 # A molecule editing operation is specified via a string of one or more <em>SMARTS</em> patterns (<em>search_ptns</em>) describing the substructures to edit, optional substructure exclude patterns (<em>exclude_ptns</em>) and a <em>SMILES</em> string (<em>result_ptn</em>) encoding the specific atom and bond modifications to perform. If multiple search and/or exclude patterns are specified then they need to be separated by a whitespace character.
 # 
-# In the substructure search pattern(s), any atoms to be edited and/or atoms connected by bonds to be modified must be labeled by a unique non-zero integer number (by means of a colon followed the integer number at the end of the <em>SMARTS</em> atom specification). These numeric ids are used to establish an unambiguous mapping between the atoms/bonds of the search pattern and the <em>SMILES</em> string encoding the editing instructions. As mentioned above, the atom/bond editing operations are all specified by means of a simple <em>SMILES</em> string. For the purpose of substructure editing, the <em>SMILES</em> format has been extended by additional atom type and bond order symbols that allow to mark atom/bonds for deletion or act as a 'do not change' marker for atom type or bond order.
+# In the substructure search pattern(s), any atoms to be edited and/or atoms connected by bonds to be modified must be labeled by a unique non-zero integer number (by means of a colon followed the integer number at the end of the <em>SMARTS</em> atom specification). These numeric identifiers are used to establish an unambiguous mapping between the atoms/bonds of the search pattern and the <em>SMILES</em> string encoding the editing instructions. As mentioned above, the atom/bond editing operations are all specified by means of a simple <em>SMILES</em> string. For the purpose of substructure editing, the <em>SMILES</em> format has been extended by additional atom type and bond order symbols that allow to mark atom/bonds for deletion or act as a 'do not change' marker for atom type or bond order.
 # 
 # Editing result <em>SMILES</em> strings have to be composed according to the following rules:
-#  - Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric id (likewise specified by means of a colon followed by the integer number at the end of the <em>SMILES</em> atom specification)
+#  - Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric identifier (likewise specified by means of a colon followed by the integer number at the end of the <em>SMILES</em> atom specification)
 #  - A bond between two labeled atoms in the result <em>SMILES</em> string will be mapped to the bond of the molecule that matched the corresponding bond of the search pattern
-#  - If such a bond of the molecule does not exist it will be created with the specified bond order
+#  - If such a bond of the molecule does not exist it will be created with the specified bond order and configuration
 #  - A molecule bond connecting two atoms that match labeled search pattern atoms which is not occurring in the result <em>SMILES</em> string will be left unchanged
 #  - A molecule atom matching a labeled search pattern atom which is not occurring in the result <em>SMILES</em> string will be left unchanged
-#  - A labeled atom in the result <em>SMILES</em> string with a numeric id that does not occur in the search pattern will be created with specified properties (symbol, form. charge, isotope, chirality, ...)
+#  - A labeled atom in the result <em>SMILES</em> string with a numeric identifier that does not occur in the search pattern will be created with specified properties (symbol, form. charge, isotope, chirality, ...)
 #  - %Any unlabeled atoms in the result <em>SMILES</em> string will be created with the specified properties (symbol, form. charge, isotope, chirality, ...)
-#  - Bonds to/between unlabeled result <em>SMILES</em> string atoms will be created with the specified bond order
+#  - Bonds to/between unlabeled result <em>SMILES</em> string atoms will be created with the specified bond order and configuration
 #  - For a mapped molecule atom only those properties (symbol, form. charge, isotope, chirality, ...) that were specified for the corresponding result <em>SMILES</em> string atom will be modified
+#  - For a mapped molecule bond only those properties (order and configuration) that were specified for the corresponding result <em>SMILES</em> string bond will be modified
 #  - The special result <em>SMILES</em> string atom type symbol <tt>x</tt> (only valid in brackets) results in the removal of the mapped molecule atom including any incident bonds
 #  - The special result <em>SMILES</em> string atom type symbol <tt>~</tt> (only valid in brackets) indicates that the type of the mapped molecule atom shall be left unchanged
 #  - The special result <em>SMILES</em> string bond order symbol <tt>x</tt> results in the removal of the mapped molecule bond
@@ -5084,34 +5086,34 @@ def perceiveSybylType(bond: Bond, molgraph: MolecularGraph) -> int: pass
 def perceiveSymmetryClasses(molgraph: MolecularGraph, overwrite: bool, atom_flags: int = 2147483648, bond_flags: int = 2147483648, inc_impl_h: bool = True) -> None: pass
 
 ##
-# \brief Removes all atoms of the fragment <em>frag</em> for which the predicate <em>pred</em> returns <tt>True</tt>.
+# \brief Removes all atoms of the fragment <em>frag</em> for which the predicate function <em>pred</em> returns <tt>True</tt>.
 # 
 # \param frag The fragment to filter in place.
-# \param pred The atom predicate to evaluate.
+# \param pred The atom predicate function to evaluate.
 # 
 def removeAtomsIf(frag: Fragment, pred: AtomPredicate) -> None: pass
 
 ##
-# \brief Removes all atoms of the molecule <em>mol</em> for which the predicate <em>pred</em> returns <tt>True</tt>.
+# \brief Removes all atoms of the molecule <em>mol</em> for which the predicate function <em>pred</em> returns <tt>True</tt>.
 # 
 # \param mol The molecule to filter in place.
-# \param pred The atom predicate to evaluate.
+# \param pred The atom predicate function to evaluate.
 # 
 def removeAtomsIf(mol: Molecule, pred: AtomPredicate) -> None: pass
 
 ##
-# \brief Removes all atoms of the fragment <em>frag</em> for which the predicate <em>pred</em> returns <tt>False</tt>.
+# \brief Removes all atoms of the fragment <em>frag</em> for which the predicate function <em>pred</em> returns <tt>False</tt>.
 # 
 # \param frag The fragment to filter in place.
-# \param pred The atom predicate to evaluate.
+# \param pred The atom predicate function to evaluate.
 # 
 def removeAtomsIfNot(frag: Fragment, pred: AtomPredicate) -> None: pass
 
 ##
-# \brief Removes all atoms of the molecule <em>mol</em> for which the predicate <em>pred</em> returns <tt>False</tt>.
+# \brief Removes all atoms of the molecule <em>mol</em> for which the predicate function <em>pred</em> returns <tt>False</tt>.
 # 
 # \param mol The molecule to filter in place.
-# \param pred The atom predicate to evaluate.
+# \param pred The atom predicate function to evaluate.
 # 
 def removeAtomsIfNot(mol: Molecule, pred: AtomPredicate) -> None: pass
 

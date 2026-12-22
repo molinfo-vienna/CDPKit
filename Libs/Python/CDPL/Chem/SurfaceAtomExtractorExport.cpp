@@ -37,9 +37,9 @@ namespace
 {
 
     void extract(CDPL::Chem::SurfaceAtomExtractor& xtor, CDPL::Chem::AtomContainer& cntnr, 
-                 CDPL::Chem::MolecularGraph& prnt_molgraph, CDPL::Chem::Fragment& frag)
+                 CDPL::Chem::MolecularGraph& parent_molgraph, CDPL::Chem::Fragment& frag)
     {
-        xtor.extract(cntnr, prnt_molgraph, frag);
+        xtor.extract(cntnr, parent_molgraph, frag);
     }
 }
 
@@ -77,7 +77,7 @@ void CDPLPythonChem::exportSurfaceAtomExtractor()
         .def("getMinSurfaceAccessibility", &Chem::SurfaceAtomExtractor::getMinSurfaceAccessibility, python::arg("self"))
         .def("getNumTestPoints", &Chem::SurfaceAtomExtractor::getNumTestPoints, python::arg("self"))
         .def("extract", &extract,
-             (python::arg("self"), python::arg("cntr"), python::arg("parent_molgraph"), python::arg("frag")))
+             (python::arg("self"), python::arg("cntnr"), python::arg("parent_molgraph"), python::arg("frag")))
         .def("assign", CDPLPythonBase::copyAssOp<Chem::SurfaceAtomExtractor>(), 
              (python::arg("self"), python::arg("extractor")), python::return_self<>())
         .def_readonly("DEF_PROBE_RADIUS", Chem::SurfaceAtomExtractor::DEF_PROBE_RADIUS)

@@ -51,11 +51,17 @@ class FRegularGridSet(Boost.Python.instance):
 
     def isEmpty() -> bool: pass
 
+    def getCapacity() -> int: pass
+
+    def getFirstElement() -> FRegularGrid: pass
+
+    def getLastElement() -> FRegularGrid: pass
+
+    def getElement(idx: int) -> FRegularGrid: pass
+
     def resize(num_elem: int, value: FRegularGrid) -> None: pass
 
     def reserve(num_elem: int) -> None: pass
-
-    def getCapacity() -> int: pass
 
     def clear() -> None: pass
 
@@ -102,19 +108,13 @@ class FRegularGridSet(Boost.Python.instance):
     # 
     def removeElements(begin_idx: int, end_idx: int) -> None: pass
 
-    def getFirstElement() -> FRegularGrid: pass
-
-    def getLastElement() -> FRegularGrid: pass
-
-    def getElement(idx: int) -> FRegularGrid: pass
-
     def setElement(idx: int, value: FRegularGrid) -> None: pass
-
-    def __delitem__(idx: int) -> None: pass
 
     def __getitem__(idx: int) -> FRegularGrid: pass
 
     def __len__() -> int: pass
+
+    def __delitem__(idx: int) -> None: pass
 
     def __setitem__(idx: int, value: FRegularGrid) -> None: pass
 

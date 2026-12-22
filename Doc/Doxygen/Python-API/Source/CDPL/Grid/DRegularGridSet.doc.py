@@ -51,11 +51,17 @@ class DRegularGridSet(Boost.Python.instance):
 
     def isEmpty() -> bool: pass
 
+    def getCapacity() -> int: pass
+
+    def getFirstElement() -> DRegularGrid: pass
+
+    def getLastElement() -> DRegularGrid: pass
+
+    def getElement(idx: int) -> DRegularGrid: pass
+
     def resize(num_elem: int, value: DRegularGrid) -> None: pass
 
     def reserve(num_elem: int) -> None: pass
-
-    def getCapacity() -> int: pass
 
     def clear() -> None: pass
 
@@ -102,19 +108,13 @@ class DRegularGridSet(Boost.Python.instance):
     # 
     def removeElements(begin_idx: int, end_idx: int) -> None: pass
 
-    def getFirstElement() -> DRegularGrid: pass
-
-    def getLastElement() -> DRegularGrid: pass
-
-    def getElement(idx: int) -> DRegularGrid: pass
-
     def setElement(idx: int, value: DRegularGrid) -> None: pass
-
-    def __delitem__(idx: int) -> None: pass
 
     def __getitem__(idx: int) -> DRegularGrid: pass
 
     def __len__() -> int: pass
+
+    def __delitem__(idx: int) -> None: pass
 
     def __setitem__(idx: int, value: DRegularGrid) -> None: pass
 

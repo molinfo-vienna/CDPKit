@@ -54,13 +54,13 @@ namespace CDPL
 
         /**
          * \brief Enumerates the tautomers of a molecular graph by iteratively applying a configurable set of
-         *        Chem::TautomerizationRule instances and reporting each accepted tautomer to a user-supplied callback.
+         *        Chem::TautomerizationRule implementation instances.
          *
-         * After registering tautomerization rules (via addTautomerizationRule()) and a callback (via
+         * After registering tautomerization rules (via addTautomerizationRule()) and setting a callback function (via
          * setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph,
          * applies every registered rule to every intermediate tautomer to derive the next generation, and
-         * reports each newly-generated tautomer to the callback. The Mode setting controls how various types of
-         * duplicates shall be handled.
+         * reports each newly generated tautomer via the set callback function. The mode setting (see setMode())
+         * controls how various types of tautomer duplicates shall be handled.
          */
         class CDPL_CHEM_API TautomerGenerator
         {
@@ -94,12 +94,12 @@ namespace CDPL
             typedef std::shared_ptr<TautomerGenerator> SharedPointer;
 
             /**
-             * \brief Type of the callback invoked for every generated tautomer (returning \c false aborts the enumeration).
+             * \brief Generic wrapper class used to store the callback function invoked for every generated tautomer (returning \c false aborts the enumeration).
              */
             typedef std::function<bool(MolecularGraph&)> CallbackFunction;
 
             /**
-             * \brief Type of the optional setup function invoked on the input molecular graph before enumeration starts.
+             * \brief Generic wrapper class used to store an optional setup function invoked on the input molecular graph before enumeration starts.
              */
             typedef std::function<void(MolecularGraph&)> CustomSetupFunction;
 
@@ -154,9 +154,9 @@ namespace CDPL
             std::size_t getNumTautomerizationRules() const;
 
             /**
-             * \brief Sets the callback invoked for every accepted output tautomer.
+             * \brief Sets the callback function invoked for every accepted output tautomer.
              *
-             * The callback receives the tautomer molecular graph as its argument and returns a boolean:
+             * The callback function receives the tautomer molecular graph as its argument and returns a boolean:
              * returning \c false aborts the enumeration.
              *
              * \param func The new callback function.
@@ -164,7 +164,7 @@ namespace CDPL
             void setCallbackFunction(const CallbackFunction& func);
 
             /**
-             * \brief Returns the currently configured callback.
+             * \brief Returns the currently configured callback function.
              * \return A \c const reference to the callback function.
              */
             const CallbackFunction& getCallbackFunction() const;
@@ -234,7 +234,7 @@ namespace CDPL
             bool coordinates3DCleared() const;
 
             /**
-             * \brief Specifies whether tautomers that differ only by resonance (no atom-connectivity change) shall be filtered out.
+             * \brief Specifies whether tautomers that differ only by resonance (no atom connectivity change) shall be filtered out.
              * \param remove If \c true, resonance-only duplicates are not reported.
              * \since 1.1
              */
@@ -254,7 +254,7 @@ namespace CDPL
             void setCustomSetupFunction(const CustomSetupFunction& func);
 
             /**
-             * \brief Enumerates the tautomers of \a molgraph and reports each accepted one to the registered callback.
+             * \brief Enumerates the tautomers of \a molgraph and reports each accepted one to the registered callback function.
              * \param molgraph The molecular graph whose tautomers shall be generated.
              */
             void generate(const MolecularGraph& molgraph);

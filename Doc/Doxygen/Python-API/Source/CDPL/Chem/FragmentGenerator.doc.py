@@ -416,14 +416,16 @@ class FragmentGenerator(Boost.Python.instance):
     def getNumExcludePatterns() -> int: pass
 
     ##
-    # \brief Sets the predicate used to filter the generated fragments (fragments for which the predicate returns <tt>False</tt> are discarded).
+    # \brief Sets the predicate function used to filter the generated fragments.
+    # 
+    # Fragments for which the predicate function returns <tt>False</tt> are discarded.
     # 
     # \param func The new fragment filter function.
     # 
     def setFragmentFilterFunction(func: BoolConstMolecularGraphFunctor) -> None: pass
 
     ##
-    # \brief Returns the predicate used to filter the generated fragments.
+    # \brief Returns the predicate function used to filter the generated fragments.
     # 
     # \return The fragment filter function.
     # 

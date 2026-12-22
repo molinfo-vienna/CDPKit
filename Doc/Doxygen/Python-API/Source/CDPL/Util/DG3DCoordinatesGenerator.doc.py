@@ -418,17 +418,17 @@ class DG3DCoordinatesGenerator(Boost.Python.instance):
     def setRandomSeed(seed: int) -> None: pass
 
     ##
-    # \brief Generates <em>num_points</em> coordinate vectors that try to satisfy the configured constraints and stores them in <em>coords</em>.
+    # \brief Generates <em>num_points</em> coordinates vectors that try to satisfy the configured constraints and stores them in <em>coords</em>.
     # 
     # \param num_points The number of points whose coordinates are to be generated.
-    # \param coords The output coordinate array (resized as needed).
+    # \param coords The output coordinates array (resized as needed).
     # 
     def generate(num_points: int, coords: Math.Vector3DArray) -> None: pass
 
     ##
     # \brief Computes the cumulative squared distance error of <em>coords</em> against the configured distance constraints.
     # 
-    # \param coords The input coordinate array.
+    # \param coords The input coordinates array.
     # 
     # \return The cumulative distance error.
     # 
@@ -487,7 +487,7 @@ class DG3DCoordinatesGenerator(Boost.Python.instance):
     ##
     # \brief Computes the cumulative volume error of <em>coords</em> against the configured volume constraints.
     # 
-    # \param coords The input coordinate array.
+    # \param coords The input coordinates array.
     # 
     # \return The cumulative volume error.
     # 

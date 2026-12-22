@@ -55,9 +55,10 @@ namespace CDPLPythonUtil
         friend class boost::python::def_visitor_access;
 
     public:
-        ArrayVisitor(const char* copy_op_arg_name = "array"):copyAssOpArgName(copy_op_arg_name) {}
+        ArrayVisitor(const char* copy_op_arg_name = "array", bool read_only = false):
+            copyAssOpArgName(copy_op_arg_name), readOnly(read_only) {}
 
-            private:
+    private:
         template <typename ClassType>
         void visit(ClassType& cl) const
         {
@@ -80,11 +81,23 @@ namespace CDPLPythonUtil
                 .def(CDPLPythonBase::ObjectIdentityCheckVisitor<ArrayType>())
                 .def("getSize", &ArrayType::getSize, python::arg("self"))
                 .def("isEmpty", &ArrayType::isEmpty, python::arg("self"))
+                .def("getCapacity", &ArrayType::getCapacity, python::arg("self"))
+                .def("getFirstElement", getFirstElementFunc, python::arg("self"), ElementReturnPolicy())
+                .def("getLastElement", getLastElementFunc, python::arg("self"), ElementReturnPolicy())
+                .def("getElement", getElementFunc, (python::arg("self"), python::arg("idx")),
+                     ElementReturnPolicy())
+                .def("__getitem__", &getItem, (python::arg("self"), python::arg("idx")), ElementReturnPolicy())
+                .def("__len__", &ArrayType::getSize, python::arg("self"))
+                .add_property("size", &ArrayType::getSize);
+
+            if (readOnly)
+                return;
+            
+            cl
                 .def("resize", &ArrayType::resize, (python::arg("self"), python::arg("num_elem"), python::arg("value")),
                      ElementAdditionPolicy2())
                 .def("reserve", &ArrayType::reserve, (python::arg("self"), python::arg("num_elem")))
-                .def("getCapacity", &ArrayType::getCapacity, python::arg("self"))
-                .def("clear", &ArrayType::clear, python::arg("self"))
+                   .def("clear", &ArrayType::clear, python::arg("self"))
                 .def("assign", CDPLPythonBase::copyAssOp<ArrayType>(), (python::arg("self"), python::arg(copyAssOpArgName)),
                      python::return_self<ElementAdditionPolicy1>())
                 .def("assign", assignFunc, (python::arg("self"), python::arg("num_elem"), python::arg("value")),
@@ -102,18 +115,11 @@ namespace CDPLPythonUtil
                 .def("popLastElement", &ArrayType::popLastElement, python::arg("self"))
                 .def("removeElement", removeElementFunc, (python::arg("self"), python::arg("idx")))
                 .def("removeElements", &removeElements, (python::arg("self"), python::arg("begin_idx"), python::arg("end_idx")))
-                .def("getFirstElement", getFirstElementFunc, python::arg("self"), ElementReturnPolicy())
-                .def("getLastElement", getLastElementFunc, python::arg("self"), ElementReturnPolicy())
-                .def("getElement", getElementFunc, (python::arg("self"), python::arg("idx")),
-                     ElementReturnPolicy())
                 .def("setElement", &setItem, (python::arg("self"), python::arg("idx"), python::arg("value")),
                      ElementAdditionPolicy2())
                 .def("__delitem__", &delItem, (python::arg("self"), python::arg("idx")))
-                .def("__getitem__", &getItem, (python::arg("self"), python::arg("idx")), ElementReturnPolicy())
-                .def("__len__", &ArrayType::getSize, python::arg("self"))
                 .def("__setitem__", &setItem, (python::arg("self"), python::arg("idx"), python::arg("value")),
-                     ElementAdditionPolicy2())
-                .add_property("size", &ArrayType::getSize);
+                     ElementAdditionPolicy2());
         }
 
         static void popElement(ArrayType& array)
@@ -168,6 +174,7 @@ namespace CDPLPythonUtil
         }
 
         const char* copyAssOpArgName;
+        bool        readOnly;
     };
 } // namespace CDPLPythonUtil
 

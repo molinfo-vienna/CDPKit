@@ -53,11 +53,17 @@ class GaussianShapeSet(Boost.Python.instance):
 
     def isEmpty() -> bool: pass
 
+    def getCapacity() -> int: pass
+
+    def getFirstElement() -> GaussianShape: pass
+
+    def getLastElement() -> GaussianShape: pass
+
+    def getElement(idx: int) -> GaussianShape: pass
+
     def resize(num_elem: int, value: GaussianShape) -> None: pass
 
     def reserve(num_elem: int) -> None: pass
-
-    def getCapacity() -> int: pass
 
     def clear() -> None: pass
 
@@ -104,19 +110,13 @@ class GaussianShapeSet(Boost.Python.instance):
     # 
     def removeElements(begin_idx: int, end_idx: int) -> None: pass
 
-    def getFirstElement() -> GaussianShape: pass
-
-    def getLastElement() -> GaussianShape: pass
-
-    def getElement(idx: int) -> GaussianShape: pass
-
     def setElement(idx: int, value: GaussianShape) -> None: pass
-
-    def __delitem__(idx: int) -> None: pass
 
     def __getitem__(idx: int) -> GaussianShape: pass
 
     def __len__() -> int: pass
+
+    def __delitem__(idx: int) -> None: pass
 
     def __setitem__(idx: int, value: GaussianShape) -> None: pass
 

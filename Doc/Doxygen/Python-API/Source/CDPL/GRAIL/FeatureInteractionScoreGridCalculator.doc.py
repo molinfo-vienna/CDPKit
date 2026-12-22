@@ -157,9 +157,9 @@ class FeatureInteractionScoreGridCalculator(Boost.Python.instance):
     def setFeatureSelectionPredicate(func: Pharm.BoolFeatureFunctor) -> None: pass
 
     ##
-    # \brief Returns the currently configured feature-selection predicate.
+    # \brief Returns the currently configured feature-selection predicate function.
     # 
-    # \return The configured feature-selection predicate.
+    # \return The configured feature-selection predicate function.
     # 
     def getFeatureSelectionPredicate() -> Pharm.BoolFeatureFunctor: pass
 

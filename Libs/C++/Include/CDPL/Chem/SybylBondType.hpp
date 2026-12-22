@@ -43,7 +43,7 @@ namespace CDPL
         {
 
             /**
-             * \brief Specifies an unknown bond (cannot be determined from the parameter tables).
+             * \brief Specifies a bond with no matching Sybyl type.
              */
             constexpr unsigned int UNKNOWN = 0;
 

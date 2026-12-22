@@ -22,7 +22,7 @@
 ##
 # \brief Counts occurrences of registered substructure patterns in a molecular graph, emitting the per-pattern hit counts into a user-supplied histogram container.
 # 
-# Patterns are added via addPattern() (each pattern carries a query molecular graph, a numeric identifier, a priority and match-handling flags). On calculate() the registered patterns are run in priority order against the input molecular graph. Matched atom/bond regions are masked so that subsequent lower-priority patterns cannot re-count overlapping substructures. The per-pattern hit count is then forwarded to the histogram via the expression <tt>histo</tt>[id]++ for every accepted match.
+# Patterns are added via addPattern() (each pattern carries a query molecular graph, a numeric identifier, a priority and match-handling flags). Via calculate() an input molecular graph can then be searched for matches of the registered patterns in priority order. Matched atom/bond regions are masked so that subsequent lower priority patterns cannot re-count overlapping substructures. The per-pattern hit counts are recorded in a histogram container provided as second argument of calculate().
 # 
 class SubstructureHistogramCalculator(Boost.Python.instance):
 
@@ -43,7 +43,7 @@ class SubstructureHistogramCalculator(Boost.Python.instance):
         # \param molgraph The query molecular graph.
         # \param id The histogram bin identifier to which matches of this pattern contribute.
         # \param priority The priority of this pattern (higher priority patterns are evaluated first).
-        # \param all_matches If <tt>True</tt>, every match of <em>molgraph</em> in the target is processed. If <tt>False</tt>, only the first match is processed.
+        # \param all_matches If <tt>True</tt>, every match of <em>molgraph</em> in the target is processed. If <tt>False</tt>, only the first match.
         # \param unique_matches If <tt>True</tt>, only one of multiple equivalent substructure mappings is processed per match.
         # 
         def __init__(molgraph: MolecularGraph, id: int, priority: int = 0, all_matches: bool = True, unique_matches: bool = True) -> None: pass
@@ -91,7 +91,7 @@ class SubstructureHistogramCalculator(Boost.Python.instance):
         ##
         # \brief Tells whether all substructure matches are processed.
         # 
-        # \return <tt>True</tt> if all matches are processed, and <tt>False</tt> if only the first match is.
+        # \return <tt>True</tt> if all matches are processed, and <tt>False</tt> if only the first match.
         # 
         def processAllMatches() -> bool: pass
 
@@ -144,12 +144,12 @@ class SubstructureHistogramCalculator(Boost.Python.instance):
     # \param id The histogram bin identifier to which matches of this pattern contribute.
     # \param priority The pattern's priority (higher priority patterns are evaluated first).
     # \param all_matches If <tt>True</tt>, every match of the query is processed. Otherwise, only the first.
-    # \param unique_matches If <tt>True</tt>, only one of multiple equivalent substructure mappings is processed per match.
+    # \param unique_matches If <tt>True</tt>, only one of multiple equivalent substructure mappings is processed.
     # 
     def addPattern(molgraph: MolecularGraph, id: int = 0, priority: int = 0, all_matches: bool = True, unique_matches: bool = True) -> None: pass
 
     ##
-    # \brief Appends a copy of the pre-built pattern <em>pattern</em>.
+    # \brief Appends a copy of the pattern <em>pattern</em>.
     # 
     # \param pattern The pattern to copy and register.
     # 
@@ -188,12 +188,12 @@ class SubstructureHistogramCalculator(Boost.Python.instance):
     def getNumPatterns() -> int: pass
 
     ##
-    # \brief Counts substructure occurrences in <em>molgraph</em> and writes the per-pattern hit counts to <em>histo</em>.
+    # \brief Counts substructure occurrences in <em>molgraph</em> and writes the result to <em>histo</em>.
     # 
-    # For every accepted match, the histogram is updated via <tt>histo[id] += 1</tt> with the identifier being the histogram bin identifier of the matching pattern.
+    # For every accepted match, the histogram is updated via <tt>histo[id] += 1</tt> with <em>id</em> being the histogram bin identifier of the matching pattern.
     # 
     # \param molgraph The molecular graph to be analyzed.
-    # \param histo The histogram receiving the hit counts.
+    # \param histo The histogram receiving the pattern hit counts.
     # 
     def calculate(molgraph: MolecularGraph, histo: object) -> None: pass
 

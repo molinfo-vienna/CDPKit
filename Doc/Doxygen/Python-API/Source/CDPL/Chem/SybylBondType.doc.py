@@ -25,7 +25,7 @@
 class SybylBondType(Boost.Python.instance):
 
     ##
-    # \brief Specifies an unknown bond (cannot be determined from the parameter tables).
+    # \brief Specifies a bond with no matching Sybyl type.
     # 
     UNKNOWN = 0
 

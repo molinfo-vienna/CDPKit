@@ -25,17 +25,17 @@
 class SybylAtomType(Boost.Python.instance):
 
     ##
-    # \brief %Atom with no matching <em>Sybyl</em> atom type.
+    # \brief Specifies an atom with no matching Sybyl type.
     # 
     UNKNOWN = 0
 
     ##
-    # \brief Specifies sp3 carbon.
+    # \brief Specifies sp<sup>3</sup> carbon.
     # 
     C_3 = 1
 
     ##
-    # \brief Specifies sp2 carbon.
+    # \brief Specifies sp<sup>2</sup> carbon.
     # 
     C_2 = 2
 
@@ -55,12 +55,12 @@ class SybylAtomType(Boost.Python.instance):
     C_cat = 5
 
     ##
-    # \brief Specifies sp3 nitrogen.
+    # \brief Specifies sp<sup>3</sup> nitrogen.
     # 
     N_3 = 6
 
     ##
-    # \brief Specifies sp2 nitrogen.
+    # \brief Specifies sp<sup>2</sup> nitrogen.
     # 
     N_2 = 7
 
@@ -85,17 +85,17 @@ class SybylAtomType(Boost.Python.instance):
     N_pl3 = 11
 
     ##
-    # \brief Specifies a positively charged sp3 nitrogen.
+    # \brief Specifies a positively charged sp<sup>3</sup> nitrogen.
     # 
     N_4 = 12
 
     ##
-    # \brief Specifies sp3 oxygen.
+    # \brief Specifies sp<sup>3</sup> oxygen.
     # 
     O_3 = 13
 
     ##
-    # \brief Specifies sp2 oxygen.
+    # \brief Specifies sp<sup>2</sup> oxygen.
     # 
     O_2 = 14
 
@@ -115,12 +115,12 @@ class SybylAtomType(Boost.Python.instance):
     O_t3p = 17
 
     ##
-    # \brief Specifies sp3 sulfur.
+    # \brief Specifies sp<sup>3</sup> sulfur.
     # 
     S_3 = 18
 
     ##
-    # \brief Specifies sp2 sulfur.
+    # \brief Specifies sp<sup>2</sup> sulfur.
     # 
     S_2 = 19
 
@@ -135,7 +135,7 @@ class SybylAtomType(Boost.Python.instance):
     S_O2 = 21
 
     ##
-    # \brief Specifies sp3 phosphorous.
+    # \brief Specifies sp<sup>3</sup> phosphorous.
     # 
     P_3 = 22
 
@@ -190,7 +190,7 @@ class SybylAtomType(Boost.Python.instance):
     Het = 32
 
     ##
-    # \brief Specifies any heavy atom (non-Hydrogen).
+    # \brief Specifies any heavy atom (non-hydrogen).
     # 
     Hev = 33
 

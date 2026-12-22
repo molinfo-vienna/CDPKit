@@ -6,3 +6,8 @@
 # --- General method name replacements ---
 #
 
+#
+# --- CDPL.ForceField package ---
+#
+ForceField.*List. § Util.Array.
+array § list

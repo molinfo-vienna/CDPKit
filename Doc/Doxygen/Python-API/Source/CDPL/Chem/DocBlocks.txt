@@ -237,6 +237,13 @@ ReferenceAtomArray.__getitem__
 \return The reference atom at index \a idx.
 $$$$
 
+# ---
+
+StringDataBlock.addElements(values)
+\brief Adds the elements of \a values to the end of the array.
+\param values The \c @CN@ instance providing the elements to add.
+$$$$
+
 #
 # --- Unresolved property getter/setter functions ---
 #

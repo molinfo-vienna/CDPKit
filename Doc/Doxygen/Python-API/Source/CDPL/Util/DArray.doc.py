@@ -62,6 +62,46 @@ class DArray(Boost.Python.instance):
     def isEmpty() -> bool: pass
 
     ##
+    # \brief Returns the number of elements for which memory has been allocated.
+    # 
+    # The capacity is always greater than or equal to the number of currently stored elements.
+    # 
+    # \return The current capacity.
+    # 
+    def getCapacity() -> int: pass
+
+    ##
+    # \brief Returns the first element of the array.
+    # 
+    # \return The first element. 
+    # 
+    # \throw Base.OperationFailed if the array is empty.
+    # 
+    def getFirstElement() -> float: pass
+
+    ##
+    # \brief Returns the last element of the array.
+    # 
+    # \return The last element. 
+    # 
+    # \throw Base.OperationFailed if the array is empty.
+    # 
+    def getLastElement() -> float: pass
+
+    ##
+    # \brief Returns the element at index <em>idx</em>.
+    # 
+    # The method is equivalent to \__getitem\__().
+    # 
+    # \param idx The zero-based index of the element.
+    # 
+    # \return The value of the element. 
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
+    def getElement(idx: int) -> float: pass
+
+    ##
     # \brief Inserts or erases elements at the end so that the size becomes <em>num_elem</em>.
     # 
     # \param num_elem The new size.
@@ -79,15 +119,6 @@ class DArray(Boost.Python.instance):
     # \see getCapacity()
     # 
     def reserve(num_elem: int) -> None: pass
-
-    ##
-    # \brief Returns the number of elements for which memory has been allocated.
-    # 
-    # The capacity is always greater than or equal to the number of currently stored elements.
-    # 
-    # \return The current capacity.
-    # 
-    def getCapacity() -> int: pass
 
     ##
     # \brief Erases all elements.
@@ -179,37 +210,6 @@ class DArray(Boost.Python.instance):
     def removeElements(begin_idx: int, end_idx: int) -> None: pass
 
     ##
-    # \brief Returns the first element of the array.
-    # 
-    # \return The first element. 
-    # 
-    # \throw Base.OperationFailed if the array is empty.
-    # 
-    def getFirstElement() -> float: pass
-
-    ##
-    # \brief Returns the last element of the array.
-    # 
-    # \return The last element. 
-    # 
-    # \throw Base.OperationFailed if the array is empty.
-    # 
-    def getLastElement() -> float: pass
-
-    ##
-    # \brief Returns the element at index <em>idx</em>.
-    # 
-    # The method is equivalent to \__getitem\__().
-    # 
-    # \param idx The zero-based index of the element.
-    # 
-    # \return The value of the element. 
-    # 
-    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
-    # 
-    def getElement(idx: int) -> float: pass
-
-    ##
     # \brief Assigns a new value to the element at index <em>idx</em>.
     # 
     # \param idx The zero-based index of the element.
@@ -218,15 +218,6 @@ class DArray(Boost.Python.instance):
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
     # 
     def setElement(idx: int, value: float) -> None: pass
-
-    ##
-    # \brief Removes the element at index <em>idx</em>.
-    # 
-    # \param idx The zero-based index of the element to remove.
-    # 
-    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
-    # 
-    def __delitem__(idx: int) -> None: pass
 
     ##
     # \brief Returns the element at index <em>idx</em>.
@@ -245,6 +236,15 @@ class DArray(Boost.Python.instance):
     # \return The size of the array.
     # 
     def __len__() -> int: pass
+
+    ##
+    # \brief Removes the element at index <em>idx</em>.
+    # 
+    # \param idx The zero-based index of the element to remove.
+    # 
+    # \throw Base.IndexError if <em>idx</em> is not in the range [0, getSize()).
+    # 
+    def __delitem__(idx: int) -> None: pass
 
     ##
     # \brief Assigns a new value to the element at index <em>idx</em>.

@@ -132,7 +132,7 @@ namespace CDPL
             const Pharm::PharmacophoreGenerator& getPharmacophoreGenerator() const;
 
             /**
-             * \brief Specifies a predicate that selects which features participate in the fingerprint.
+             * \brief Specifies a predicate function that selects which features participate in the fingerprint.
              * \param func The feature filter function.
              * \since 1.3
              */

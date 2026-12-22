@@ -68,7 +68,7 @@ namespace CDPL
             typedef std::shared_ptr<FragmentGenerator> SharedPointer;
 
             /**
-             * \brief Type of a predicate accepting/rejecting a generated fragment.
+             * \brief Wrapper class for predicate functions accepting/rejecting a generated fragment.
              */
             typedef std::function<bool(const MolecularGraph&)> FragmentFilterFunction;
 
@@ -467,14 +467,16 @@ namespace CDPL
             void includeSplitBonds(bool include);
 
             /**
-             * \brief Returns the predicate used to filter the generated fragments.
+             * \brief Returns the predicate function used to filter the generated fragments.
              * \return A \c const reference to the fragment filter function.
              */
             const FragmentFilterFunction& getFragmentFilterFunction() const;
 
             /**
-             * \brief Sets the predicate used to filter the generated fragments (fragments for which the
-             *        predicate returns \c false are discarded).
+             * \brief Sets the predicate function used to filter the generated fragments.
+             *
+             * Fragments for which the predicate function returns \c false are discarded.
+             *
              * \param func The new fragment filter function.
              */
             void setFragmentFilterFunction(const FragmentFilterFunction& func);

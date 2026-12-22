@@ -90,13 +90,14 @@ Editing result SMILES strings have to be composed according to the following rul
 * Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric id (likewise specified by means of a colon followed
   by the integer number at the end of the SMILES atom specification)
 * A bond between two labeled atoms in the result SMILES string will be mapped to the bond of the molecule that matched the corresponding bond of the search pattern
-* If such a bond of the molecule does not exist it will be created with the specified bond order
+* If such a bond of the molecule does not exist it will be created with the specified bond order and configuration
 * A molecule bond connecting two atoms that match labeled search pattern atoms which is not occurring in the result SMILES string will be left unchanged
 * A molecule atom matching a labeled search pattern atom which is not occurring in the result SMILES string will be left unchanged
 * A labeled atom in the result SMILES string with a numeric id that does not occur in the search pattern will be created with specified properties (symbol, form. charge, isotope, chirality, ...)
 * Any unlabeled atoms in the result SMILES string will be created with the specified properties (symbol, form. charge, isotope, chirality, ...)
-* Bonds to/between unlabeled result SMILES string atoms will be created with the specified bond order
+* Bonds to/between unlabeled result SMILES string atoms will be created with the specified bond order and configuration
 * For a mapped molecule atom only those properties (symbol, form. charge, isotope, chirality, ...) that were specified for the corresponding result SMILES string atom will be modified
+* For a mapped molecule bond only those properties (order and configuration) that were specified for the corresponding result SMILES string bond will be modified
 * The special result SMILES string atom type symbol **x** (only valid in brackets) results in the removal of the mapped molecule atom including any incident bonds
 * The special result SMILES string atom type symbol **~** (only valid in brackets) indicates that the type of the mapped molecule atom shall be left unchanged
 * The special result SMILES string bond order symbol **x** results in the removal of the mapped molecule bond

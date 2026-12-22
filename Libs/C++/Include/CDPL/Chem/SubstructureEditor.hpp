@@ -60,6 +60,28 @@ namespace CDPL
          * search match is discarded when its atoms/bonds form a subset of any exclude match). The editor
          * iterates until no further matches can be transformed and returns the number of applied edits.
          *
+         * In the substructure search pattern(s), any atoms to be edited and/or atoms connected by bonds to be modified must be labeled
+         * by a unique non-zero integer number (via function Chem::setAtomMappingID()).
+         * These numeric identifiers are used to establish an unambiguous mapping between the atoms/bonds of the search pattern
+         * and the result pattern encoding the editing instructions.
+         *
+         * Editing result patterns have to be composed according to the following rules:
+         * - Atoms of the molecule matching labeled search pattern atoms are referenced by their numeric identifier (likewise specified via Chem::setAtomMappingID())
+         * - A bond between two labeled atoms in the result pattern will be mapped to the bond of the molecule that matched the corresponding bond of the search pattern
+         * - If such a bond of the molecule does not exist it will be created with the specified bond order, 2D stereo flag and configuration
+         * - A molecule bond connecting two atoms that match labeled search pattern atoms which is not occurring in the result pattern will be left unchanged
+         * - A molecule atom matching a labeled search pattern atom which is not occurring in the result pattern will be left unchanged
+         * - A labeled atom in the result pattern with a numeric identifier that does not occur in the search pattern will be created with specified
+         *   properties (name, type, symbol, form. charge, isotope, chirality, rad. type, rad. elec. count, ...)
+         * - Any unlabeled atoms in the result pattern will be created with the specified properties (name, type, symbol, form. charge, isotope, chirality, rad. type, rad. elec. count, ...)
+         * - Bonds to/between unlabeled result pattern atoms will be created with the specified bond order, 2D stereo flag and configuration
+         * - For a mapped molecule atom only those properties (name, type, symbol, form. charge, isotope, chirality, rad. type, rad. elec. count, ...) that were specified for the corresponding result
+         *   pattern atom will be modified
+         * - For a mapped molecule bond only those properties (order, 2D stereo flag and configuration) that were specified for the corresponding result
+         *   pattern bond will be modified
+         * - If the value of the pattern atom type property (see Chem::setType()) is \e 0 then the mapped molecule atom including any incident bonds will be removed
+         * - If the value of the pattern bond order property (see Chem::setOrder()) is \e 0 then the mapped molecule bond will be removed
+         *
          * \since 1.3.0
          */
         class CDPL_CHEM_API SubstructureEditor
@@ -106,7 +128,7 @@ namespace CDPL
 
             /**
              * \brief Appends a new substructure search pattern to the current set of patterns.
-             * \param molgraph A smart pointer to the molecular graph of the substructure search pattern to add.
+             * \param molgraph The molecular graph of the substructure search pattern to add.
              */
             void addSearchPattern(const MolecularGraph::SharedPointer& molgraph);
 
@@ -119,7 +141,7 @@ namespace CDPL
             /**
              * \brief Returns the molecular graph of the substructure search pattern at index \a idx.
              * \param idx The zero-based search pattern index.
-             * \return A smart pointer to the molecular graph of the search pattern at index \a idx.
+             * \return A shared pointer to the molecular graph of the search pattern at index \a idx.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumSearchPatterns()).
              */
             const MolecularGraph::SharedPointer& getSearchPattern(std::size_t idx) const;
@@ -169,7 +191,7 @@ namespace CDPL
 
             /**
              * \brief Appends a new substructure exclude pattern to the current set of patterns.
-             * \param molgraph A smart pointer to the molecular graph of the substructure exclude pattern to add.
+             * \param molgraph The molecular graph of the substructure exclude pattern to add.
              */
             void addExcludePattern(const MolecularGraph::SharedPointer& molgraph);
 
@@ -182,7 +204,7 @@ namespace CDPL
             /**
              * \brief Returns the molecular graph of the substructure exclude pattern at index \a idx.
              * \param idx The zero-based exclude pattern index.
-             * \return A smart pointer to the molecular graph of the exclude pattern at index \a idx.
+             * \return A shared pointer to the molecular graph of the exclude pattern at index \a idx.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumExcludePatterns()).
              */
             const MolecularGraph::SharedPointer& getExcludePattern(std::size_t idx) const;
@@ -231,14 +253,14 @@ namespace CDPL
             ConstPatternIterator getExcludePatternsEnd() const;
 
             /**
-             * \brief Sets the result pattern that defines how each matched search pattern instance will be rewritten.
-             * \param pattern A smart pointer to the molecular graph of the result pattern.
+             * \brief Sets the result pattern that defines how matching molecule substructures will be rewritten.
+             * \param molgraph The molecular graph of the result pattern.
              */
-            void setResultPattern(const MolecularGraph::SharedPointer& pattern);
+            void setResultPattern(const MolecularGraph::SharedPointer& molgraph);
 
             /**
              * \brief Returns the currently set result pattern.
-             * \return A smart pointer to the molecular graph of the currently set result pattern, or a null pointer if none has been set.
+             * \return A shared pointer to the molecular graph of the currently set result pattern, or a null pointer if none has been set.
              */
             const MolecularGraph::SharedPointer& getResultPattern() const;
 

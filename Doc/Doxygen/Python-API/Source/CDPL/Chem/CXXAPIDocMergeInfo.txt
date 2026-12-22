@@ -983,6 +983,16 @@ array § list
 
 # ---
 
+Chem.StringDataBlock. § Util.Array.
+
+Chem.StringDataBlock.__delitem__ § Util.Array.removeElement
+
+Chem.StringDataBlock.__setitem__ § Util.Array.setElement
+
+Chem.StringDataBlock.operator= § Util.Array.assign
+
+# ---
+
 NOTAtomMatchExpression.__init__(expr) § NOTMatchExpression.__init__(expr_ptr)
 expr_ptr § expr
 NOTMatchExpression § NOTAtomMatchExpression
@@ -1304,3 +1314,10 @@ StereoDescriptor.ReferenceAtomArray.getSize § StereoDescriptor.getNumReferenceA
 
 Chem.StereoisomerGenerator.StereoDescriptorArray. § Util.Array.
 
+# ---
+
+SubstructureEditor.getResultPattern § SubstructureEditor.getResultPattern
+The molecular graph of the currently set result pattern, or a null reference if none has been set § The molecular graph of the currently set result pattern or \c None if not specified
+
+SubstructureEditor.edit(molgraph,res_mol) § SubstructureEditor.edit(molgraph,res_mol)
+edit(Molecule&) § edit(Molecule)

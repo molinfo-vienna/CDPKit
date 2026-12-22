@@ -20,9 +20,9 @@
 #
 
 ##
-# \brief Enumerates the tautomers of a molecular graph by iteratively applying a configurable set of Chem.TautomerizationRule instances and reporting each accepted tautomer to a user-supplied callback.
+# \brief Enumerates the tautomers of a molecular graph by iteratively applying a configurable set of Chem.TautomerizationRule implementation instances.
 # 
-# After registering tautomerization rules (via addTautomerizationRule()) and a callback (via setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph, applies every registered rule to every intermediate tautomer to derive the next generation, and reports each newly-generated tautomer to the callback. The Mode setting controls how various types of duplicates shall be handled.
+# After registering tautomerization rules (via addTautomerizationRule()) and setting a callback function (via setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph, applies every registered rule to every intermediate tautomer to derive the next generation, and reports each newly generated tautomer via the set callback function. The mode setting (see setMode()) controls how various types of tautomer duplicates shall be handled.
 # 
 class TautomerGenerator(Boost.Python.instance):
 
@@ -105,16 +105,16 @@ class TautomerGenerator(Boost.Python.instance):
     def getNumTautomerizationRules() -> int: pass
 
     ##
-    # \brief Sets the callback invoked for every accepted output tautomer.
+    # \brief Sets the callback function invoked for every accepted output tautomer.
     # 
-    # The callback receives the tautomer molecular graph as its argument and returns a boolean: returning <tt>False</tt> aborts the enumeration.
+    # The callback function receives the tautomer molecular graph as its argument and returns a boolean: returning <tt>False</tt> aborts the enumeration.
     # 
     # \param func The new callback function.
     # 
     def setCallbackFunction(func: BoolMolecularGraphFunctor) -> None: pass
 
     ##
-    # \brief Returns the currently configured callback.
+    # \brief Returns the currently configured callback function.
     # 
     # \return The callback function.
     # 
@@ -181,7 +181,7 @@ class TautomerGenerator(Boost.Python.instance):
     def coordinates3DCleared() -> bool: pass
 
     ##
-    # \brief Specifies whether tautomers that differ only by resonance (no atom-connectivity change) shall be filtered out.
+    # \brief Specifies whether tautomers that differ only by resonance (no atom connectivity change) shall be filtered out.
     # 
     # \param remove If <tt>True</tt>, resonance-only duplicates are not reported.
     # 
@@ -206,7 +206,7 @@ class TautomerGenerator(Boost.Python.instance):
     def setCustomSetupFunction(func: VoidMolecularGraphFunctor) -> None: pass
 
     ##
-    # \brief Enumerates the tautomers of <em>molgraph</em> and reports each accepted one to the registered callback.
+    # \brief Enumerates the tautomers of <em>molgraph</em> and reports each accepted one to the registered callback function.
     # 
     # \param molgraph The molecular graph whose tautomers shall be generated.
     # 

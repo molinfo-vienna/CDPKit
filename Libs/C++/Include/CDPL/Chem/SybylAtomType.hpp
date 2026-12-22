@@ -43,17 +43,17 @@ namespace CDPL
         {
 
             /**
-             * \brief Atom with no matching \e Sybyl atom type.
+             * \brief Specifies an atom with no matching Sybyl type.
              */
             constexpr unsigned int UNKNOWN = 0;
 
             /**
-             * \brief Specifies sp3 carbon.
+             * \brief Specifies sp<sup>3</sup> carbon.
              */
             constexpr unsigned int C_3 = 1;
 
             /**
-             * \brief Specifies sp2 carbon.
+             * \brief Specifies sp<sup>2</sup> carbon.
              */
             constexpr unsigned int C_2 = 2;
 
@@ -73,12 +73,12 @@ namespace CDPL
             constexpr unsigned int C_cat = 5;
 
             /**
-             * \brief Specifies sp3 nitrogen.
+             * \brief Specifies sp<sup>3</sup> nitrogen.
              */
             constexpr unsigned int N_3 = 6;
 
             /**
-             * \brief Specifies sp2 nitrogen.
+             * \brief Specifies sp<sup>2</sup> nitrogen.
              */
             constexpr unsigned int N_2 = 7;
 
@@ -103,17 +103,17 @@ namespace CDPL
             constexpr unsigned int N_pl3 = 11;
 
             /**
-             * \brief Specifies a positively charged sp3 nitrogen.
+             * \brief Specifies a positively charged sp<sup>3</sup> nitrogen.
              */
             constexpr unsigned int N_4 = 12;
 
             /**
-             * \brief Specifies sp3 oxygen.
+             * \brief Specifies sp<sup>3</sup> oxygen.
              */
             constexpr unsigned int O_3 = 13;
 
             /**
-             * \brief Specifies sp2 oxygen.
+             * \brief Specifies sp<sup>2</sup> oxygen.
              */
             constexpr unsigned int O_2 = 14;
 
@@ -133,12 +133,12 @@ namespace CDPL
             constexpr unsigned int O_t3p = 17;
 
             /**
-             * \brief Specifies sp3 sulfur.
+             * \brief Specifies sp<sup>3</sup> sulfur.
              */
             constexpr unsigned int S_3 = 18;
 
             /**
-             * \brief Specifies sp2 sulfur.
+             * \brief Specifies sp<sup>2</sup> sulfur.
              */
             constexpr unsigned int S_2 = 19;
 
@@ -153,7 +153,7 @@ namespace CDPL
             constexpr unsigned int S_O2 = 21;
 
             /**
-             * \brief Specifies sp3 phosphorous.
+             * \brief Specifies sp<sup>3</sup> phosphorous.
              */
             constexpr unsigned int P_3 = 22;
 
@@ -208,7 +208,7 @@ namespace CDPL
             constexpr unsigned int Het = 32;
 
             /**
-             * \brief Specifies any heavy atom (non-Hydrogen).
+             * \brief Specifies any heavy atom (non-hydrogen).
              */
             constexpr unsigned int Hev = 33;
 
