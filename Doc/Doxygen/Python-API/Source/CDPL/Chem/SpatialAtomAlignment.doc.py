@@ -141,21 +141,23 @@ class SpatialAtomAlignment(Boost.Python.instance):
     # \brief Adds an atom to the specified set.
     # 
     # \param entity The atom to add.
-    # \param first_set If <tt>True</tt>, the atom is added to the first set, if <tt>False</tt> to the second one.
+    # \param first_set If <tt>True</tt>, the atom is added to the first set and if <tt>False</tt>, to the second one.
+    # 
+    # \note Adding the same atom instance more than once has no effect.
     # 
     def addEntity(entity: Atom, first_set: bool) -> None: pass
 
     ##
     # \brief Removes all atoms in the specified set.
     # 
-    # \param first_set If <tt>True</tt>, the first set is cleared, if <tt>False</tt> the second one.
+    # \param first_set If <tt>True</tt>, the first set is cleared and if <tt>False</tt>, the second one.
     # 
     def clearEntities(first_set: bool) -> None: pass
 
     ##
     # \brief Returns the number of atoms in the specified set.
     # 
-    # \param first_set If <tt>True</tt>, the size of first set is returned, if <tt>False</tt> the size of the second one.
+    # \param first_set If <tt>True</tt>, the size of first set is returned and if <tt>False</tt>, the size of the second one.
     # 
     def getNumEntities(first_set: bool) -> int: pass
 
@@ -170,7 +172,7 @@ class SpatialAtomAlignment(Boost.Python.instance):
     # \brief Returns the stored atom at index <em>idx</em> in the specified set.
     # 
     # \param idx The zero-based index of the atom instance to return.
-    # \param first_set <tt>True</tt>, if the atom to return is stored in the first set. <tt>False</tt>, if stored in the second set.
+    # \param first_set <tt>True</tt>, if the atom to return is stored in the first set and <tt>False</tt>, if stored in the second set.
     # 
     # \return The atom stored at index <em>idx</em> in the specified set. 
     # 

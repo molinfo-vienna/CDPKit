@@ -1232,13 +1232,15 @@ def getImplicitHydrogenCount(atom: Atom) -> int: pass
 def clearImplicitHydrogenCount(atom: Atom) -> None: pass
 
 ##
-# \brief 
-# \param atom 
-# \param molgraph 
-# \param bonds 
-# \param excl_atom 
-# \return 
-#
+# \brief Outputs every bond incident to the atom <em>atom</em> where the bond itself and both atoms are members of the molecular graph <em>molgraph</em> into the list \a bonds, skipping bonds to <em>excl_atom</em>.
+# 
+# \param atom The atom whose incident bonds in <em>molgraph</em> shall be retrieved.
+# \param molgraph The molecular graph providing the structural context.
+# \param bonds The list receiving the incident bonds.
+# \param excl_atom If not \c None, a bond connecting to this atom is skipped.
+# 
+# \return The number of incident bonds output to \a bonds.
+# 
 def getIncidentBonds(atom: Atom, molgraph: MolecularGraph, bonds: list, excl_atom: Atom) -> int: pass
 
 ##

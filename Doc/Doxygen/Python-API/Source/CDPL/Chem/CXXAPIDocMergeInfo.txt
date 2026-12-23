@@ -1321,3 +1321,13 @@ The molecular graph of the currently set result pattern, or a null reference if 
 
 SubstructureEditor.edit(molgraph,res_mol) § SubstructureEditor.edit(molgraph,res_mol)
 edit(Molecule&) § edit(Molecule)
+
+# ---
+
+.getIncidentBonds(atom,molgraph,bonds,excl_atom) § .getIncidentBonds(atom,molgraph,it,excl_atom)
+<em>it</em> § \a bonds
+param it The output iterator receiving the incident bond references § param bonds The list receiving the incident bonds
+output iterator § list
+If non-null, a bond connecting to an atom matching this reference § If not \c None, a bond connecting to this atom
+Writes § Outputs
+incident bonds written to § incident bonds output to

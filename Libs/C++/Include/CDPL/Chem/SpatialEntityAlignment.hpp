@@ -210,32 +210,33 @@ namespace CDPL
             /**
              * \brief Adds an entity to the specified set.
              * \param entity The entity to add.
-             * \param first_set If \c true, the entity is added to the first set, if \c false to the second one.
+             * \param first_set If \c true, the entity is added to the first set and if \c false, to the second one.
+             * \note Adding the same entity instance more than once has no effect.
              */
             void addEntity(const EntityType& entity, bool first_set);
 
             /**
              * \brief Removes all entities in the specified set.
-             * \param first_set If \c true, the first set is cleared, if \c false the second one.
+             * \param first_set If \c true, the first set is cleared and if \c false, the second one.
              */
             void clearEntities(bool first_set);
 
             /**
              * \brief Returns the number of entities in the specified set.
-             * \param first_set If \c true, the size of first set is returned, if \c false the size of the second one.
+             * \param first_set If \c true, the size of first set is returned and if \c false, the size of the second one.
              */
             std::size_t getNumEntities(bool first_set) const;
 
             /**
              * \brief Returns a constant iterator pointing to the beginning of the entities stored in the specified set.
-             * \param first_set If \c true, an iterator for first set is returned, if \c false for the second one.
+             * \param first_set If \c true, an iterator for first set is returned and if \c false, for the second one.
              * \return A constant iterator pointing to the beginning of the entities stored in the specified set.
              */
             ConstEntityIterator getEntitiesBegin(bool first_set) const;
 
             /**
              * \brief Returns a constant iterator pointing to the end of the entities stored in the specified set.
-             * \param first_set If \c true, an iterator for first set is returned, if \c false for the second one.
+             * \param first_set If \c true, an iterator for first set is returned and if \c false, for the second one.
              * \return A constant iterator pointing to the end of the entities stored in the specified set.
              */
             ConstEntityIterator getEntitiesEnd(bool first_set) const;
@@ -243,7 +244,7 @@ namespace CDPL
             /**
              * \brief Returns a non-\c const reference to the stored entity at index \a idx in the specified set.
              * \param idx The zero-based index of the entity instance to return.
-             * \param first_set \c true, if the entity to return is stored in the first set. \c false, if stored in the second set.
+             * \param first_set \c true, if the entity to return is stored in the first set and \c false, if stored in the second set.
              * \return A non-\c const reference to the entity stored at index \a idx in the specified set.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumEntities()).
              */

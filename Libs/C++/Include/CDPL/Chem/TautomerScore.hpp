@@ -44,13 +44,12 @@ namespace CDPL
         class Bond;
 
         /**
-         * \brief Functor for the calculation of a heuristic stability score of a tautomeric form
-         *        represented as a molecular graph.
+         * \brief Implements the calculation of heuristic stability scores for tautomeric forms of a molecular graph.
          *
-         * The score is computed from contributions of atom type, hybridization, ring-membership and
+         * The score is computed from contributions of atom type, hybridization, ring membership and
          * specific structural motifs (amide-like nitrogens, carboxylic oxygens, exocyclic hydroxyls,
          * 2,4-hydroxy-pyridine-like rings, etc.) and is typically used to rank tautomeric forms of a
-         * molecule from least to most stable.
+         * molecular graph from least to most stable.
          */
         class CDPL_CHEM_API TautomerScore
         {
@@ -69,8 +68,8 @@ namespace CDPL
 
             /**
              * \brief Calculates the tautomer stability score of the molecular graph \a molgraph.
-             * \param molgraph The molecular graph representing the tautomeric form to score.
-             * \return The calculated tautomer stability score.
+             * \param molgraph The molecular graph of the tautomeric form to score.
+             * \return The calculated tautomer score.
              */
             double operator()(const MolecularGraph& molgraph);
 

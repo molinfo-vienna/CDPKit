@@ -20,7 +20,9 @@
 #
 
 ##
-# \brief Abstract base class for tautomerization rule implementations employed by the Chem.TautomerGenerator class.
+# \brief Abstract base class for tautomerization rule implementations.
+# 
+# \see Chem.TautomerGenerator
 # 
 class TautomerizationRule(Boost.Python.instance):
 
@@ -60,7 +62,7 @@ class TautomerizationRule(Boost.Python.instance):
     ##
     # \brief Generates the next tautomer of the parent molecular graph and stores it in <em>molecule</em>.
     # 
-    # \param tautomer The tautomer output molecule.
+    # \param tautomer The molecule storing the generated tautomer.
     # 
     # \return <tt>True</tt> if a tautomer was generated, <tt>False</tt> if no more tautomers could be generated. 
     # 

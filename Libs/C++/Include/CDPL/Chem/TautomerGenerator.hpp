@@ -59,15 +59,15 @@ namespace CDPL
          * After registering tautomerization rules (via addTautomerizationRule()) and setting a callback function (via
          * setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph,
          * applies every registered rule to every intermediate tautomer to derive the next generation, and
-         * reports each newly generated tautomer via the set callback function. The mode setting (see setMode())
-         * controls how various types of tautomer duplicates shall be handled.
+         * reports each newly generated tautomer via the set callback function. The tautomer duplicate filtering
+         * mode can be specified via the method setMode().
          */
         class CDPL_CHEM_API TautomerGenerator
         {
 
           public:
             /**
-             * \brief Constants specifying the output tautomer filtering strategy.
+             * \brief Provides constants for the specification of the tautomer duplicate filtering strategy.
              */
             enum Mode
             {
@@ -135,7 +135,7 @@ namespace CDPL
             /**
              * \brief Returns the registered tautomerization rule at index \a idx.
              * \param idx The zero-based rule index.
-             * \return A \c const reference to the rule smart pointer.
+             * \return A shared pointer to the requested tautomerization rule.
              * \throw Base::IndexError if \a idx is not in the range [0, getNumTautomerizationRules()).
              */
             const TautomerizationRule::SharedPointer& getTautomerizationRule(std::size_t idx) const;
@@ -149,15 +149,15 @@ namespace CDPL
 
             /**
              * \brief Returns the number of registered tautomerization rules.
-             * \return The rule count.
+             * \return The number of registered tautomerization rules.
              */
             std::size_t getNumTautomerizationRules() const;
 
             /**
              * \brief Sets the callback function invoked for every accepted output tautomer.
              *
-             * The callback function receives the tautomer molecular graph as its argument and returns a boolean:
-             * returning \c false aborts the enumeration.
+             * The callback function receives the tautomer molecular graph as its argument and has to return a boolean value
+             * (returning \c false aborts the enumeration).
              *
              * \param func The new callback function.
              */
@@ -171,31 +171,31 @@ namespace CDPL
 
             /**
              * \brief Sets the tautomer duplicate filtering mode.
-             * \param mode The new duplicate filtering mode.
+             * \param mode The new tautomer duplicate filtering mode.
              */
             void setMode(Mode mode);
 
             /**
              * \brief Returns the currently configured tautomer duplicate filtering mode.
-             * \return The current duplicate filtering mode.
+             * \return The current tautomer duplicate filtering mode.
              */
             Mode getMode() const;
 
             /**
              * \brief Specifies whether atom/bond stereochemistry shall be regarded by the tautomer duplicate detection algorithm.
-             * \param regard If \c true, atom/bond stereo configurations are taken into account.
+             * \param regard If \c true, atom/bond stereo configurations will be taken into account.
              */
             void regardStereochemistry(bool regard);
 
             /**
              * \brief Tells whether atom/bond stereochemistry is regarded by the tautomer duplicate detection algorithm.
-             * \return \c true if stereochemistry is regarded, and \c false otherwise.
+             * \return \c true if atom/bond stereochemistry is regarded, and \c false otherwise.
              */
             bool stereochemistryRegarded() const;
 
             /**
              * \brief Specifies whether atom isotope information shall be regarded by the tautomer duplicate detection algorithm.
-             * \param regard If \c true, atom isotope information is taken into account.
+             * \param regard If \c true, atom isotope information will be taken into account.
              */
             void regardIsotopes(bool regard);
 
@@ -206,22 +206,22 @@ namespace CDPL
             bool isotopesRegarded() const;
 
             /**
-             * \brief Specifies whether 2D atom coordinates shall be cleared from the generated tautomers.
-             * \param clear If \c true, the output tautomers have no 2D coordinates.
+             * \brief Specifies whether 2D atom coordinates shall be cleared from the output tautomers.
+             * \param clear If \c true, the output tautomers will have no 2D coordinates.
              * \since 1.3
              */
             void clearCoordinates2D(bool clear);
 
             /**
-             * \brief Tells whether 2D atom coordinates are cleared from the generated tautomers.
+             * \brief Tells whether 2D atom coordinates are cleared from the output tautomers.
              * \return \c true if 2D coordinates are cleared, and \c false otherwise.
              * \since 1.3
              */
             bool coordinates2DCleared() const;
 
             /**
-             * \brief Specifies whether 3D atom coordinates shall be cleared from the generated tautomers.
-             * \param clear If \c true, the output tautomers have no 3D coordinates.
+             * \brief Specifies whether 3D atom coordinates shall be cleared from the output tautomers.
+             * \param clear If \c true, the output tautomers will have no 3D coordinates.
              * \since 1.3
              */
             void clearCoordinates3D(bool clear);
@@ -235,7 +235,7 @@ namespace CDPL
 
             /**
              * \brief Specifies whether tautomers that differ only by resonance (no atom connectivity change) shall be filtered out.
-             * \param remove If \c true, resonance-only duplicates are not reported.
+             * \param remove If \c true, resonance-only duplicates will not be reported.
              * \since 1.1
              */
             void removeResonanceDuplicates(bool remove);
@@ -248,7 +248,7 @@ namespace CDPL
             bool resonanceDuplicatesRemoved() const;
 
             /**
-             * \brief Sets the optional setup function invoked on the generated tautomers.
+             * \brief Specifies a custom setup function that will be invoked on the generated tautomers.
              * \param func The new custom setup function.
              */
             void setCustomSetupFunction(const CustomSetupFunction& func);

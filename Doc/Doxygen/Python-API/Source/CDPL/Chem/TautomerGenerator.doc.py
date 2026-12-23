@@ -22,12 +22,12 @@
 ##
 # \brief Enumerates the tautomers of a molecular graph by iteratively applying a configurable set of Chem.TautomerizationRule implementation instances.
 # 
-# After registering tautomerization rules (via addTautomerizationRule()) and setting a callback function (via setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph, applies every registered rule to every intermediate tautomer to derive the next generation, and reports each newly generated tautomer via the set callback function. The mode setting (see setMode()) controls how various types of tautomer duplicates shall be handled.
+# After registering tautomerization rules (via addTautomerizationRule()) and setting a callback function (via setCallbackFunction()), each call to generate() seeds the enumeration with the input molecular graph, applies every registered rule to every intermediate tautomer to derive the next generation, and reports each newly generated tautomer via the set callback function. The tautomer duplicate filtering mode can be specified via the method setMode().
 # 
 class TautomerGenerator(Boost.Python.instance):
 
     ##
-    # \brief Constants specifying the output tautomer filtering strategy.
+    # \brief Provides constants for the specification of the tautomer duplicate filtering strategy.
     # 
     class Mode(Boost.Python.enum):
 
@@ -91,7 +91,7 @@ class TautomerGenerator(Boost.Python.instance):
     # 
     # \param idx The zero-based rule index.
     # 
-    # \return The rule smart reference. 
+    # \return The requested tautomerization rule. 
     # 
     # \throw Base.IndexError if <em>idx</em> is not in the range [0, getNumTautomerizationRules()).
     # 
@@ -100,14 +100,14 @@ class TautomerGenerator(Boost.Python.instance):
     ##
     # \brief Returns the number of registered tautomerization rules.
     # 
-    # \return The rule count.
+    # \return The number of registered tautomerization rules.
     # 
     def getNumTautomerizationRules() -> int: pass
 
     ##
     # \brief Sets the callback function invoked for every accepted output tautomer.
     # 
-    # The callback function receives the tautomer molecular graph as its argument and returns a boolean: returning <tt>False</tt> aborts the enumeration.
+    # The callback function receives the tautomer molecular graph as its argument and has to return a boolean value (returning <tt>False</tt> aborts the enumeration).
     # 
     # \param func The new callback function.
     # 
@@ -123,35 +123,35 @@ class TautomerGenerator(Boost.Python.instance):
     ##
     # \brief Sets the tautomer duplicate filtering mode.
     # 
-    # \param mode The new duplicate filtering mode.
+    # \param mode The new tautomer duplicate filtering mode.
     # 
     def setMode(mode: Mode) -> None: pass
 
     ##
     # \brief Returns the currently configured tautomer duplicate filtering mode.
     # 
-    # \return The current duplicate filtering mode.
+    # \return The current tautomer duplicate filtering mode.
     # 
     def getMode() -> Mode: pass
 
     ##
     # \brief Specifies whether atom/bond stereochemistry shall be regarded by the tautomer duplicate detection algorithm.
     # 
-    # \param regard If <tt>True</tt>, atom/bond stereo configurations are taken into account.
+    # \param regard If <tt>True</tt>, atom/bond stereo configurations will be taken into account.
     # 
     def regardStereochemistry(regard: bool) -> None: pass
 
     ##
     # \brief Tells whether atom/bond stereochemistry is regarded by the tautomer duplicate detection algorithm.
     # 
-    # \return <tt>True</tt> if stereochemistry is regarded, and <tt>False</tt> otherwise.
+    # \return <tt>True</tt> if atom/bond stereochemistry is regarded, and <tt>False</tt> otherwise.
     # 
     def stereochemistryRegarded() -> bool: pass
 
     ##
     # \brief Specifies whether atom isotope information shall be regarded by the tautomer duplicate detection algorithm.
     # 
-    # \param regard If <tt>True</tt>, atom isotope information is taken into account.
+    # \param regard If <tt>True</tt>, atom isotope information will be taken into account.
     # 
     def regardIsotopes(regard: bool) -> None: pass
 
@@ -163,7 +163,7 @@ class TautomerGenerator(Boost.Python.instance):
     def isotopesRegarded() -> bool: pass
 
     ##
-    # \brief Tells whether 2D atom coordinates are cleared from the generated tautomers.
+    # \brief Tells whether 2D atom coordinates are cleared from the output tautomers.
     # 
     # \return <tt>True</tt> if 2D coordinates are cleared, and <tt>False</tt> otherwise. 
     # 
@@ -183,7 +183,7 @@ class TautomerGenerator(Boost.Python.instance):
     ##
     # \brief Specifies whether tautomers that differ only by resonance (no atom connectivity change) shall be filtered out.
     # 
-    # \param remove If <tt>True</tt>, resonance-only duplicates are not reported.
+    # \param remove If <tt>True</tt>, resonance-only duplicates will not be reported.
     # 
     # \since 1.1
     # 
@@ -199,7 +199,7 @@ class TautomerGenerator(Boost.Python.instance):
     def resonanceDuplicatesRemoved() -> bool: pass
 
     ##
-    # \brief Sets the optional setup function invoked on the generated tautomers.
+    # \brief Specifies a custom setup function that will be invoked on the generated tautomers.
     # 
     # \param func The new custom setup function.
     # 

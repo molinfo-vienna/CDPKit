@@ -44,7 +44,8 @@ namespace CDPL
         class Molecule;
 
         /**
-         * \brief Abstract base class for tautomerization rule implementations employed by the Chem::TautomerGenerator class.
+         * \brief Abstract base class for tautomerization rule implementations.
+         * \see Chem::TautomerGenerator
          */
         class CDPL_CHEM_API TautomerizationRule
         {
@@ -75,7 +76,7 @@ namespace CDPL
 
             /**
              * \brief Generates the next tautomer of the parent molecular graph and stores it in \a molecule.
-             * \param tautomer The tautomer output molecule.
+             * \param tautomer The molecule storing the generated tautomer.
              * \return \c true if a tautomer was generated, \c false if no more tautomers could be generated.
              * \see setup()
              */

@@ -83,7 +83,7 @@ class TopologicalEntity3DAlignment(Boost.Python.instance):
     # \brief Adds an entity to the specified set.
     # 
     # \param entity The entity to add.
-    # \param first_set If <tt>True</tt>, the entity is added to the first set, if <tt>False</tt> to the second one.
+    # \param first_set If <tt>True</tt>, the entity is added to the first set and if <tt>False</tt>, to the second one.
     # 
     # \note Adding the same entity instance more than once has no effect.
     # 
@@ -92,14 +92,14 @@ class TopologicalEntity3DAlignment(Boost.Python.instance):
     ##
     # \brief Removes all entities in the specified set.
     # 
-    # \param first_set If <tt>True</tt>, the first set is cleared, if <tt>False</tt> the second one.
+    # \param first_set If <tt>True</tt>, the first set is cleared and if <tt>False</tt>, the second one.
     # 
     def clearEntities(first_set: bool) -> None: pass
 
     ##
     # \brief Returns the number of entities in the specified set.
     # 
-    # \param first_set If <tt>True</tt>, the size of first set is returned, if <tt>False</tt> the size of the second one.
+    # \param first_set If <tt>True</tt>, the size of first set is returned and if <tt>False</tt>, the size of the second one.
     # 
     def getNumEntities(first_set: bool) -> int: pass
 
@@ -114,7 +114,7 @@ class TopologicalEntity3DAlignment(Boost.Python.instance):
     # \brief Returns the stored entity at index <em>idx</em> in the specified set.
     # 
     # \param idx The zero-based index of the entity instance to return.
-    # \param first_set <tt>True</tt>, if the entity to return is stored in the first set. <tt>False</tt>, if stored in the second set.
+    # \param first_set <tt>True</tt>, if the entity to return is stored in the first set and <tt>False</tt>, if stored in the second set.
     # 
     # \return The entity stored at index <em>idx</em> in the specified set. 
     # 
